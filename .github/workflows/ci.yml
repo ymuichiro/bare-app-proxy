@@ -1,0 +1,163 @@
+name: Linux validation and source ZIP
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+    inputs:
+      run_demo:
+        description: Run local emulator integration suites (no cloud resources)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  source-zip:
+    if: github.event_name == 'push' && github.event.created && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build and verify source ZIP
+        run: python scripts/source-archive.py --output bare-app-proxy-source.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bare-app-proxy-source
+          path: bare-app-proxy-source.zip
+          if-no-files-found: error
+          retention-days: 7
+  build:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      redis:
+        image: redis:8.2.2-alpine
+        ports:
+          - 6379/tcp
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Native dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake pkg-config libssl-dev clang
+      - name: Install pinned Rust
+        run: rustup toolchain install 1.94.1 --profile minimal --component rustfmt --component clippy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify the source archive
+        run: python scripts/source-archive.py
+      - name: Run local development checks
+        run: |
+          python -m pip install -r examples/requirements.txt PyYAML
+          bash scripts/check.sh
+      - name: Build locked release
+        run: cargo build --locked --release
+      - name: Session refresh concurrency against Redis
+        env:
+          BAP_TEST_REDIS_URL: redis://127.0.0.1:${{ job.services.redis.ports['6379'] }}/0
+        run: |
+          cargo test --locked store::tests::refresh_updates_are_atomic -- --ignored --exact
+          cargo test --locked auth::tests::refresh_loads_provider_before_claiming_the_lease -- --ignored --exact
+      - name: Configuration CLI contracts
+        run: python scripts/config-acceptance.py --binary target/release/bare-app-proxy
+      - name: Verify the locked frontend SBOM
+        run: python scripts/release-sbom.py --check frontend
+      - name: Frontend dependency audit
+        run: cd examples/frontend && npm audit --audit-level=high
+      - name: Static configuration and syntax checks
+        run: python scripts/offline-check.py
+      - name: Rust dependency audit
+        run: bash scripts/rust-audit.sh
+  local-integration:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_demo
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        provider: [azure, s3]
+    env:
+      STORAGE_PROVIDER: ${{ matrix.provider }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Start real Rust proxy and local fixtures
+        run: bash scripts/demo.sh ${{ matrix.provider }}
+      - name: Browser smoke test
+        timeout-minutes: 3
+        run: node scripts/browser-smoke.mjs
+      - name: Black-box checks
+        run: |
+          python3 -m pip install -c examples/constraints.txt requests==2.34.2 websockets
+          python3 -u scripts/http2-smoke.py
+          python3 scripts/smoke.py --shutdown ${{ matrix.provider }}
+      - name: Check the distribution image
+        run: |
+          docker build --target proxy --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag bare-app-proxy:ci-runtime .
+          python3 scripts/image-acceptance.py bare-app-proxy:ci-runtime
+          python3 scripts/release-sbom.py --check image bare-app-proxy:ci-runtime
+          docker run --rm --read-only --network none --cap-drop ALL bare-app-proxy:ci-runtime --version
+          docker run --rm --read-only --network none --cap-drop ALL --entrypoint /bin/sh bare-app-proxy:ci-runtime -ec '
+            test "$(id -u)" = 10001
+            test -z "$(command -v curl)"
+            test -r /app/build/licenses/h2.txt
+            test -r /app/build/licenses/pingora-core.txt
+            test -r /app/build/licenses/pingora-proxy.txt
+            test -s /app/build/licenses/rust/index.json
+            libraries=$(ldd /usr/local/bin/bare-app-proxy)
+            printf "%s\n" "$libraries"
+            printf "%s\n" "$libraries" | grep -q "libssl[.]so[.]3 => /"
+            printf "%s\n" "$libraries" | grep -q "libcrypto[.]so[.]3 => /"
+            dpkg-query -W libssl3t64
+          '
+          compose=(docker compose --project-name bap-${{ matrix.provider }} --env-file .local/demo.env --profile ${{ matrix.provider }})
+          "${compose[@]}" -f compose.yaml -f - up -d --no-deps --no-build --force-recreate proxy <<'RUNTIME'
+          services:
+            proxy:
+              image: bare-app-proxy:ci-runtime
+              mem_limit: 96m
+              memswap_limit: 96m
+              healthcheck:
+                disable: true
+          RUNTIME
+          running=$("${compose[@]}" ps -q proxy)
+          test "$(docker inspect --format '{{.Image}}' "$running")" = \
+            "$(docker image inspect --format '{{.Id}}' bare-app-proxy:ci-runtime)"
+          curl --fail --silent --show-error --retry 15 --retry-all-errors --retry-delay 1 \
+            --connect-timeout 2 --max-time 4 --retry-max-time 25 \
+            --cacert .local/tls/cert.pem https://localhost:9443/health/ready >/dev/null
+          python3 -u scripts/streaming-smoke.py ${{ matrix.provider }} --project-name bap-${{ matrix.provider }} \
+            --memory-limit-mib 96 --storage-outage
+          python3 -u scripts/http2-smoke.py
+          python3 -u scripts/soak-smoke.py ${{ matrix.provider }} --project-name bap-${{ matrix.provider }}
+      - name: Proxy log
+        if: always()
+        run: docker compose --project-name bap-${{ matrix.provider }} --env-file .local/demo.env --profile ${{ matrix.provider }} logs --no-color proxy
+      - name: Cleanup
+        if: always()
+        run: docker compose --project-name bap-${{ matrix.provider }} --env-file .local/demo.env --profile ${{ matrix.provider }} down --volumes
+      - name: TLS termination in front of the distribution image
+        run: |
+          python3 -u scripts/ingress-smoke.py ${{ matrix.provider }} --project-name bap-${{ matrix.provider }} \
+            --proxy-image bare-app-proxy:ci-runtime --check-dns-rotation --check-ca-rotation --check-multiple-idps
+      - name: Production configuration with TLS dependencies
+        run: |
+          python3 -u scripts/ingress-smoke.py ${{ matrix.provider }} --project-name bap-prod-${{ matrix.provider }} \
+            --proxy-image bare-app-proxy:ci-runtime --production-profile
+      - name: Shared Redis and proxy replica contracts
+        run: python3 -u scripts/replica-smoke.py --provider ${{ matrix.provider }} --reuse-images --proxy-image bare-app-proxy:ci-runtime --redis-tls

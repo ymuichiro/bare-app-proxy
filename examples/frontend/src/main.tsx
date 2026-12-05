@@ -1,0 +1,141 @@
+import { StrictMode, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { createRoot } from "react-dom/client";
+import * as api from "./api";
+import type { Identity, FileItem } from "./api";
+import styles from "./style.module.css";
+
+function Button({ children, onClick, disabled = false, secondary = false }: {
+  children: ReactNode; onClick: () => void; disabled?: boolean; secondary?: boolean;
+}) { return <button disabled={disabled} className={secondary ? styles.secondary : styles.button} onClick={onClick}>{children}</button>; }
+function Card({ title, children }: { title: string; children: ReactNode }) {
+  return <section className={styles.card}><h2>{title}</h2>{children}</section>;
+}
+function message(e: unknown): string { return e instanceof Error ? e.message : String(e); }
+function size(n: number | null): string { return n === null ? "—" : n < 1024 ? `${n} B` : `${(n / 1024 / 1024).toFixed(2)} MiB`; }
+
+function App() {
+  const [user, setUser] = useState<Identity | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [notice, setNotice] = useState("");
+  const [files, setFiles] = useState<FileItem[]>([]);
+  const [uploading, setUploading] = useState(false);
+  const [output, setOutput] = useState("操作結果がここに表示されます。");
+  const [results, setResults] = useState<number[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [stream, setStream] = useState<string[]>([]);
+  const [mode, setMode] = useState("normal");
+  const [completionFail, setCompletionFail] = useState(false);
+  const picker = useRef<HTMLInputElement>(null);
+  const events = useRef<EventSource | null>(null);
+  const socket = useRef<WebSocket | null>(null);
+  const loadFiles = useCallback(async () => { try { setFiles(await api.listFiles()); } catch (e) { setNotice(message(e)); } }, []);
+  useEffect(() => {
+    let alive = true;
+    api.session().then((u) => { if (alive) setUser(u); }).catch((e: unknown) => {
+      if (alive && !(e instanceof api.ApiError && e.status === 401)) setNotice(message(e));
+    }).finally(() => { if (alive) setLoading(false); });
+    return () => { alive = false; events.current?.close(); socket.current?.close(); };
+  }, []);
+  useEffect(() => { if (user) void loadFiles(); }, [user, loadFiles]);
+  useEffect(() => {
+    if (!user?.refreshAvailable) return;
+    const delay = Math.max(1000, new Date(user.sessionExpiresAt).getTime() - Date.now() - 60000);
+    const timer = setTimeout(() => { api.refresh().then(setUser).catch((e: unknown) => setNotice(message(e))); }, delay);
+    return () => clearTimeout(timer);
+  }, [user]);
+  async function run(action: () => Promise<unknown>) {
+    try { setNotice(""); const result = await action(); if (result !== undefined) setOutput(JSON.stringify(result, null, 2)); }
+    catch (e) { setNotice(message(e)); }
+  }
+  async function uploadFile(file: File) {
+    setUploading(true); setNotice("");
+    try {
+      const id = await api.upload(file);
+      setNotice(`Storage に保存しました: ${id}。Application の完了通知を確認しています。`);
+      for (let i = 0; i < 12; i++) {
+        const updated = await api.listFiles(); setFiles(updated);
+        if (updated.find((f) => f.id === id)?.status === "ready") {
+          setNotice("保存と完了通知を確認しました。");
+          return;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 350));
+      }
+      setNotice("ストレージには保存済みです。完了通知を確認できませんでした。一覧を更新して状態を確認してください。");
+    } catch (e) { setNotice(message(e)); await loadFiles(); }
+    finally { setUploading(false); if (picker.current) picker.current.value = ""; }
+  }
+  async function burst(path: string, count: number) {
+    setBusy(true); setResults([]);
+    const codes = await Promise.all(Array.from({ length: count }, async () => {
+      try { return (await api.request(path)).status; }
+      catch (e) { return e instanceof api.ApiError ? e.status : 0; }
+    }));
+    setResults(codes); setBusy(false);
+  }
+  function startSse() {
+    events.current?.close(); setStream([]);
+    const source = new EventSource("/api/stream/events"); events.current = source;
+    source.addEventListener("tick", (event: MessageEvent<string>) => setStream((old) => [...old.slice(-39), `SSE ${event.data}`]));
+    source.addEventListener("done", () => { source.close(); setStream((old) => [...old, "SSE completed"]); });
+    source.onerror = () => { source.close(); setNotice("SSE disconnected. No automatic application retry was requested."); };
+  }
+  function startWs() {
+    socket.current?.close(); setStream([]);
+    const ws = new WebSocket(`${location.protocol === "https:" ? "wss:" : "ws:"}//${location.host}/api/ws/echo`);
+    socket.current = ws;
+    ws.onopen = () => ws.send("Hello through BareAppProxy");
+    ws.onmessage = (event: MessageEvent<string>) => setStream((old) => [...old, `WebSocket ${event.data}`]);
+    ws.onerror = () => setNotice("WebSocket connection failed");
+  }
+  return <div className={styles.page}>
+    <header className={styles.header}><div><span className={styles.eyebrow}>RUST · PINGORA · LOCAL FIXTURES</span><h1>BareAppProxy</h1><p>認証、ファイル転送、入口制御を試す最小コンソール</p></div><span className={styles.badge}>v0.1.0 / developer preview</span></header>
+    <aside className={styles.caution}>この画面・Backend・IdPは接続試験用です。製品本体はRustのProxyのみです。本番公開前にビルド・統合試験・クラウド実証が必要です。</aside>
+    {notice && <div className={styles.notice} role="status">{notice}</div>}
+    <div className={styles.grid}>
+      <Card title="01 / Session & identity">
+        {loading ? <p>Sessionを確認しています。</p> : user ? <>
+          <div className={styles.user}>{user.displayName ?? "Authenticated"}<span className={styles.ok}>認証済み</span></div>
+          <dl><dt>Principal ID</dt><dd className={styles.mono}>{user.principalId}</dd><dt>Session JWT期限</dt><dd>{new Date(user.sessionExpiresAt).toLocaleString()}</dd><dt>Refresh</dt><dd>{user.refreshAvailable ? "サーバー側で管理 / 期限前更新" : "再ログイン方式"}</dd></dl>
+          <div className={styles.actions}><Button onClick={() => void run(async () => { setUser(await api.refresh()); })}>Sessionを更新</Button><Button secondary onClick={() => void run(async () => { await api.logout(); setUser(null); setFiles([]); events.current?.close(); socket.current?.close(); })}>ログアウト</Button></div>
+        </> : <><p>外部IdPに相当するローカル試験用IdPでログインします。Alice / Bobで所有者の分離を確認できます。</p><a className={styles.linkButton} href="/auth/login?provider=demo&return_to=%2Fapp%2F">デモIdPでログイン</a></>}
+        <p className={styles.hint}>JWTはHttpOnly Cookie。画面は /auth/me の許可された情報だけを使用します。</p>
+      </Card>
+      <Card title="02 / Reverse proxy">
+        <p>Backendには署名済みJWTではなく、Proxyが生成したIdentity Headerが届きます。</p>
+        <div className={styles.actions}><Button disabled={!user} onClick={() => void run(async () => (await api.request("/api/echo?demo=1")).json())}>GETで確認</Button><Button secondary disabled={!user} onClick={() => void run(async () => (await api.request("/api/echo", { method: "POST", body: "hello" })).json())}>POST + CSRF</Button></div>
+        <pre className={styles.console}>{output}</pre>
+      </Card>
+      <Card title="03 / Private file transfer">
+        <p>ApplicationがIDを登録 → Proxyが認可を照会 → Storageへ転送 → Completion Hook。</p>
+        <input ref={picker} type="file" disabled={!user || uploading} onChange={(e) => { const file = e.target.files?.[0]; if (file) void uploadFile(file); }} aria-label="アップロードするファイル" />
+        <div className={styles.actions}><Button secondary disabled={!user} onClick={() => void loadFiles()}>一覧を更新</Button><span>{uploading ? "ストリーミング転送・通知確認中" : "上限 50 MiB / 上書き禁止"}</span></div>
+        <div className={styles.fileList}>{files.length === 0 ? <p className={styles.hint}>このユーザーの登録ファイルはありません。</p> : files.map((file) => <article className={styles.file} key={file.id}>
+          <div><strong>{file.filename}</strong><small>{size(file.size)} · {file.status}</small><code>{file.id}</code></div>
+          {file.status === "ready" ? <a href={`/storage/files/${file.id}`} download>Download</a> : <span className={styles.hint}>未完了</span>}
+        </article>)}</div>
+      </Card>
+      <Card title="04 / Admission control">
+        <p>デモでは待機対象Poolを同時実行2・待機4・2秒に設定しています。頻度制限ルートは2 req/s、burst 3です。</p>
+        <div className={styles.actions}><Button disabled={!user || busy} onClick={() => void burst("/api/limited/work?ms=700", 12)}>12要求 / Queue</Button><Button secondary disabled={!user || busy} onClick={() => void burst("/api/rate/ping", 12)}>12要求 / Rate</Button></div>
+        <div className={styles.results}>{results.map((status, i) => <span key={i} className={status === 200 ? styles.resultOk : styles.resultDenied}>{status || "ERR"}</span>)}</div>
+        <p className={styles.hint}>429 = 頻度制限、503 = 同時数・待機枠の不足。待機キューはBodyなしのHTTP要求だけが対象です。</p>
+      </Card>
+      <Card title="05 / Streaming passthrough">
+        <div className={styles.actions}><Button disabled={!user} onClick={startSse}>SSE開始</Button><Button secondary disabled={!user} onClick={startWs}>WebSocket Echo</Button><Button secondary onClick={() => { events.current?.close(); socket.current?.close(); }}>接続を閉じる</Button></div>
+        <pre className={styles.console}>{stream.join("\n") || "SSE / WebSocketの内容をProxyは解釈しません。"}</pre>
+      </Card>
+      <Card title="06 / Hook failure laboratory">
+        <p>接続例Backendだけの試験スイッチです。認可障害はFail Closed、完了通知の欠落はApplication側で扱います。</p>
+        <label>Authorization Hook<select value={mode} onChange={(e) => setMode(e.target.value)}><option value="normal">通常</option><option value="deny">403 拒否</option><option value="timeout">Timeout</option><option value="unavailable">503 障害</option><option value="redirect">302（追跡しない）</option></select></label>
+        <label className={styles.check}><input type="checkbox" checked={completionFail} onChange={(e) => setCompletionFail(e.target.checked)} />Completion Hookを503にする</label>
+        <Button disabled={!user} onClick={() => void run(async () => (await api.request("/api/demo/control", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({authorization:mode,completion_fail:completionFail})})).json())}>試験設定を適用</Button>
+        <p className={styles.hint}>完了通知失敗時、ファイルは保存済みでも一覧はpendingのままです。Proxyは自動復旧しません。</p>
+      </Card>
+    </div>
+    <footer>Azure Blob / S3 · OIDC Code + PKCE · bounded streaming · no application business logic</footer>
+  </div>;
+}
+
+const root = document.getElementById("root");
+if (!root) throw new Error("Missing application root");
+createRoot(root).render(<StrictMode><App /></StrictMode>);

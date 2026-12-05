@@ -1,0 +1,13 @@
+/target/
+/.env
+/.local/
+/.venv/
+.aws/
+.azure/
+/examples/frontend/node_modules/
+/examples/frontend/dist/
+**/__pycache__/
+*.sqlite*
+*.pem
+*.key
+/test-results/

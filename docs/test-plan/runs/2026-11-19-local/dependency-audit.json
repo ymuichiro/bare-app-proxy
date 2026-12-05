@@ -1,0 +1,1166 @@
+{
+  "rustsec": {
+    "tool": "cargo-audit 0.23.0",
+    "database": {
+      "advisory-count": 1533,
+      "last-commit": "472a4c9a785030434f15d7da84964d60fbe789ab",
+      "last-updated": "2026-11-18T10:14:42+01:00"
+    },
+    "lockfile": {
+      "dependency-count": 394
+    },
+    "matches": [
+      {
+        "id": "RUSTSEC-2026-0007",
+        "crate": "bytes",
+        "version": "1.10.1",
+        "cvss": null,
+        "patched_ranges": [
+          ">=1.11.1"
+        ]
+      },
+      {
+        "id": "RUSTSEC-2026-0387",
+        "crate": "crypto-bigint",
+        "version": "0.5.5",
+        "cvss": null,
+        "patched_ranges": [
+          ">=0.7.6"
+        ]
+      },
+      {
+        "id": "RUSTSEC-2023-0071",
+        "crate": "rsa",
+        "version": "0.9.10",
+        "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "patched_ranges": [
+          ">=0.10.0"
+        ]
+      }
+    ],
+    "warnings": {
+      "unmaintained": [
+        {
+          "id": "RUSTSEC-2026-0543",
+          "crate": "chrono",
+          "version": "0.4.42",
+          "cvss": null,
+          "patched_ranges": []
+        },
+        {
+          "id": "RUSTSEC-2024-0388",
+          "crate": "derivative",
+          "version": "2.2.0",
+          "cvss": null,
+          "patched_ranges": []
+        },
+        {
+          "id": "RUSTSEC-2024-0449",
+          "crate": "unsafe-libyaml",
+          "version": "0.2.11",
+          "cvss": null,
+          "patched_ranges": []
+        }
+      ],
+      "unsound": [
+        {
+          "id": "RUSTSEC-2026-0190",
+          "crate": "anyhow",
+          "version": "1.0.100",
+          "cvss": null,
+          "patched_ranges": [
+            ">=1.0.103"
+          ]
+        },
+        {
+          "id": "RUSTSEC-2026-0097",
+          "crate": "rand",
+          "version": "0.8.5",
+          "cvss": null,
+          "patched_ranges": [
+            ">=0.10.1",
+            "<0.10.0, >=0.9.3",
+            "<0.9.0, >=0.8.6"
+          ]
+        },
+        {
+          "id": "RUSTSEC-2026-0386",
+          "crate": "tokio",
+          "version": "1.48.0",
+          "cvss": null,
+          "patched_ranges": [
+            ">=1.51.6, <1.52.0",
+            ">=1.53.3"
+          ]
+        }
+      ]
+    }
+  },
+  "npm": {
+    "provisional_lockfile_sha256": "13bba903800dcddebe29129fbf4ddde6ad71bd9f4448fe8d3e5d575b1a41a4a9",
+    "summary": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 4,
+      "critical": 0,
+      "total": 4
+    },
+    "packages": [
+      {
+        "name": "fdir",
+        "severity": "high",
+        "direct": false,
+        "dependency_versions": {
+          "node_modules/fdir": "6.5.0"
+        },
+        "reference_urls": [],
+        "via_packages": [
+          "picomatch"
+        ]
+      },
+      {
+        "name": "picomatch",
+        "severity": "high",
+        "direct": false,
+        "dependency_versions": {
+          "node_modules/picomatch": "4.0.7"
+        },
+        "reference_urls": [
+          "https://github.com/advisories/GHSA-fc5q-39xc-vjpf"
+        ],
+        "via_packages": []
+      },
+      {
+        "name": "tinyglobby",
+        "severity": "high",
+        "direct": false,
+        "dependency_versions": {
+          "node_modules/tinyglobby": "0.2.17"
+        },
+        "reference_urls": [],
+        "via_packages": [
+          "fdir",
+          "picomatch"
+        ]
+      },
+      {
+        "name": "vite",
+        "severity": "high",
+        "direct": true,
+        "dependency_versions": {
+          "node_modules/vite": "7.1.9"
+        },
+        "reference_urls": [
+          "https://github.com/advisories/GHSA-93m4-6634-74q7",
+          "https://github.com/advisories/GHSA-4w7w-66w2-5vf9",
+          "https://github.com/advisories/GHSA-v2wj-q39q-566r",
+          "https://github.com/advisories/GHSA-p9ff-h696-f583",
+          "https://github.com/advisories/GHSA-v6wh-96g9-6wx3",
+          "https://github.com/advisories/GHSA-698v-4r3x-3vcv",
+          "https://github.com/advisories/GHSA-r825-w8mm-5pxw",
+          "https://github.com/advisories/GHSA-587h-7wmj-h5pm",
+          "https://github.com/advisories/GHSA-9jrq-w75r-8gcw",
+          "https://github.com/advisories/GHSA-rq7h-c2jc-7f22",
+          "https://github.com/advisories/GHSA-fx2h-pf6j-xcff"
+        ],
+        "via_packages": [
+          "fdir",
+          "picomatch",
+          "tinyglobby"
+        ]
+      }
+    ]
+  },
+  "trivy": {
+    "scanner": {
+      "tool_version": "v0.76.2",
+      "asset": "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_macOS-ARM64.tar.gz",
+      "sha256": "sha256:ae7ea358326960406b703c77b2ac490190797d80b306b5b50c2a27221da0a5b8"
+    },
+    "db_metadata": {
+      "Version": 2,
+      "NextUpdate": "2026-11-19T13:03:23.615585935Z",
+      "UpdatedAt": "2026-11-18T13:03:23.615586156Z",
+      "DownloadedAt": "2026-11-18T15:13:52.317397Z"
+    },
+    "os": {
+      "Family": "debian",
+      "Name": "12.15"
+    },
+    "image": "sha256:c153772cebd3200b87c9fa3cb5b5d82e177b982955c90f4c4cc9f09b5761bcd0",
+    "results": [
+      {
+        "type": "debian",
+        "counts": {
+          "LOW": 154,
+          "HIGH": 104,
+          "MEDIUM": 151,
+          "UNKNOWN": 17,
+          "CRITICAL": 1
+        },
+        "high_or_critical": [
+          {
+            "VulnerabilityID": "CVE-2026-53613",
+            "PkgName": "bsdutils",
+            "InstalledVersion": "1:2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-53615",
+            "PkgName": "bsdutils",
+            "InstalledVersion": "1:2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-78410",
+            "PkgName": "bsdutils",
+            "InstalledVersion": "1:2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-12064",
+            "PkgName": "curl",
+            "InstalledVersion": "7.88.1-10+deb12u15",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "fix_deferred"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-6276",
+            "PkgName": "curl",
+            "InstalledVersion": "7.88.1-10+deb12u15",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": "nvd",
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-8286",
+            "PkgName": "curl",
+            "InstalledVersion": "7.88.1-10+deb12u15",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "fix_deferred"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-8458",
+            "PkgName": "curl",
+            "InstalledVersion": "7.88.1-10+deb12u15",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "fix_deferred"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-8927",
+            "PkgName": "curl",
+            "InstalledVersion": "7.88.1-10+deb12u15",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "fix_deferred"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-41992",
+            "PkgName": "gzip",
+            "InstalledVersion": "1.12-1",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": "nvd",
+            "Status": "fix_deferred"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-54369",
+            "PkgName": "libacl1",
+            "InstalledVersion": "2.3.1-3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "fix_deferred"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-53613",
+            "PkgName": "libblkid1",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-53615",
+            "PkgName": "libblkid1",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-78410",
+            "PkgName": "libblkid1",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-12064",
+            "PkgName": "libcurl4",
+            "InstalledVersion": "7.88.1-10+deb12u15",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "fix_deferred"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-6276",
+            "PkgName": "libcurl4",
+            "InstalledVersion": "7.88.1-10+deb12u15",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": "nvd",
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-8286",
+            "PkgName": "libcurl4",
+            "InstalledVersion": "7.88.1-10+deb12u15",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "fix_deferred"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-8458",
+            "PkgName": "libcurl4",
+            "InstalledVersion": "7.88.1-10+deb12u15",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "fix_deferred"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-8927",
+            "PkgName": "libcurl4",
+            "InstalledVersion": "7.88.1-10+deb12u15",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "fix_deferred"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-107364",
+            "PkgName": "libgssapi-krb5-2",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112315",
+            "PkgName": "libgssapi-krb5-2",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112316",
+            "PkgName": "libgssapi-krb5-2",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112317",
+            "PkgName": "libgssapi-krb5-2",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112318",
+            "PkgName": "libgssapi-krb5-2",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112319",
+            "PkgName": "libgssapi-krb5-2",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112320",
+            "PkgName": "libgssapi-krb5-2",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112321",
+            "PkgName": "libgssapi-krb5-2",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112322",
+            "PkgName": "libgssapi-krb5-2",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112323",
+            "PkgName": "libgssapi-krb5-2",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-118380",
+            "PkgName": "libgssapi-krb5-2",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-119079",
+            "PkgName": "libgssapi-krb5-2",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-71199",
+            "PkgName": "libgssapi-krb5-2",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-71200",
+            "PkgName": "libgssapi-krb5-2",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-107364",
+            "PkgName": "libk5crypto3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112315",
+            "PkgName": "libk5crypto3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112316",
+            "PkgName": "libk5crypto3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112317",
+            "PkgName": "libk5crypto3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112318",
+            "PkgName": "libk5crypto3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112319",
+            "PkgName": "libk5crypto3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112320",
+            "PkgName": "libk5crypto3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112321",
+            "PkgName": "libk5crypto3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112322",
+            "PkgName": "libk5crypto3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112323",
+            "PkgName": "libk5crypto3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-118380",
+            "PkgName": "libk5crypto3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-119079",
+            "PkgName": "libk5crypto3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-71199",
+            "PkgName": "libk5crypto3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-71200",
+            "PkgName": "libk5crypto3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-107364",
+            "PkgName": "libkrb5-3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112315",
+            "PkgName": "libkrb5-3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112316",
+            "PkgName": "libkrb5-3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112317",
+            "PkgName": "libkrb5-3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112318",
+            "PkgName": "libkrb5-3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112319",
+            "PkgName": "libkrb5-3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112320",
+            "PkgName": "libkrb5-3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112321",
+            "PkgName": "libkrb5-3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112322",
+            "PkgName": "libkrb5-3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112323",
+            "PkgName": "libkrb5-3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-118380",
+            "PkgName": "libkrb5-3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-119079",
+            "PkgName": "libkrb5-3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-71199",
+            "PkgName": "libkrb5-3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-71200",
+            "PkgName": "libkrb5-3",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-107364",
+            "PkgName": "libkrb5support0",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112315",
+            "PkgName": "libkrb5support0",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112316",
+            "PkgName": "libkrb5support0",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112317",
+            "PkgName": "libkrb5support0",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112318",
+            "PkgName": "libkrb5support0",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112319",
+            "PkgName": "libkrb5support0",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112320",
+            "PkgName": "libkrb5support0",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112321",
+            "PkgName": "libkrb5support0",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112322",
+            "PkgName": "libkrb5support0",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-112323",
+            "PkgName": "libkrb5support0",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-118380",
+            "PkgName": "libkrb5support0",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-119079",
+            "PkgName": "libkrb5support0",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-71199",
+            "PkgName": "libkrb5support0",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-71200",
+            "PkgName": "libkrb5support0",
+            "InstalledVersion": "1.20.1-2+deb12u5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2023-2953",
+            "PkgName": "libldap-2.5-0",
+            "InstalledVersion": "2.5.13+dfsg-5",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": "nvd",
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-53613",
+            "PkgName": "libmount1",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-53615",
+            "PkgName": "libmount1",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-78410",
+            "PkgName": "libmount1",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2025-6020",
+            "PkgName": "libpam-modules",
+            "InstalledVersion": "1.5.2-6+deb12u2",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2025-6020",
+            "PkgName": "libpam-modules-bin",
+            "InstalledVersion": "1.5.2-6+deb12u2",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2025-6020",
+            "PkgName": "libpam-runtime",
+            "InstalledVersion": "1.5.2-6+deb12u2",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2025-6020",
+            "PkgName": "libpam0g",
+            "InstalledVersion": "1.5.2-6+deb12u2",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-53613",
+            "PkgName": "libsmartcols1",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-53615",
+            "PkgName": "libsmartcols1",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-78410",
+            "PkgName": "libsmartcols1",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-16742",
+            "PkgName": "libsystemd0",
+            "InstalledVersion": "252.39-1~deb12u2",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "fix_deferred"
+          },
+          {
+            "VulnerabilityID": "CVE-2025-69720",
+            "PkgName": "libtinfo6",
+            "InstalledVersion": "6.4-4",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": "nvd",
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-16742",
+            "PkgName": "libudev1",
+            "InstalledVersion": "252.39-1~deb12u2",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "fix_deferred"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-53613",
+            "PkgName": "libuuid1",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-53615",
+            "PkgName": "libuuid1",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-78410",
+            "PkgName": "libuuid1",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-53613",
+            "PkgName": "mount",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-53615",
+            "PkgName": "mount",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-78410",
+            "PkgName": "mount",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2025-69720",
+            "PkgName": "ncurses-base",
+            "InstalledVersion": "6.4-4",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": "nvd",
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2025-69720",
+            "PkgName": "ncurses-bin",
+            "InstalledVersion": "6.4-4",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": "nvd",
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-9538",
+            "PkgName": "perl-base",
+            "InstalledVersion": "5.36.0-7+deb12u4",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": "nvd",
+            "Status": "fix_deferred"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-53613",
+            "PkgName": "util-linux",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-53615",
+            "PkgName": "util-linux",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-78410",
+            "PkgName": "util-linux",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-53613",
+            "PkgName": "util-linux-extra",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-53615",
+            "PkgName": "util-linux-extra",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-78410",
+            "PkgName": "util-linux-extra",
+            "InstalledVersion": "2.38.1-5+deb12u3",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          },
+          {
+            "VulnerabilityID": "CVE-2023-45853",
+            "PkgName": "zlib1g",
+            "InstalledVersion": "1:1.2.13.dfsg-1",
+            "FixedVersion": null,
+            "Severity": "CRITICAL",
+            "SeveritySource": "nvd",
+            "Status": "will_not_fix"
+          },
+          {
+            "VulnerabilityID": "CVE-2026-85091",
+            "PkgName": "zlib1g",
+            "InstalledVersion": "1:1.2.13.dfsg-1",
+            "FixedVersion": null,
+            "Severity": "HIGH",
+            "SeveritySource": null,
+            "Status": "affected"
+          }
+        ]
+      },
+      {
+        "type": "cargo",
+        "counts": {
+          "MEDIUM": 2,
+          "LOW": 1
+        },
+        "high_or_critical": []
+      }
+    ],
+    "sbom": {
+      "format": "CycloneDX 1.7",
+      "components": 502,
+      "minizip_package_present": false,
+      "sha256": "b9f7de6cf59fc27337fd8a444ba1eb3fd4fa307ac368e345b152ebdf774efed0"
+    }
+  }
+}

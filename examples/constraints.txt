@@ -1,0 +1,23 @@
+# Indirect versions from the audited Linux ARM64 and AMD64 fixture images.
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+cffi==2.1.1
+charset-normalizer==3.5.2
+click==8.5.1
+h11==0.16.0
+httpcore==1.0.9
+httptools==0.9.0
+idna==3.20
+pycparser==3.12
+pydantic==2.14.4
+pydantic-core==2.50.5
+python-dotenv==1.2.4
+PyYAML==6.0.4
+typing-inspection==0.4.5
+typing-extensions==4.16.0
+urllib3==2.8.0
+uvloop==0.23.0
+watchfiles==1.3.0
+websockets==17.4

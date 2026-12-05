@@ -1,0 +1,225 @@
+config_version = 1
+
+[server]
+listen = "0.0.0.0:9443"
+public_origin = "https://localhost:9443"
+public_origin_env = "PUBLIC_ORIGIN"
+tls_cert = "/run/bap/tls/cert.pem"
+tls_key = "/run/bap/tls/key.pem"
+http2 = true
+trusted_edge = false
+development = true # HTTP only for local IdP/storage emulators. Session Cookie stays Secure.
+threads = 2
+shutdown_grace_seconds = 20
+http1_header_timeout_seconds = 4
+http2_handshake_timeout_seconds = 4
+http2_header_timeout_seconds = 4
+http2_idle_seconds = 4
+body_idle_seconds = 30
+max_header_bytes = 32768
+max_active_requests = 256
+
+[redis]
+url_env = "REDIS_URL"
+key_prefix = "bap:demo:v1"
+command_timeout_ms = 1000
+
+[auth]
+csrf_secret_env = "CSRF_SECRET"
+csrf_ttl_seconds = 900
+max_in_flight = 8
+login_burst = 60 # Shared login start burst. A separate limit applies to each client.
+
+[[auth.providers]]
+id = "demo"
+issuer_env = "OIDC_ISSUER"
+client_id_env = "OIDC_CLIENT_ID"
+client_secret_env = "OIDC_CLIENT_SECRET"
+scopes = ["openid", "profile", "offline_access"]
+transaction_ttl_seconds = 300
+timeout_ms = 5000
+
+[auth.session]
+issuer = "https://localhost:9443"
+audience = "bare-app-proxy-session"
+jwt_ttl_seconds = 900
+absolute_ttl_seconds = 604800
+idle_ttl_seconds = 1800
+signing_key_id = "v1"
+signing_key_env = "SESSION_SIGNING_KEY"
+refresh_encryption_key_env = "REFRESH_ENCRYPTION_KEY"
+
+[[backends]]
+id = "application"
+url = "http://127.0.0.1:8000"
+url_env = "APPLICATION_UPSTREAM"
+service_secret_env = "BACKEND_SERVICE_SECRET"
+connect_timeout_ms = 2000
+read_timeout_seconds = 30
+total_timeout_seconds = 60
+
+[[backends]]
+id = "streaming"
+url = "http://127.0.0.1:8000"
+service_secret_env = "BACKEND_SERVICE_SECRET"
+connect_timeout_ms = 2000
+read_timeout_seconds = 120
+total_timeout_seconds = 600
+
+[[backends]]
+id = "deadline-demo"
+url = "http://127.0.0.1:8000"
+service_secret_env = "BACKEND_SERVICE_SECRET"
+connect_timeout_ms = 2000
+read_timeout_seconds = 10
+total_timeout_seconds = 1
+
+[[backends]]
+id = "response-wait-demo"
+url = "http://127.0.0.1:8000"
+service_secret_env = "BACKEND_SERVICE_SECRET"
+connect_timeout_ms = 2000
+read_timeout_seconds = 2
+total_timeout_seconds = 10
+
+[[pools]]
+id = "default"
+max_in_flight = 16
+max_queued = 0
+max_wait_ms = 0
+
+[[pools]]
+id = "limited"
+max_in_flight = 2
+max_queued = 4
+max_wait_ms = 2000
+
+[[pools]]
+id = "streaming"
+max_in_flight = 8
+max_queued = 0
+max_wait_ms = 0
+
+[[routes]]
+id = "api"
+path_prefix = "/api/"
+backend = "application"
+pool = "default"
+max_body_bytes = 1048576
+[routes.rate]
+requests_per_second = 20
+burst = 40
+
+[[routes]]
+id = "fixture-shell"
+path_prefix = "/fixture-shell/"
+backend = "application"
+pool = "default"
+max_body_bytes = 1048576
+[routes.rate]
+requests_per_second = 20
+burst = 40
+
+[[routes]]
+id = "limited"
+path_prefix = "/api/limited/"
+backend = "application"
+pool = "limited"
+queue = true
+max_body_bytes = 1048576
+[routes.rate]
+requests_per_second = 100
+burst = 100
+
+[[routes]]
+id = "rate-demo"
+path_prefix = "/api/rate/"
+backend = "application"
+pool = "default"
+max_body_bytes = 1048576
+[routes.rate]
+requests_per_second = 2
+burst = 3
+
+[[routes]]
+id = "deadline-demo"
+path_prefix = "/api/deadline/"
+backend = "deadline-demo"
+pool = "limited"
+queue = true
+max_body_bytes = 1048576
+[routes.rate]
+requests_per_second = 20
+burst = 40
+
+[[routes]]
+id = "response-wait-demo"
+path_prefix = "/api/response-wait/"
+backend = "response-wait-demo"
+pool = "default"
+max_body_bytes = 1048576
+[routes.rate]
+requests_per_second = 20
+burst = 40
+
+[[routes]]
+id = "sse"
+path_prefix = "/api/stream/"
+backend = "streaming"
+pool = "streaming"
+max_body_bytes = 1048576
+[routes.rate]
+requests_per_second = 2
+burst = 4
+
+[[routes]]
+id = "websocket"
+path_prefix = "/api/ws/"
+backend = "streaming"
+pool = "streaming"
+websocket = true
+max_body_bytes = 1048576
+[routes.rate]
+requests_per_second = 2
+burst = 4
+
+[storage]
+provider = "azure"
+namespace = "demo-files-v1"
+max_upload_bytes = 52428800
+max_in_flight = 4
+uploads_per_day = 100
+downloads_per_day = 100
+requests_per_second = 20
+burst = 30
+connect_timeout_ms = 2000
+read_timeout_seconds = 3
+total_timeout_seconds = 600
+
+[storage.hooks]
+authorize_url = "http://127.0.0.1:8000/internal/storage/authorize"
+authorize_url_env = "STORAGE_AUTH_HOOK_URL"
+complete_url = "http://127.0.0.1:8000/internal/storage/completed"
+complete_url_env = "STORAGE_COMPLETE_HOOK_URL"
+service_secret_env = "HOOK_SERVICE_SECRET"
+timeout_ms = 1000
+max_in_flight = 4
+completion_queue = 16
+
+[storage.azure]
+account_env = "AZURE_STORAGE_ACCOUNT"
+key_env = "AZURE_STORAGE_KEY"
+container = "user-files"
+endpoint_env = "AZURE_STORAGE_ENDPOINT"
+api_version = "2023-11-03"
+
+[assets]
+directory = "/app/public"
+index_file = "index.html"
+url_prefix = "/static/"
+spa_prefixes = ["/app/", "/admin/", "/fixture-shell/"]
+max_in_flight = 32
+
+[logging]
+level = "info"
+buffer_lines = 4096

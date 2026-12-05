@@ -1,0 +1,22 @@
+test_authorization_ownership_and_state (test_fixtures.BackendTests.test_authorization_ownership_and_state) ... ok
+test_completion_is_idempotent_and_checks_conflict (test_fixtures.BackendTests.test_completion_is_idempotent_and_checks_conflict) ... ok
+test_failed_service_auth_on_completion (test_fixtures.BackendTests.test_failed_service_auth_on_completion) ... ok
+test_hook_has_empty_body (test_fixtures.BackendTests.test_hook_has_empty_body) ... ok
+test_lost_completion_stays_pending (test_fixtures.BackendTests.test_lost_completion_stays_pending) ... ok
+test_requires_gateway_credential (test_fixtures.BackendTests.test_requires_gateway_credential) ... ok
+test_unknown_file_and_foreign_file_hidden (test_fixtures.BackendTests.test_unknown_file_and_foreign_file_hidden) ... ok
+test_websocket_service_boundary (test_fixtures.BackendTests.test_websocket_service_boundary) ... ok
+test_client_secret_required (test_fixtures.IdpTests.test_client_secret_required) ... ok
+test_code_one_use_pkce_nonce_and_signature (test_fixtures.IdpTests.test_code_one_use_pkce_nonce_and_signature) ... ok
+test_discovery_and_jwks (test_fixtures.IdpTests.test_discovery_and_jwks) ... ok
+test_redirect_uri_not_arbitrary (test_fixtures.IdpTests.test_redirect_uri_not_arbitrary) ... ok
+test_refresh_rotates_and_reuse_is_rejected (test_fixtures.IdpTests.test_refresh_rotates_and_reuse_is_rejected) ... ok
+test_wrong_pkce_rejected (test_fixtures.IdpTests.test_wrong_pkce_rejected) ... ok
+test_aws_published_get_signature (test_reference_vectors.ReferenceVectors.test_aws_published_get_signature) ... ok
+test_field_boundaries_are_not_ambiguous (test_reference_vectors.ReferenceVectors.test_field_boundaries_are_not_ambiguous) ... ok
+test_identity_and_object_golden_vectors (test_reference_vectors.ReferenceVectors.test_identity_and_object_golden_vectors) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.152s
+
+OK

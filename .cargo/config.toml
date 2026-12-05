@@ -1,0 +1,5 @@
+[resolver]
+incompatible-rust-versions = "fallback"
+
+[env]
+OPENSSL_NO_VENDOR = "1"

@@ -1,0 +1,3317 @@
+{
+  "snapshot": {
+    "head": "02f9bc63daa988919c3870c709d22099165f2bd3",
+    "files": 74,
+    "sha256": "57bc8f3273bea89fd95b568b19ceb2f324fa5ebf85f175711cf0a0b888412123",
+    "started_utc": "2026-11-18T14:47:02.340511+00:00",
+    "recorded_utc": "2026-11-18T15:19:08.068064+00:00",
+    "rust_toolchain": "rustc 1.94.1 (e408947bf 2026-03-25)",
+    "python": "Python 3.13.13",
+    "node": "v22.16.0",
+    "local_eval_images": {
+      "azure": {
+        "provider": "azure",
+        "services": {
+          "proxy": {
+            "image_id": "sha256:b46c194d1d32b3d9ef53368694a680b3c180c07548db0ad8ebac39cea9771425",
+            "repo_digests": [
+              "bare-app-proxy@sha256:b46c194d1d32b3d9ef53368694a680b3c180c07548db0ad8ebac39cea9771425"
+            ],
+            "running": true,
+            "health": "healthy"
+          },
+          "redis": {
+            "image_id": "sha256:59b6e694653476de2c992937ebe1c64182af4728e54bb49e9b7a6c26614d8933",
+            "repo_digests": [
+              "redis@sha256:59b6e694653476de2c992937ebe1c64182af4728e54bb49e9b7a6c26614d8933"
+            ],
+            "running": true,
+            "health": "healthy"
+          },
+          "backend": {
+            "image_id": "sha256:682ec637197b3fdb779250032603111a50bcd862116735cd83f3eb4e41e23121",
+            "repo_digests": [
+              "bare-app-proxy-fixtures@sha256:682ec637197b3fdb779250032603111a50bcd862116735cd83f3eb4e41e23121"
+            ],
+            "running": true,
+            "health": "healthy"
+          },
+          "idp": {
+            "image_id": "sha256:682ec637197b3fdb779250032603111a50bcd862116735cd83f3eb4e41e23121",
+            "repo_digests": [
+              "bare-app-proxy-fixtures@sha256:682ec637197b3fdb779250032603111a50bcd862116735cd83f3eb4e41e23121"
+            ],
+            "running": true,
+            "health": "healthy"
+          },
+          "azurite": {
+            "image_id": "sha256:647c63a91102a9d8e8000aab803436e1fc85fbb285e7ce830a82ee5d6661cf37",
+            "repo_digests": [
+              "mcr.microsoft.com/azure-storage/azurite@sha256:647c63a91102a9d8e8000aab803436e1fc85fbb285e7ce830a82ee5d6661cf37"
+            ],
+            "running": true,
+            "health": null
+          }
+        }
+      },
+      "s3": {
+        "provider": "s3",
+        "services": {
+          "proxy": {
+            "image_id": "sha256:74caf92fb090d73efef45a63901a3e3252d2afad0125566d74f574be7e1febb8",
+            "repo_digests": [
+              "bare-app-proxy@sha256:74caf92fb090d73efef45a63901a3e3252d2afad0125566d74f574be7e1febb8"
+            ],
+            "running": true,
+            "health": "healthy"
+          },
+          "redis": {
+            "image_id": "sha256:59b6e694653476de2c992937ebe1c64182af4728e54bb49e9b7a6c26614d8933",
+            "repo_digests": [
+              "redis@sha256:59b6e694653476de2c992937ebe1c64182af4728e54bb49e9b7a6c26614d8933"
+            ],
+            "running": true,
+            "health": "healthy"
+          },
+          "backend": {
+            "image_id": "sha256:69180c7021f1f11051c57d5c39273877a2f5878329cc93b09c9567a7d814128e",
+            "repo_digests": [
+              "bare-app-proxy-fixtures@sha256:69180c7021f1f11051c57d5c39273877a2f5878329cc93b09c9567a7d814128e"
+            ],
+            "running": true,
+            "health": "healthy"
+          },
+          "idp": {
+            "image_id": "sha256:69180c7021f1f11051c57d5c39273877a2f5878329cc93b09c9567a7d814128e",
+            "repo_digests": [
+              "bare-app-proxy-fixtures@sha256:69180c7021f1f11051c57d5c39273877a2f5878329cc93b09c9567a7d814128e"
+            ],
+            "running": true,
+            "health": "healthy"
+          },
+          "minio": {
+            "image_id": "sha256:30f2d98119860f7b2baad49d73869dd337ac299391cc1467d96c83a49c565c0f",
+            "repo_digests": [
+              "bare-app-proxy-minio@sha256:30f2d98119860f7b2baad49d73869dd337ac299391cc1467d96c83a49c565c0f"
+            ],
+            "running": true,
+            "health": null
+          }
+        }
+      }
+    },
+    "minio_fixture": {
+      "asset": "https://github.com/minio/minio/releases/download/RELEASE.2025-04-22T22-12-26Z/minio.linux-arm64.RELEASE.2025-04-22T22-12-26Z",
+      "sha256": "6c2f3142c94240206123177f4ba1e360daa5d1e0a4962e90757ef4f92c3ab57c",
+      "minio_version": "minio version RELEASE.2025-04-22T22-12-26Z (commit-id=0d7408fc9969caf07de6a8c3a84f9fbb10a6739e)",
+      "local_image": "bare-app-proxy-minio:acceptance-4pbfm3jt"
+    },
+    "proxy_only_image": {
+      "tag": "bare-app-proxy:acceptance-proxy-4pbfm3jt",
+      "image_id": "sha256:c153772cebd3200b87c9fa3cb5b5d82e177b982955c90f4c4cc9f09b5761bcd0",
+      "os_arch": "linux/arm64",
+      "entrypoint": [
+        "bare-app-proxy"
+      ],
+      "user": "10001:10001",
+      "stop_signal": "SIGTERM",
+      "runtime_output": [
+        "uid=10001",
+        "BareAppProxy 0.1.0",
+        "runtime checks passed"
+      ],
+      "merged_filesystem_entries": 4896,
+      "unexpected_paths": []
+    },
+    "docker": {
+      "version": "29.9.3",
+      "server_arch": "linux/arm64",
+      "vm_cpus": 2,
+      "vm_memory_bytes": 4107341824
+    }
+  },
+  "baseline": {
+    "cargo_fmt": {
+      "status": "FAIL",
+      "exit_code": 1
+    },
+    "cargo_test": {
+      "status": "PASS",
+      "successful_tests": [
+        "input::tests::ranges",
+        "input::tests::file_id_boundaries",
+        "input::tests::paths_are_checked_once",
+        "crypto::tests::stable_cross_language_vectors",
+        "crypto::tests::encodings_are_unambiguous_and_domain_separated",
+        "headers::tests::untrusted_identity_is_removed_including_duplicates",
+        "headers::tests::backend_cannot_set_gateway_cookie",
+        "storage::tests::azure_zero_length_is_empty_in_signature",
+        "crypto::tests::vault_aad_and_key_binding",
+        "crypto::tests::csrf_session_expiry_and_tampering",
+        "storage::tests::s3_aws_published_example",
+        "admission::tests::active_permits_are_bounded_and_released",
+        "admission::tests::queue_slots_are_bounded"
+      ]
+    },
+    "cargo_clippy": {
+      "status": "PASS",
+      "warnings_present": true
+    },
+    "release_build": {
+      "status": "PASS",
+      "warnings": 2
+    },
+    "python_fixtures_and_vectors": {
+      "status": "PASS",
+      "successful_tests": [
+        "test_authorization_ownership_and_state (test_fixtures.BackendTests.test_authorization_ownership_and_state)",
+        "test_completion_is_idempotent_and_checks_conflict (test_fixtures.BackendTests.test_completion_is_idempotent_and_checks_conflict)",
+        "test_failed_service_auth_on_completion (test_fixtures.BackendTests.test_failed_service_auth_on_completion)",
+        "test_hook_has_empty_body (test_fixtures.BackendTests.test_hook_has_empty_body)",
+        "test_lost_completion_stays_pending (test_fixtures.BackendTests.test_lost_completion_stays_pending)",
+        "test_requires_gateway_credential (test_fixtures.BackendTests.test_requires_gateway_credential)",
+        "test_unknown_file_and_foreign_file_hidden (test_fixtures.BackendTests.test_unknown_file_and_foreign_file_hidden)",
+        "test_websocket_service_boundary (test_fixtures.BackendTests.test_websocket_service_boundary)",
+        "test_client_secret_required (test_fixtures.IdpTests.test_client_secret_required)",
+        "test_code_one_use_pkce_nonce_and_signature (test_fixtures.IdpTests.test_code_one_use_pkce_nonce_and_signature)",
+        "test_discovery_and_jwks (test_fixtures.IdpTests.test_discovery_and_jwks)",
+        "test_redirect_uri_not_arbitrary (test_fixtures.IdpTests.test_redirect_uri_not_arbitrary)",
+        "test_refresh_rotates_and_reuse_is_rejected (test_fixtures.IdpTests.test_refresh_rotates_and_reuse_is_rejected)",
+        "test_wrong_pkce_rejected (test_fixtures.IdpTests.test_wrong_pkce_rejected)",
+        "test_aws_published_get_signature (test_reference_vectors.ReferenceVectors.test_aws_published_get_signature)",
+        "test_field_boundaries_are_not_ambiguous (test_reference_vectors.ReferenceVectors.test_field_boundaries_are_not_ambiguous)",
+        "test_identity_and_object_golden_vectors (test_reference_vectors.ReferenceVectors.test_identity_and_object_golden_vectors)"
+      ]
+    },
+    "python_offline": {
+      "passed": true,
+      "syntax_checks": {
+        "toml": 7,
+        "python": 8,
+        "json": 3,
+        "shell": 3,
+        "yaml": 2
+      },
+      "config_cross_references": 3
+    },
+    "frontend": {
+      "status": "PASS",
+      "ran": [
+        "npm ci on a provisional lockfile",
+        "tsc --noEmit",
+        "vite build"
+      ]
+    }
+  },
+  "config": {
+    "binary_version": "BareAppProxy 0.1.0",
+    "profile": "P0 compiled CLI",
+    "checks": [
+      {
+        "case": "CFG-001",
+        "name": "demo.azure",
+        "result": "PASS",
+        "expected_exit": "zero",
+        "exit_code": 0,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-001",
+        "name": "demo.s3",
+        "result": "PASS",
+        "expected_exit": "zero",
+        "exit_code": 0,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-001",
+        "name": "production.example",
+        "result": "PASS",
+        "expected_exit": "zero",
+        "exit_code": 0,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-002",
+        "name": "malformed TOML",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-002",
+        "name": "duplicate TOML key",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-002",
+        "name": "missing required setting",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-003",
+        "name": "unsupported config version",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-003",
+        "name": "unknown setting",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-004",
+        "name": "missing",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-004",
+        "name": "empty",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-004",
+        "name": "whitespace",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-005",
+        "name": "not base64",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-005",
+        "name": "31 bytes",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-005",
+        "name": "33 bytes",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-006",
+        "name": "shared CSRF/signing key",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-007",
+        "name": "valid previous signing key",
+        "result": "PASS",
+        "expected_exit": "zero",
+        "exit_code": 0,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-007",
+        "name": "duplicate signing key ID",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-007",
+        "name": "missing previous key",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-008",
+        "name": "invalid canonical public origin",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-008",
+        "name": "invalid canonical public origin",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-008",
+        "name": "invalid canonical public origin",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-008",
+        "name": "invalid canonical public origin",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-008",
+        "name": "invalid canonical public origin",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-009",
+        "name": "invalid backend URL profile",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-009",
+        "name": "invalid backend URL profile",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-009",
+        "name": "invalid backend URL profile",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-009",
+        "name": "invalid backend URL profile",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-009",
+        "name": "invalid backend URL profile",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-009",
+        "name": "HTTP issuer unavailable in production",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-010",
+        "name": "backend URL path",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-010",
+        "name": "hook outside internal",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-011",
+        "name": "certificate without private key",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-011",
+        "name": "edge without TLS contract",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-013",
+        "name": "threads",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-013",
+        "name": "threads upper bound",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-013",
+        "name": "header bound",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-013",
+        "name": "request limit",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-013",
+        "name": "idle timeout",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-014",
+        "name": "unknown pool reference",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-014",
+        "name": "duplicate backend identity",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-015",
+        "name": "duplicate route prefix",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-015",
+        "name": "non-canonical route prefix",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-016",
+        "name": "reserved auth",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-016",
+        "name": "reserved storage",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-016",
+        "name": "reserved internal",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-016",
+        "name": "reserved health",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-016",
+        "name": "reserved static",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-017",
+        "name": "queue slots without wait",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-017",
+        "name": "queue wait above 30 seconds",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-017",
+        "name": "queue slots above maximum",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-018",
+        "name": "WebSocket queue configuration",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-019",
+        "name": "storage disabled",
+        "result": "PASS",
+        "expected_exit": "zero",
+        "exit_code": 0,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-019",
+        "name": "missing storage hook",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-019",
+        "name": "selected provider settings missing",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-020",
+        "name": "Azure key not base64",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-020",
+        "name": "S3 bucket syntax",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-021",
+        "name": "missing static root",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-021",
+        "name": "index outside root",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-021",
+        "name": "missing index",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-022",
+        "name": "env overrides invalid static URL",
+        "result": "PASS",
+        "expected_exit": "zero",
+        "exit_code": 0,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-023",
+        "name": "valid syntax with unavailable dependency endpoints",
+        "result": "PASS",
+        "expected_exit": "zero",
+        "exit_code": 0,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      },
+      {
+        "case": "CFG-024",
+        "name": "header-invalid configured service credential",
+        "result": "PASS",
+        "expected_exit": "nonzero",
+        "exit_code": 1,
+        "secret_values_absent": true,
+        "expected_diagnostic_found": true
+      }
+    ]
+  },
+  "profiles": {
+    "azure": {
+      "smoke": {
+        "suite": "running-rust-proxy-smoke",
+        "passed": true,
+        "checks": [
+          {
+            "name": "liveness",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "readiness",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "anonymous API denied",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "internal hook not exposed",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "alice: fixture login form",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "alice: OIDC callback",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "alice: session",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "alice: no token exposure",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "fixture control",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "normal proxy",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "identity regenerated",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "session and reserved headers removed",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "CSRF missing denied",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "foreign origin denied",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "CSRF valid",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "application allocates file ID",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "pending download denied",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "upload committed",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "completion received by application",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "download bytes",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "download is attachment",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "single range",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "HEAD",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "bob: fixture login form",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "bob: OIDC callback",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "bob: session",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "bob: no token exposure",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "different principal",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "other user's file denied",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "other session CSRF denied",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "fixture control",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "hook redirect fails closed",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "fixture control",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "application allocates file ID",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "notification failure doesn't undo storage success",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "lost notification leaves application pending",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "conditional PUT prohibits overwrite after lost notification",
+            "passed": true,
+            "detail": "409"
+          },
+          {
+            "name": "fixture control",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "application allocates file ID",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "zero byte upload",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "zero byte completed",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "zero byte download",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded queue accepts and sheds",
+            "passed": true,
+            "detail": "[200, 200, 503, 200, 200, 200, 503, 200, 503, 503, 503, 503]"
+          },
+          {
+            "name": "concurrency maximum",
+            "passed": true,
+            "detail": "2"
+          },
+          {
+            "name": "rate limit",
+            "passed": true,
+            "detail": "[200, 429, 429, 429, 429, 200, 429, 429, 429, 429, 200, 429]"
+          },
+          {
+            "name": "SSE headers",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "SSE isn't fully buffered",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "refresh",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "refresh preserves principal",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "logout",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "copied JWT revoked",
+            "passed": true,
+            "detail": ""
+          }
+        ]
+      },
+      "supplemental": {
+        "profile": "P2-Azurite",
+        "checks": [
+          {
+            "case_ids": [
+              "SES-009",
+              "SES-021"
+            ],
+            "case": "cookie attributes and /auth/me policy",
+            "result": "PASS",
+            "observation": {
+              "cookie_attrs": [
+                "httponly",
+                "max-age",
+                "path",
+                "samesite",
+                "secure"
+              ],
+              "cookie_path_root": true,
+              "me_cache_control": "no-store"
+            }
+          },
+          {
+            "case_ids": [
+              "HTTP-001",
+              "HTTP-010",
+              "HTTP-015",
+              "ERR-007"
+            ],
+            "case": "normal API methods, bytes and request correlation",
+            "result": "PASS",
+            "observation": {
+              "methods": 5,
+              "distinct_request_ids": 5
+            }
+          },
+          {
+            "case_ids": [
+              "STA-001",
+              "STA-002",
+              "STA-003",
+              "STA-006",
+              "STA-008",
+              "STA-009"
+            ],
+            "case": "static and SPA routing with built assets",
+            "result": "PASS",
+            "observation": {
+              "asset_count": 2,
+              "cache_control": "no-cache"
+            }
+          },
+          {
+            "case_ids": [
+              "STA-010",
+              "ERR-001",
+              "ERR-005",
+              "HTTP-014"
+            ],
+            "case": "health methods, error envelope and normal size guard",
+            "result": "PASS",
+            "observation": {
+              "health": 200,
+              "unauthenticated": 401,
+              "backend_validation": 422,
+              "api_size_guard": 413
+            }
+          },
+          {
+            "case_ids": [
+              "DWL-005",
+              "DWL-007",
+              "DWL-009"
+            ],
+            "case": "valid single ranges and unsatisfiable range",
+            "result": "FAIL",
+            "observation": {
+              "reason": "valid Range variant returned 502"
+            }
+          },
+          {
+            "case_ids": [
+              "HOOK-004",
+              "HOOK-005",
+              "HOOK-007"
+            ],
+            "case": "authorization deny/unavailable/timeout and recovery",
+            "result": "PASS",
+            "observation": {
+              "deny": [
+                403,
+                "storage_denied"
+              ],
+              "unavailable": [
+                503,
+                "authorization_contract_error"
+              ],
+              "timeout": [
+                503,
+                "authorization_unavailable"
+              ]
+            }
+          },
+          {
+            "case_ids": [
+              "HTTP-019"
+            ],
+            "case": "SSE event sequence and delivery cadence",
+            "result": "PASS",
+            "observation": {
+              "ids": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "first_four_span_ms": 763
+            }
+          },
+          {
+            "case_ids": [
+              "HTTP-020",
+              "ID-014"
+            ],
+            "case": "WebSocket upgrade, echo, ping and close",
+            "result": "PASS",
+            "observation": {
+              "upgrade": 101,
+              "echo_messages": 2,
+              "ping_pong": true
+            }
+          },
+          {
+            "case_ids": [
+              "HTTP-016"
+            ],
+            "case": "TLS HTTP/2 negotiation observation",
+            "result": "PASS",
+            "observation": {
+              "http_status": 200,
+              "negotiated_http_version": "1.1",
+              "only_health_probe": true
+            }
+          },
+          {
+            "case_ids": [
+              "QUE-001",
+              "QUE-003",
+              "QUE-004",
+              "QUE-009"
+            ],
+            "case": "exact queue boundaries and recovery",
+            "result": "PASS",
+            "observation": {
+              "active": 2,
+              "queue_timeouts": 4,
+              "queue_full": 1,
+              "backlog_reached_backend": 0
+            }
+          },
+          {
+            "case_ids": [
+              "QUE-006"
+            ],
+            "case": "cancel a normal waiting request",
+            "result": "PASS",
+            "observation": {
+              "held_requests": 2,
+              "closed_waiters_reached_backend": 0
+            }
+          },
+          {
+            "case_ids": [
+              "UPL-017",
+              "REL-001"
+            ],
+            "case": "concurrent conditional writes",
+            "result": "PASS",
+            "observation": {
+              "status_codes": [
+                201,
+                409
+              ],
+              "winning_object_bytes": 131072,
+              "winner_verified": true
+            }
+          },
+          {
+            "case_ids": [
+              "UPL-002",
+              "UPL-011",
+              "UPL-019",
+              "DWL-011",
+              "PERF-001",
+              "PERF-002",
+              "PERF-006"
+            ],
+            "case": "paced verified transfer and RSS, bytes=1048576, concurrency=1",
+            "result": "PASS",
+            "observation": {
+              "bytes_per_object": 1048576,
+              "target_concurrency": 1,
+              "throttle_bytes_per_second_per_client": 262144,
+              "put_status": [
+                201
+              ],
+              "bytes_received": [
+                1048576
+              ],
+              "sha256_matches": true
+            }
+          },
+          {
+            "case_ids": [
+              "UPL-002",
+              "UPL-011",
+              "UPL-019",
+              "DWL-011",
+              "PERF-001",
+              "PERF-002",
+              "PERF-006"
+            ],
+            "case": "paced verified transfer and RSS, bytes=52428800, concurrency=1",
+            "result": "PASS",
+            "observation": {
+              "bytes_per_object": 52428800,
+              "target_concurrency": 1,
+              "throttle_bytes_per_second_per_client": 8388608,
+              "put_status": [
+                201
+              ],
+              "bytes_received": [
+                52428800
+              ],
+              "sha256_matches": true
+            }
+          },
+          {
+            "case_ids": [
+              "UPL-002",
+              "UPL-011",
+              "UPL-019",
+              "DWL-011",
+              "PERF-001",
+              "PERF-002",
+              "PERF-006"
+            ],
+            "case": "paced verified transfer and RSS, bytes=52428800, concurrency=2",
+            "result": "PASS",
+            "observation": {
+              "bytes_per_object": 52428800,
+              "target_concurrency": 2,
+              "throttle_bytes_per_second_per_client": 8388608,
+              "put_status": [
+                201,
+                201
+              ],
+              "bytes_received": [
+                52428800,
+                52428800
+              ],
+              "sha256_matches": true
+            }
+          },
+          {
+            "case_ids": [
+              "RATE-008",
+              "RATE-009",
+              "DWL-012"
+            ],
+            "case": "daily download cap, HEAD exemption and UTC Retry-After",
+            "result": "PASS",
+            "observation": {
+              "successful_full_gets": 99,
+              "successful_ranged_gets": 1,
+              "head_at_limit": 200,
+              "first_over_limit": 429,
+              "retry_after_s": 32149,
+              "agrees_with_next_utc_midnight": true
+            }
+          },
+          {
+            "case_ids": [
+              "SES-007",
+              "STA-011",
+              "RATE-010",
+              "RATE-011",
+              "REL-006"
+            ],
+            "case": "isolated Redis outage and recovery",
+            "result": "PASS",
+            "observation": {
+              "liveness": 200,
+              "readiness": 503,
+              "protected_api": 503,
+              "protected_error": "store_timeout",
+              "readiness_recovered": true,
+              "retained_authenticated_session": 200
+            }
+          },
+          {
+            "case_ids": [
+              "ERR-007",
+              "ERR-008",
+              "SEC-046"
+            ],
+            "case": "correlated gateway logs and synthetic confidentiality markers",
+            "result": "PASS",
+            "observation": {
+              "access_events_sampled": 407,
+              "denial_events_sampled": 24,
+              "correlated_request": true,
+              "body_query_principal_and_secret_sentinels_absent": true
+            }
+          }
+        ],
+        "memory_samples": [
+          {
+            "label": "PUT 1048576 bytes x 1",
+            "baseline_kib": [
+              21420,
+              21420,
+              21420,
+              21420
+            ],
+            "samples_rss_kib": [
+              [
+                0.065,
+                21420
+              ],
+              [
+                0.345,
+                21420
+              ],
+              [
+                0.616,
+                21420
+              ],
+              [
+                0.88,
+                21420
+              ],
+              [
+                1.152,
+                21420
+              ],
+              [
+                1.426,
+                21420
+              ],
+              [
+                1.701,
+                21420
+              ],
+              [
+                1.959,
+                21420
+              ],
+              [
+                2.232,
+                21420
+              ],
+              [
+                2.507,
+                21420
+              ],
+              [
+                2.781,
+                21420
+              ],
+              [
+                3.059,
+                21420
+              ],
+              [
+                3.342,
+                21420
+              ],
+              [
+                3.625,
+                21420
+              ],
+              [
+                3.91,
+                21420
+              ]
+            ],
+            "elapsed_s": 4.025,
+            "median_baseline_kib": 21420.0,
+            "peak_sample_kib": 21420,
+            "peak_delta_kib": 0.0
+          },
+          {
+            "label": "GET 1048576 bytes x 1",
+            "baseline_kib": [
+              21424,
+              21424,
+              21424,
+              21424
+            ],
+            "samples_rss_kib": [
+              [
+                0.04,
+                21488
+              ],
+              [
+                0.321,
+                21488
+              ],
+              [
+                0.6,
+                21488
+              ],
+              [
+                0.862,
+                21488
+              ],
+              [
+                1.114,
+                21488
+              ],
+              [
+                1.367,
+                21488
+              ],
+              [
+                1.622,
+                21488
+              ],
+              [
+                1.893,
+                21488
+              ],
+              [
+                2.166,
+                21488
+              ],
+              [
+                2.444,
+                21488
+              ],
+              [
+                2.729,
+                21488
+              ],
+              [
+                3.012,
+                21488
+              ],
+              [
+                3.283,
+                21488
+              ],
+              [
+                3.553,
+                21488
+              ],
+              [
+                3.83,
+                21488
+              ]
+            ],
+            "elapsed_s": 4.021,
+            "median_baseline_kib": 21424.0,
+            "peak_sample_kib": 21488,
+            "peak_delta_kib": 64.0
+          },
+          {
+            "label": "PUT 52428800 bytes x 1",
+            "baseline_kib": [
+              21488,
+              21488,
+              21488,
+              21488
+            ],
+            "samples_rss_kib": [
+              [
+                0.059,
+                21488
+              ],
+              [
+                0.32,
+                21488
+              ],
+              [
+                0.569,
+                21488
+              ],
+              [
+                0.819,
+                21488
+              ],
+              [
+                1.079,
+                21488
+              ],
+              [
+                1.332,
+                21488
+              ],
+              [
+                1.584,
+                21488
+              ],
+              [
+                1.837,
+                21488
+              ],
+              [
+                2.088,
+                21488
+              ],
+              [
+                2.341,
+                21488
+              ],
+              [
+                2.591,
+                21488
+              ],
+              [
+                2.843,
+                21488
+              ],
+              [
+                3.09,
+                21488
+              ],
+              [
+                3.34,
+                21488
+              ],
+              [
+                3.6,
+                21488
+              ],
+              [
+                3.854,
+                21488
+              ],
+              [
+                4.107,
+                21488
+              ],
+              [
+                4.368,
+                21488
+              ],
+              [
+                4.619,
+                21488
+              ],
+              [
+                4.868,
+                21488
+              ],
+              [
+                5.114,
+                21488
+              ],
+              [
+                5.368,
+                21488
+              ],
+              [
+                5.621,
+                21488
+              ],
+              [
+                5.876,
+                21488
+              ],
+              [
+                6.131,
+                21488
+              ],
+              [
+                6.386,
+                21488
+              ]
+            ],
+            "elapsed_s": 6.48,
+            "median_baseline_kib": 21488.0,
+            "peak_sample_kib": 21488,
+            "peak_delta_kib": 0.0
+          },
+          {
+            "label": "GET 52428800 bytes x 1",
+            "baseline_kib": [
+              21532,
+              21532,
+              21532,
+              21532
+            ],
+            "samples_rss_kib": [
+              [
+                0.063,
+                21748
+              ],
+              [
+                0.332,
+                21748
+              ],
+              [
+                0.593,
+                21748
+              ],
+              [
+                0.864,
+                21748
+              ],
+              [
+                1.134,
+                21748
+              ],
+              [
+                1.417,
+                21748
+              ],
+              [
+                1.679,
+                21748
+              ],
+              [
+                1.942,
+                21748
+              ],
+              [
+                2.221,
+                21748
+              ],
+              [
+                2.496,
+                21748
+              ],
+              [
+                2.772,
+                21748
+              ],
+              [
+                3.042,
+                21748
+              ],
+              [
+                3.321,
+                21748
+              ],
+              [
+                3.59,
+                21748
+              ],
+              [
+                3.85,
+                21748
+              ],
+              [
+                4.116,
+                21760
+              ],
+              [
+                4.382,
+                21760
+              ],
+              [
+                4.659,
+                21760
+              ],
+              [
+                4.937,
+                21760
+              ],
+              [
+                5.208,
+                21760
+              ],
+              [
+                5.483,
+                21760
+              ],
+              [
+                5.744,
+                21760
+              ],
+              [
+                6.021,
+                21760
+              ],
+              [
+                6.304,
+                21760
+              ]
+            ],
+            "elapsed_s": 6.304,
+            "median_baseline_kib": 21532.0,
+            "peak_sample_kib": 21760,
+            "peak_delta_kib": 228.0
+          },
+          {
+            "label": "PUT 52428800 bytes x 2",
+            "baseline_kib": [
+              21760,
+              21760,
+              21760,
+              21760
+            ],
+            "samples_rss_kib": [
+              [
+                0.065,
+                21760
+              ],
+              [
+                0.314,
+                21760
+              ],
+              [
+                0.562,
+                21760
+              ],
+              [
+                0.809,
+                21760
+              ],
+              [
+                1.058,
+                21760
+              ],
+              [
+                1.309,
+                21760
+              ],
+              [
+                1.566,
+                21760
+              ],
+              [
+                1.814,
+                21760
+              ],
+              [
+                2.063,
+                21760
+              ],
+              [
+                2.313,
+                21760
+              ],
+              [
+                2.562,
+                21760
+              ],
+              [
+                2.807,
+                21760
+              ],
+              [
+                3.059,
+                21760
+              ],
+              [
+                3.313,
+                21760
+              ],
+              [
+                3.563,
+                21760
+              ],
+              [
+                3.812,
+                21760
+              ],
+              [
+                4.06,
+                21760
+              ],
+              [
+                4.318,
+                21760
+              ],
+              [
+                4.567,
+                21760
+              ],
+              [
+                4.828,
+                21760
+              ],
+              [
+                5.073,
+                21760
+              ],
+              [
+                5.326,
+                21760
+              ],
+              [
+                5.577,
+                21760
+              ],
+              [
+                5.827,
+                21760
+              ],
+              [
+                6.073,
+                21760
+              ],
+              [
+                6.326,
+                21760
+              ]
+            ],
+            "elapsed_s": 6.505,
+            "median_baseline_kib": 21760.0,
+            "peak_sample_kib": 21760,
+            "peak_delta_kib": 0.0
+          },
+          {
+            "label": "GET 52428800 bytes x 2",
+            "baseline_kib": [
+              21784,
+              21784,
+              21784,
+              21784
+            ],
+            "samples_rss_kib": [
+              [
+                0.072,
+                22304
+              ],
+              [
+                0.341,
+                22432
+              ],
+              [
+                0.605,
+                22688
+              ],
+              [
+                0.87,
+                22432
+              ],
+              [
+                1.13,
+                22624
+              ],
+              [
+                1.405,
+                22304
+              ],
+              [
+                1.67,
+                22752
+              ],
+              [
+                1.944,
+                22368
+              ],
+              [
+                2.206,
+                22432
+              ],
+              [
+                2.468,
+                22688
+              ],
+              [
+                2.736,
+                22432
+              ],
+              [
+                3.008,
+                22752
+              ],
+              [
+                3.277,
+                22432
+              ],
+              [
+                3.54,
+                22432
+              ],
+              [
+                3.803,
+                22432
+              ],
+              [
+                4.071,
+                22432
+              ],
+              [
+                4.336,
+                22752
+              ],
+              [
+                4.588,
+                22432
+              ],
+              [
+                4.843,
+                22384
+              ],
+              [
+                5.112,
+                22384
+              ],
+              [
+                5.391,
+                22448
+              ],
+              [
+                5.664,
+                21928
+              ],
+              [
+                5.924,
+                21928
+              ],
+              [
+                6.196,
+                21928
+              ]
+            ],
+            "elapsed_s": 6.283,
+            "median_baseline_kib": 21784.0,
+            "peak_sample_kib": 22752,
+            "peak_delta_kib": 968.0
+          }
+        ]
+      },
+      "named_range_followup": {
+        "profile": "P2-Azurite",
+        "checks": [
+          {
+            "case_ids": [
+              "DWL-005"
+            ],
+            "case": "start-end",
+            "result": "PASS",
+            "observation": {
+              "status": 206,
+              "bytes": 1,
+              "matches_expected_bytes": true,
+              "content_range": "bytes 0-0/64"
+            }
+          },
+          {
+            "case_ids": [
+              "DWL-005"
+            ],
+            "case": "open-ended",
+            "result": "PASS",
+            "observation": {
+              "status": 206,
+              "bytes": 54,
+              "matches_expected_bytes": true,
+              "content_range": "bytes 10-63/64"
+            }
+          },
+          {
+            "case_ids": [
+              "DWL-005"
+            ],
+            "case": "suffix",
+            "result": "FAIL",
+            "observation": {
+              "status": 502,
+              "bytes": 0,
+              "matches_expected_bytes": false,
+              "content_range": null
+            }
+          },
+          {
+            "case_ids": [
+              "DWL-007"
+            ],
+            "case": "unsatisfiable",
+            "result": "PASS",
+            "observation": {
+              "status": 416,
+              "bytes": 0,
+              "matches_expected_bytes": true,
+              "content_range": "bytes */64"
+            }
+          }
+        ],
+        "memory_samples": []
+      },
+      "shutdown": {
+        "profile": "P2-Azurite",
+        "checks": [
+          {
+            "case_ids": [
+              "REL-020"
+            ],
+            "case": "local SIGTERM drain with a normal in-flight request",
+            "result": "FAIL",
+            "observation": {
+              "reason": "bounded in-flight operation was interrupted during local SIGTERM"
+            }
+          }
+        ],
+        "memory_samples": []
+      }
+    },
+    "s3": {
+      "smoke": {
+        "suite": "running-rust-proxy-smoke",
+        "passed": true,
+        "checks": [
+          {
+            "name": "liveness",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "readiness",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "anonymous API denied",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "internal hook not exposed",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "alice: fixture login form",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "alice: OIDC callback",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "alice: session",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "alice: no token exposure",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "fixture control",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "normal proxy",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "identity regenerated",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "session and reserved headers removed",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "CSRF missing denied",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "foreign origin denied",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "CSRF valid",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "application allocates file ID",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "pending download denied",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "upload committed",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "completion received by application",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "download bytes",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "download is attachment",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "single range",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "HEAD",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "bob: fixture login form",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "bob: OIDC callback",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "bob: session",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "bob: no token exposure",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "different principal",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "other user's file denied",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "other session CSRF denied",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "fixture control",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "hook redirect fails closed",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "fixture control",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "application allocates file ID",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "notification failure doesn't undo storage success",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "lost notification leaves application pending",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "conditional PUT prohibits overwrite after lost notification",
+            "passed": true,
+            "detail": "412"
+          },
+          {
+            "name": "fixture control",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "application allocates file ID",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "zero byte upload",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "zero byte completed",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "zero byte download",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded queue accepts and sheds",
+            "passed": true,
+            "detail": "[200, 200, 200, 503, 200, 200, 503, 200, 503, 503, 503, 503]"
+          },
+          {
+            "name": "concurrency maximum",
+            "passed": true,
+            "detail": "2"
+          },
+          {
+            "name": "rate limit",
+            "passed": true,
+            "detail": "[429, 429, 429, 429, 200, 429, 200, 429, 200, 429, 429, 429]"
+          },
+          {
+            "name": "SSE headers",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "SSE isn't fully buffered",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "refresh",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "refresh preserves principal",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "logout",
+            "passed": true,
+            "detail": ""
+          },
+          {
+            "name": "copied JWT revoked",
+            "passed": true,
+            "detail": ""
+          }
+        ]
+      },
+      "supplemental": {
+        "profile": "P3-MinIO",
+        "checks": [
+          {
+            "case_ids": [
+              "SES-009",
+              "SES-021"
+            ],
+            "case": "cookie attributes and /auth/me policy",
+            "result": "PASS",
+            "observation": {
+              "cookie_attrs": [
+                "httponly",
+                "max-age",
+                "path",
+                "samesite",
+                "secure"
+              ],
+              "cookie_path_root": true,
+              "me_cache_control": "no-store"
+            }
+          },
+          {
+            "case_ids": [
+              "HTTP-001",
+              "HTTP-010",
+              "HTTP-015",
+              "ERR-007"
+            ],
+            "case": "normal API methods, bytes and request correlation",
+            "result": "PASS",
+            "observation": {
+              "methods": 5,
+              "distinct_request_ids": 5
+            }
+          },
+          {
+            "case_ids": [
+              "STA-001",
+              "STA-002",
+              "STA-003",
+              "STA-006",
+              "STA-008",
+              "STA-009"
+            ],
+            "case": "static and SPA routing with built assets",
+            "result": "PASS",
+            "observation": {
+              "asset_count": 2,
+              "cache_control": "no-cache"
+            }
+          },
+          {
+            "case_ids": [
+              "STA-010",
+              "ERR-001",
+              "ERR-005",
+              "HTTP-014"
+            ],
+            "case": "health methods, error envelope and normal size guard",
+            "result": "PASS",
+            "observation": {
+              "health": 200,
+              "unauthenticated": 401,
+              "backend_validation": 422,
+              "api_size_guard": 413
+            }
+          },
+          {
+            "case_ids": [
+              "DWL-005",
+              "DWL-007",
+              "DWL-009"
+            ],
+            "case": "valid single ranges and unsatisfiable range",
+            "result": "PASS",
+            "observation": {
+              "valid_single_ranges": 3,
+              "unsatisfiable": 416,
+              "unsatisfiable_content_range_header": false
+            }
+          },
+          {
+            "case_ids": [
+              "HOOK-004",
+              "HOOK-005",
+              "HOOK-007"
+            ],
+            "case": "authorization deny/unavailable/timeout and recovery",
+            "result": "PASS",
+            "observation": {
+              "deny": [
+                403,
+                "storage_denied"
+              ],
+              "unavailable": [
+                503,
+                "authorization_contract_error"
+              ],
+              "timeout": [
+                503,
+                "authorization_unavailable"
+              ]
+            }
+          },
+          {
+            "case_ids": [
+              "HTTP-019"
+            ],
+            "case": "SSE event sequence and delivery cadence",
+            "result": "PASS",
+            "observation": {
+              "ids": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "first_four_span_ms": 768
+            }
+          },
+          {
+            "case_ids": [
+              "HTTP-020",
+              "ID-014"
+            ],
+            "case": "WebSocket upgrade, echo, ping and close",
+            "result": "PASS",
+            "observation": {
+              "upgrade": 101,
+              "echo_messages": 2,
+              "ping_pong": true
+            }
+          },
+          {
+            "case_ids": [
+              "HTTP-016"
+            ],
+            "case": "TLS HTTP/2 negotiation observation",
+            "result": "PASS",
+            "observation": {
+              "http_status": 200,
+              "negotiated_http_version": "1.1",
+              "only_health_probe": true
+            }
+          },
+          {
+            "case_ids": [
+              "QUE-001",
+              "QUE-003",
+              "QUE-004",
+              "QUE-009"
+            ],
+            "case": "exact queue boundaries and recovery",
+            "result": "PASS",
+            "observation": {
+              "active": 2,
+              "queue_timeouts": 4,
+              "queue_full": 1,
+              "backlog_reached_backend": 0
+            }
+          },
+          {
+            "case_ids": [
+              "QUE-006"
+            ],
+            "case": "cancel a normal waiting request",
+            "result": "PASS",
+            "observation": {
+              "held_requests": 2,
+              "closed_waiters_reached_backend": 0
+            }
+          },
+          {
+            "case_ids": [
+              "UPL-017",
+              "REL-001"
+            ],
+            "case": "concurrent conditional writes",
+            "result": "PASS",
+            "observation": {
+              "status_codes": [
+                412,
+                201
+              ],
+              "winning_object_bytes": 131072,
+              "winner_verified": true
+            }
+          },
+          {
+            "case_ids": [
+              "UPL-002",
+              "UPL-011",
+              "UPL-019",
+              "DWL-011",
+              "PERF-001",
+              "PERF-002",
+              "PERF-006"
+            ],
+            "case": "paced verified transfer and RSS, bytes=1048576, concurrency=1",
+            "result": "PASS",
+            "observation": {
+              "bytes_per_object": 1048576,
+              "target_concurrency": 1,
+              "throttle_bytes_per_second_per_client": 262144,
+              "put_status": [
+                201
+              ],
+              "bytes_received": [
+                1048576
+              ],
+              "sha256_matches": true
+            }
+          },
+          {
+            "case_ids": [
+              "UPL-002",
+              "UPL-011",
+              "UPL-019",
+              "DWL-011",
+              "PERF-001",
+              "PERF-002",
+              "PERF-006"
+            ],
+            "case": "paced verified transfer and RSS, bytes=52428800, concurrency=1",
+            "result": "PASS",
+            "observation": {
+              "bytes_per_object": 52428800,
+              "target_concurrency": 1,
+              "throttle_bytes_per_second_per_client": 8388608,
+              "put_status": [
+                201
+              ],
+              "bytes_received": [
+                52428800
+              ],
+              "sha256_matches": true
+            }
+          },
+          {
+            "case_ids": [
+              "UPL-002",
+              "UPL-011",
+              "UPL-019",
+              "DWL-011",
+              "PERF-001",
+              "PERF-002",
+              "PERF-006"
+            ],
+            "case": "paced verified transfer and RSS, bytes=52428800, concurrency=2",
+            "result": "PASS",
+            "observation": {
+              "bytes_per_object": 52428800,
+              "target_concurrency": 2,
+              "throttle_bytes_per_second_per_client": 8388608,
+              "put_status": [
+                201,
+                201
+              ],
+              "bytes_received": [
+                52428800,
+                52428800
+              ],
+              "sha256_matches": true
+            }
+          },
+          {
+            "case_ids": [
+              "RATE-008",
+              "RATE-009",
+              "DWL-012"
+            ],
+            "case": "daily download cap, HEAD exemption and UTC Retry-After",
+            "result": "PASS",
+            "observation": {
+              "successful_full_gets": 99,
+              "successful_ranged_gets": 1,
+              "head_at_limit": 200,
+              "first_over_limit": 429,
+              "retry_after_s": 31561,
+              "agrees_with_next_utc_midnight": true
+            }
+          },
+          {
+            "case_ids": [
+              "SES-007",
+              "STA-011",
+              "RATE-010",
+              "RATE-011",
+              "REL-006"
+            ],
+            "case": "isolated Redis outage and recovery",
+            "result": "PASS",
+            "observation": {
+              "liveness": 200,
+              "readiness": 503,
+              "protected_api": 503,
+              "protected_error": "store_timeout",
+              "readiness_recovered": true,
+              "retained_authenticated_session": 200
+            }
+          },
+          {
+            "case_ids": [
+              "ERR-007",
+              "ERR-008",
+              "SEC-046"
+            ],
+            "case": "correlated gateway logs and synthetic confidentiality markers",
+            "result": "PASS",
+            "observation": {
+              "access_events_sampled": 288,
+              "denial_events_sampled": 24,
+              "correlated_request": true,
+              "body_query_principal_and_secret_sentinels_absent": true
+            }
+          }
+        ],
+        "memory_samples": [
+          {
+            "label": "PUT 1048576 bytes x 1",
+            "baseline_kib": [
+              21088,
+              21088,
+              21088,
+              21088
+            ],
+            "samples_rss_kib": [
+              [
+                0.046,
+                21088
+              ],
+              [
+                0.296,
+                21088
+              ],
+              [
+                0.544,
+                21088
+              ],
+              [
+                0.823,
+                21088
+              ],
+              [
+                1.096,
+                21088
+              ],
+              [
+                1.382,
+                21088
+              ],
+              [
+                1.657,
+                21088
+              ],
+              [
+                1.934,
+                21088
+              ],
+              [
+                2.209,
+                21088
+              ],
+              [
+                2.476,
+                21088
+              ],
+              [
+                2.75,
+                21088
+              ],
+              [
+                3.026,
+                21088
+              ],
+              [
+                3.307,
+                21088
+              ],
+              [
+                3.579,
+                21088
+              ],
+              [
+                3.858,
+                21088
+              ]
+            ],
+            "elapsed_s": 4.02,
+            "median_baseline_kib": 21088.0,
+            "peak_sample_kib": 21088,
+            "peak_delta_kib": 0.0
+          },
+          {
+            "label": "GET 1048576 bytes x 1",
+            "baseline_kib": [
+              21088,
+              21088,
+              21088,
+              21088
+            ],
+            "samples_rss_kib": [
+              [
+                0.067,
+                21244
+              ],
+              [
+                0.349,
+                21244
+              ],
+              [
+                0.636,
+                21244
+              ],
+              [
+                0.915,
+                21244
+              ],
+              [
+                1.198,
+                21244
+              ],
+              [
+                1.48,
+                21244
+              ],
+              [
+                1.737,
+                21244
+              ],
+              [
+                2.01,
+                21244
+              ],
+              [
+                2.283,
+                21244
+              ],
+              [
+                2.568,
+                21244
+              ],
+              [
+                2.843,
+                21244
+              ],
+              [
+                3.125,
+                21244
+              ],
+              [
+                3.399,
+                21244
+              ],
+              [
+                3.691,
+                21244
+              ],
+              [
+                3.971,
+                21244
+              ]
+            ],
+            "elapsed_s": 4.029,
+            "median_baseline_kib": 21088.0,
+            "peak_sample_kib": 21244,
+            "peak_delta_kib": 156.0
+          },
+          {
+            "label": "PUT 52428800 bytes x 1",
+            "baseline_kib": [
+              21244,
+              21244,
+              21244,
+              21244
+            ],
+            "samples_rss_kib": [
+              [
+                0.057,
+                21244
+              ],
+              [
+                0.319,
+                21244
+              ],
+              [
+                0.572,
+                21244
+              ],
+              [
+                0.828,
+                21244
+              ],
+              [
+                1.077,
+                21244
+              ],
+              [
+                1.333,
+                21244
+              ],
+              [
+                1.59,
+                21244
+              ],
+              [
+                1.842,
+                21244
+              ],
+              [
+                2.098,
+                21244
+              ],
+              [
+                2.35,
+                21244
+              ],
+              [
+                2.599,
+                21244
+              ],
+              [
+                2.845,
+                21244
+              ],
+              [
+                3.092,
+                21244
+              ],
+              [
+                3.346,
+                21244
+              ],
+              [
+                3.599,
+                21244
+              ],
+              [
+                3.854,
+                21244
+              ],
+              [
+                4.105,
+                21244
+              ],
+              [
+                4.355,
+                21244
+              ],
+              [
+                4.604,
+                21244
+              ],
+              [
+                4.855,
+                21244
+              ],
+              [
+                5.102,
+                21244
+              ],
+              [
+                5.353,
+                21244
+              ],
+              [
+                5.614,
+                21244
+              ],
+              [
+                5.866,
+                21244
+              ],
+              [
+                6.122,
+                21244
+              ]
+            ],
+            "elapsed_s": 6.269,
+            "median_baseline_kib": 21244.0,
+            "peak_sample_kib": 21244,
+            "peak_delta_kib": 0.0
+          },
+          {
+            "label": "GET 52428800 bytes x 1",
+            "baseline_kib": [
+              21284,
+              21284,
+              21284,
+              21284
+            ],
+            "samples_rss_kib": [
+              [
+                0.066,
+                21528
+              ],
+              [
+                0.326,
+                21592
+              ],
+              [
+                0.595,
+                21592
+              ],
+              [
+                0.86,
+                21656
+              ],
+              [
+                1.132,
+                21656
+              ],
+              [
+                1.408,
+                21656
+              ],
+              [
+                1.67,
+                21656
+              ],
+              [
+                1.95,
+                21656
+              ],
+              [
+                2.205,
+                21656
+              ],
+              [
+                2.466,
+                21656
+              ],
+              [
+                2.733,
+                21656
+              ],
+              [
+                3.011,
+                21656
+              ],
+              [
+                3.294,
+                21656
+              ],
+              [
+                3.566,
+                21656
+              ],
+              [
+                3.844,
+                21656
+              ],
+              [
+                4.128,
+                21656
+              ],
+              [
+                4.397,
+                21656
+              ],
+              [
+                4.667,
+                21656
+              ],
+              [
+                4.95,
+                21656
+              ],
+              [
+                5.225,
+                21656
+              ],
+              [
+                5.5,
+                21656
+              ],
+              [
+                5.776,
+                21656
+              ],
+              [
+                6.043,
+                21656
+              ],
+              [
+                6.315,
+                21656
+              ]
+            ],
+            "elapsed_s": 6.315,
+            "median_baseline_kib": 21284.0,
+            "peak_sample_kib": 21656,
+            "peak_delta_kib": 372.0
+          },
+          {
+            "label": "PUT 52428800 bytes x 2",
+            "baseline_kib": [
+              21656,
+              21656,
+              21656,
+              21656
+            ],
+            "samples_rss_kib": [
+              [
+                0.069,
+                21656
+              ],
+              [
+                0.325,
+                21656
+              ],
+              [
+                0.581,
+                21656
+              ],
+              [
+                0.832,
+                21656
+              ],
+              [
+                1.085,
+                21656
+              ],
+              [
+                1.332,
+                21656
+              ],
+              [
+                1.581,
+                21656
+              ],
+              [
+                1.834,
+                21656
+              ],
+              [
+                2.086,
+                21656
+              ],
+              [
+                2.333,
+                21656
+              ],
+              [
+                2.582,
+                21656
+              ],
+              [
+                2.832,
+                21656
+              ],
+              [
+                3.081,
+                21656
+              ],
+              [
+                3.334,
+                21656
+              ],
+              [
+                3.576,
+                21656
+              ],
+              [
+                3.818,
+                21656
+              ],
+              [
+                4.063,
+                21656
+              ],
+              [
+                4.304,
+                21656
+              ],
+              [
+                4.551,
+                21656
+              ],
+              [
+                4.798,
+                21656
+              ],
+              [
+                5.049,
+                21656
+              ],
+              [
+                5.295,
+                21656
+              ],
+              [
+                5.545,
+                21656
+              ],
+              [
+                5.79,
+                21656
+              ],
+              [
+                6.031,
+                21656
+              ],
+              [
+                6.286,
+                21656
+              ]
+            ],
+            "elapsed_s": 6.298,
+            "median_baseline_kib": 21656.0,
+            "peak_sample_kib": 21656,
+            "peak_delta_kib": 0.0
+          },
+          {
+            "label": "GET 52428800 bytes x 2",
+            "baseline_kib": [
+              21684,
+              21684,
+              21684,
+              21684
+            ],
+            "samples_rss_kib": [
+              [
+                0.044,
+                22368
+              ],
+              [
+                0.293,
+                22432
+              ],
+              [
+                0.546,
+                22432
+              ],
+              [
+                0.792,
+                22432
+              ],
+              [
+                1.033,
+                22432
+              ],
+              [
+                1.276,
+                22432
+              ],
+              [
+                1.524,
+                22432
+              ],
+              [
+                1.764,
+                22432
+              ],
+              [
+                2.006,
+                22432
+              ],
+              [
+                2.246,
+                22432
+              ],
+              [
+                2.498,
+                22432
+              ],
+              [
+                2.749,
+                22432
+              ],
+              [
+                2.997,
+                22432
+              ],
+              [
+                3.248,
+                22432
+              ],
+              [
+                3.5,
+                22432
+              ],
+              [
+                3.745,
+                22432
+              ],
+              [
+                3.984,
+                22432
+              ],
+              [
+                4.237,
+                22432
+              ],
+              [
+                4.475,
+                22432
+              ],
+              [
+                4.725,
+                22432
+              ],
+              [
+                4.978,
+                22432
+              ],
+              [
+                5.232,
+                22432
+              ],
+              [
+                5.471,
+                22432
+              ],
+              [
+                5.722,
+                22432
+              ],
+              [
+                5.984,
+                21792
+              ],
+              [
+                6.258,
+                21792
+              ]
+            ],
+            "elapsed_s": 6.267,
+            "median_baseline_kib": 21684.0,
+            "peak_sample_kib": 22432,
+            "peak_delta_kib": 748.0
+          }
+        ]
+      },
+      "named_range_followup": {
+        "profile": "P3-MinIO",
+        "checks": [
+          {
+            "case_ids": [
+              "DWL-005"
+            ],
+            "case": "start-end",
+            "result": "PASS",
+            "observation": {
+              "status": 206,
+              "bytes": 1,
+              "matches_expected_bytes": true,
+              "content_range": "bytes 0-0/64"
+            }
+          },
+          {
+            "case_ids": [
+              "DWL-005"
+            ],
+            "case": "open-ended",
+            "result": "PASS",
+            "observation": {
+              "status": 206,
+              "bytes": 54,
+              "matches_expected_bytes": true,
+              "content_range": "bytes 10-63/64"
+            }
+          },
+          {
+            "case_ids": [
+              "DWL-005"
+            ],
+            "case": "suffix",
+            "result": "PASS",
+            "observation": {
+              "status": 206,
+              "bytes": 5,
+              "matches_expected_bytes": true,
+              "content_range": "bytes 59-63/64"
+            }
+          },
+          {
+            "case_ids": [
+              "DWL-007"
+            ],
+            "case": "unsatisfiable",
+            "result": "PASS",
+            "observation": {
+              "status": 416,
+              "bytes": 0,
+              "matches_expected_bytes": true,
+              "content_range": null
+            }
+          }
+        ],
+        "memory_samples": []
+      },
+      "shutdown": {
+        "profile": "P3-MinIO",
+        "checks": [
+          {
+            "case_ids": [
+              "REL-020"
+            ],
+            "case": "local SIGTERM drain with a normal in-flight request",
+            "result": "FAIL",
+            "observation": {
+              "reason": "bounded in-flight operation was interrupted during local SIGTERM"
+            }
+          }
+        ],
+        "memory_samples": []
+      },
+      "shutdown_observation": {
+        "proxy_exit_code": 0,
+        "was_oom_killed": false,
+        "seconds_to_stop": 0.06,
+        "in_flight_http_status": null,
+        "gateway_shutdown_event": true
+      }
+    }
+  }
+}

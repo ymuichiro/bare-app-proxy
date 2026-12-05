@@ -1,0 +1,126 @@
+# Local fixtures share a network namespace so OIDC's issuer is exactly the same
+# URL for the browser and proxy. Only TLS proxy and test IdP ports are published.
+services:
+  network:
+    image: alpine:3.22
+    command: ["sleep", "infinity"]
+    ports:
+      - "127.0.0.1:9443:9443"
+      - "127.0.0.1:9000:9000"
+    cap_drop: [ALL]
+  redis:
+    image: redis:8.2.2-alpine
+    network_mode: "service:network"
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?run scripts/setup.py}
+    command: ["sh", "-c", 'exec redis-server --appendonly yes --appendfsync everysec --requirepass "$$REDIS_PASSWORD"']
+    volumes: ["redis-data:/data"]
+    healthcheck:
+      test: ["CMD-SHELL", 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep PONG']
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  idp:
+    image: bare-app-proxy-fixtures:0.1.0
+    build: {context: ., dockerfile: examples/Dockerfile}
+    network_mode: "service:network"
+    environment:
+      OIDC_ISSUER: http://localhost:9000
+      OIDC_CLIENT_ID: bare-app-proxy-demo
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?run scripts/setup.py}
+      PUBLIC_ORIGIN: https://localhost:9443
+    command: ["uvicorn", "idp.app:app", "--host", "0.0.0.0", "--port", "9000", "--no-access-log"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/health',timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  backend:
+    image: bare-app-proxy-fixtures:0.1.0
+    build: {context: ., dockerfile: examples/Dockerfile}
+    network_mode: "service:network"
+    environment:
+      BACKEND_SERVICE_SECRET: ${BACKEND_SERVICE_SECRET:?run scripts/setup.py}
+      HOOK_SERVICE_SECRET: ${HOOK_SERVICE_SECRET:?run scripts/setup.py}
+    volumes: ["application-data:/data"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:3.35.0
+    profiles: [azure]
+    network_mode: "service:network"
+    environment:
+      AZURITE_ACCOUNTS: "devstoreaccount1:${AZURE_STORAGE_KEY:?run scripts/setup.py}"
+    command: ["azurite-blob", "--blobHost", "0.0.0.0", "--location", "/data", "--skipApiVersionCheck", "--silent"]
+    volumes: ["azure-data:/data"]
+  minio:
+    image: bare-app-proxy-minio:0.1.0-local
+    build: {context: examples/minio}
+    profiles: [s3]
+    network_mode: "service:network"
+    environment:
+      MINIO_ROOT_USER: ${AWS_ACCESS_KEY_ID:?run scripts/setup.py}
+      MINIO_ROOT_PASSWORD: ${AWS_SECRET_ACCESS_KEY:?run scripts/setup.py}
+    command: ["server", "/data", "--address", ":9001", "--console-address", ":9002"]
+    volumes: ["s3-data:/data"]
+  storage-init:
+    image: bare-app-proxy-fixtures:0.1.0
+    build: {context: ., dockerfile: examples/Dockerfile}
+    network_mode: "service:network"
+    environment:
+      AZURE_STORAGE_ACCOUNT: devstoreaccount1
+      AZURE_STORAGE_KEY: ${AZURE_STORAGE_KEY:?run scripts/setup.py}
+      AZURE_STORAGE_ENDPOINT: http://127.0.0.1:10000/devstoreaccount1
+      S3_BUCKET: user-files
+      S3_ENDPOINT: http://127.0.0.1:9001
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:?run scripts/setup.py}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:?run scripts/setup.py}
+    command: ["python", "scripts/init_storage.py", "${STORAGE_PROVIDER:-azure}"]
+  proxy:
+    build: {context: ., target: demo}
+    image: bare-app-proxy:0.1.0-local
+    network_mode: "service:network"
+    depends_on:
+      redis: {condition: service_healthy}
+      idp: {condition: service_healthy}
+      backend: {condition: service_healthy}
+      storage-init: {condition: service_completed_successfully}
+    environment:
+      PUBLIC_ORIGIN: https://localhost:9443
+      REDIS_URL: "redis://:${REDIS_PASSWORD}@127.0.0.1:6379/0"
+      OIDC_ISSUER: http://localhost:9000
+      OIDC_CLIENT_ID: bare-app-proxy-demo
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET}
+      SESSION_SIGNING_KEY: ${SESSION_SIGNING_KEY}
+      REFRESH_ENCRYPTION_KEY: ${REFRESH_ENCRYPTION_KEY}
+      CSRF_SECRET: ${CSRF_SECRET}
+      BACKEND_SERVICE_SECRET: ${BACKEND_SERVICE_SECRET}
+      HOOK_SERVICE_SECRET: ${HOOK_SERVICE_SECRET}
+      AZURE_STORAGE_ACCOUNT: devstoreaccount1
+      AZURE_STORAGE_KEY: ${AZURE_STORAGE_KEY}
+      AZURE_STORAGE_ENDPOINT: http://127.0.0.1:10000/devstoreaccount1
+      S3_BUCKET: user-files
+      S3_ENDPOINT: http://127.0.0.1:9001
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+    volumes:
+      - "./config/demo.${STORAGE_PROVIDER:-azure}.toml:/app/config.toml:ro"
+      - "./.local/tls:/run/bap/tls:ro"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "curl", "--cacert", "/run/bap/tls/cert.pem", "--fail", "--silent", "https://localhost:9443/health/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+volumes:
+  redis-data:
+  application-data:
+  azure-data:
+  s3-data:

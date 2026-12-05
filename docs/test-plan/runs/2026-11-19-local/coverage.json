@@ -1,0 +1,2524 @@
+{
+  "description": "元の363項目の初回ローカル実施記録。一部の条件だけを観測したケースには観測内容を併記する。",
+  "counts": {
+    "PASS": 42,
+    "NOT RUN": 307,
+    "BLOCKED": 11,
+    "FAIL": 3
+  },
+  "cases": [
+    {
+      "id": "CFG-001",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "コンパイル済みCLIで代表条件を確認。入力バリエーションは checks.json の config に記録。"
+    },
+    {
+      "id": "CFG-002",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "コンパイル済みCLIで代表条件を確認。入力バリエーションは checks.json の config に記録。"
+    },
+    {
+      "id": "CFG-003",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "コンパイル済みCLIで代表条件を確認。入力バリエーションは checks.json の config に記録。"
+    },
+    {
+      "id": "CFG-004",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "コンパイル済みCLIで代表条件を確認。入力バリエーションは checks.json の config に記録。"
+    },
+    {
+      "id": "CFG-005",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "コンパイル済みCLIで代表条件を確認。入力バリエーションは checks.json の config に記録。"
+    },
+    {
+      "id": "CFG-006",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "コンパイル済みCLIで代表条件を確認。入力バリエーションは checks.json の config に記録。"
+    },
+    {
+      "id": "CFG-007",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "コンパイル済みCLIで代表条件を確認。入力バリエーションは checks.json の config に記録。"
+    },
+    {
+      "id": "CFG-008",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "コンパイル済みCLIで代表条件を確認。入力バリエーションは checks.json の config に記録。"
+    },
+    {
+      "id": "CFG-009",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "CLIで代表条件を確認済み。すべての値の境界と実起動・配置での保証が残る。"
+    },
+    {
+      "id": "CFG-010",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "コンパイル済みCLIで代表条件を確認。入力バリエーションは checks.json の config に記録。"
+    },
+    {
+      "id": "CFG-011",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "コンパイル済みCLIで代表条件を確認。入力バリエーションは checks.json の config に記録。"
+    },
+    {
+      "id": "CFG-012",
+      "source": "02-functional-cases.md",
+      "result": "BLOCKED",
+      "profiles": [
+        "P6"
+      ],
+      "observation": "実配置プロファイルと専用試験環境が必要。ローカルのポート束縛やTLS経路の観察は別記。"
+    },
+    {
+      "id": "CFG-013",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "CLIで代表条件を確認済み。すべての値の境界と実起動・配置での保証が残る。"
+    },
+    {
+      "id": "CFG-014",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "コンパイル済みCLIで代表条件を確認。入力バリエーションは checks.json の config に記録。"
+    },
+    {
+      "id": "CFG-015",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "コンパイル済みCLIで代表条件を確認。入力バリエーションは checks.json の config に記録。"
+    },
+    {
+      "id": "CFG-016",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "コンパイル済みCLIで代表条件を確認。入力バリエーションは checks.json の config に記録。"
+    },
+    {
+      "id": "CFG-017",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "コンパイル済みCLIで代表条件を確認。入力バリエーションは checks.json の config に記録。"
+    },
+    {
+      "id": "CFG-018",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "コンパイル済みCLIで代表条件を確認。入力バリエーションは checks.json の config に記録。"
+    },
+    {
+      "id": "CFG-019",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "コンパイル済みCLIで代表条件を確認。入力バリエーションは checks.json の config に記録。"
+    },
+    {
+      "id": "CFG-020",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "CLIで代表条件を確認済み。すべての値の境界と実起動・配置での保証が残る。"
+    },
+    {
+      "id": "CFG-021",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "コンパイル済みCLIで代表条件を確認。入力バリエーションは checks.json の config に記録。"
+    },
+    {
+      "id": "CFG-022",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "コンパイル済みCLIで代表条件を確認。入力バリエーションは checks.json の config に記録。"
+    },
+    {
+      "id": "CFG-023",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "CLIで代表条件を確認済み。すべての値の境界と実起動・配置での保証が残る。"
+    },
+    {
+      "id": "CFG-024",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "CLIで代表条件を確認済み。すべての値の境界と実起動・配置での保証が残る。"
+    },
+    {
+      "id": "HTTP-001",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "安全な5メソッドの小容量転送、繰り返し要求のID照合、Backendの422透過を確認。残るメソッド/保持接続・並列条件がある。"
+    },
+    {
+      "id": "HTTP-002",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HTTP-003",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HTTP-004",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "内部Hookの404、宣言上限超過の413、未認証401のエラー形式を確認。ケース全条件は未判定。"
+    },
+    {
+      "id": "HTTP-005",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HTTP-006",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HTTP-007",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HTTP-008",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HTTP-009",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HTTP-010",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "安全な5メソッドの小容量転送、繰り返し要求のID照合、Backendの422透過を確認。残るメソッド/保持接続・並列条件がある。"
+    },
+    {
+      "id": "HTTP-011",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HTTP-012",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HTTP-013",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HTTP-014",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "内部Hookの404、宣言上限超過の413、未認証401のエラー形式を確認。ケース全条件は未判定。"
+    },
+    {
+      "id": "HTTP-015",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "安全な5メソッドの小容量転送、繰り返し要求のID照合、Backendの422透過を確認。残るメソッド/保持接続・並列条件がある。"
+    },
+    {
+      "id": "HTTP-016",
+      "source": "02-functional-cases.md",
+      "result": "BLOCKED",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "TLSでHTTP/2を提示したクライアントは両方HTTP/1.1で接続。選定するHTTP/2経路とサポート範囲はDEC-01。"
+    },
+    {
+      "id": "HTTP-017",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HTTP-018",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HTTP-019",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "SSEは先頭4イベントを非一括で受信。WebSocketはTLS接続、2往復、ping/pong、正常Close。長時間・再接続・異常終端は残る。"
+    },
+    {
+      "id": "HTTP-020",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "SSEは先頭4イベントを非一括で受信。WebSocketはTLS接続、2往復、ping/pong、正常Close。長時間・再接続・異常終端は残る。"
+    },
+    {
+      "id": "OIDC-001",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "固定デモIdPでログイン、アプリへの戻り先を確認。"
+    },
+    {
+      "id": "OIDC-002",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OIDC-003",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "固定デモIdPでログイン、アプリへの戻り先を確認。"
+    },
+    {
+      "id": "OIDC-004",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OIDC-005",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OIDC-006",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OIDC-007",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OIDC-008",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P1",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "正常なログインを確認。IdP単体でCode一回使用、PKCE、nonce、署名の一部を確認。Proxyが受け取る条件を変えた統合確認が残る。"
+    },
+    {
+      "id": "OIDC-009",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OIDC-010",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OIDC-011",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P1",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "正常なログインを確認。IdP単体でCode一回使用、PKCE、nonce、署名の一部を確認。Proxyが受け取る条件を変えた統合確認が残る。"
+    },
+    {
+      "id": "OIDC-012",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OIDC-013",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OIDC-014",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OIDC-015",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P1",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "正常なログインを確認。IdP単体でCode一回使用、PKCE、nonce、署名の一部を確認。Proxyが受け取る条件を変えた統合確認が残る。"
+    },
+    {
+      "id": "OIDC-016",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P1",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "正常なログインを確認。IdP単体でCode一回使用、PKCE、nonce、署名の一部を確認。Proxyが受け取る条件を変えた統合確認が残る。"
+    },
+    {
+      "id": "OIDC-017",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OIDC-018",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OIDC-019",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OIDC-020",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P1",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "正常なログインを確認。IdP単体でCode一回使用、PKCE、nonce、署名の一部を確認。Proxyが受け取る条件を変えた統合確認が残る。"
+    },
+    {
+      "id": "OIDC-021",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OIDC-022",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OIDC-023",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P1",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "正常なログインを確認。IdP単体でCode一回使用、PKCE、nonce、署名の一部を確認。Proxyが受け取る条件を変えた統合確認が残る。"
+    },
+    {
+      "id": "SES-001",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P1",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "ログイン、Refresh後のPrincipal維持、Redis停止時の拒否、Cookie属性名、暗号の単体結果あり。各組合せは checks.json に限定。"
+    },
+    {
+      "id": "SES-002",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SES-003",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SES-004",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SES-005",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SES-006",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SES-007",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P1",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "ログイン、Refresh後のPrincipal維持、Redis停止時の拒否、Cookie属性名、暗号の単体結果あり。各組合せは checks.json に限定。"
+    },
+    {
+      "id": "SES-008",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SES-009",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P1",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "ログイン、Refresh後のPrincipal維持、Redis停止時の拒否、Cookie属性名、暗号の単体結果あり。各組合せは checks.json に限定。"
+    },
+    {
+      "id": "SES-010",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SES-011",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P1",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "ログイン、Refresh後のPrincipal維持、Redis停止時の拒否、Cookie属性名、暗号の単体結果あり。各組合せは checks.json に限定。"
+    },
+    {
+      "id": "SES-012",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P1",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "ログイン、Refresh後のPrincipal維持、Redis停止時の拒否、Cookie属性名、暗号の単体結果あり。各組合せは checks.json に限定。"
+    },
+    {
+      "id": "SES-013",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SES-014",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SES-015",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SES-016",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SES-017",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "ログアウト済みのテストセッションは401。ユーザー情報レスポンスの項目とno-storeを確認。"
+    },
+    {
+      "id": "SES-018",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SES-019",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SES-020",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P1",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "ログイン、Refresh後のPrincipal維持、Redis停止時の拒否、Cookie属性名、暗号の単体結果あり。各組合せは checks.json に限定。"
+    },
+    {
+      "id": "SES-021",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "ログアウト済みのテストセッションは401。ユーザー情報レスポンスの項目とno-storeを確認。"
+    },
+    {
+      "id": "SES-022",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "CSRF-001",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "有効な同一オリジンの状態変更、デモIdPからの正規Callbackが成功。"
+    },
+    {
+      "id": "CSRF-002",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "CSRF欠落、異なるオリジン、別セッションの拒否を観測。境界値全体と実ブラウザのCookie動作は未判定。"
+    },
+    {
+      "id": "CSRF-003",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "CSRF欠落、異なるオリジン、別セッションの拒否を観測。境界値全体と実ブラウザのCookie動作は未判定。"
+    },
+    {
+      "id": "CSRF-004",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "CSRF欠落、異なるオリジン、別セッションの拒否を観測。境界値全体と実ブラウザのCookie動作は未判定。"
+    },
+    {
+      "id": "CSRF-005",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "CSRF欠落、異なるオリジン、別セッションの拒否を観測。境界値全体と実ブラウザのCookie動作は未判定。"
+    },
+    {
+      "id": "CSRF-006",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "CSRF-007",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "CSRF-008",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "CSRF欠落、異なるオリジン、別セッションの拒否を観測。境界値全体と実ブラウザのCookie動作は未判定。"
+    },
+    {
+      "id": "CSRF-009",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "CSRF-010",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "有効な同一オリジンの状態変更、デモIdPからの正規Callbackが成功。"
+    },
+    {
+      "id": "CSRF-011",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "CSRF-012",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "CSRF欠落、異なるオリジン、別セッションの拒否を観測。境界値全体と実ブラウザのCookie動作は未判定。"
+    },
+    {
+      "id": "CSRF-013",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "ID-001",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "予約HeaderとCookieの単体結果、ローカルの転送先での除去、異なる2利用者のPrincipalを確認。各組合せは未判定。"
+    },
+    {
+      "id": "ID-002",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "予約HeaderとCookieの単体結果、ローカルの転送先での除去、異なる2利用者のPrincipalを確認。各組合せは未判定。"
+    },
+    {
+      "id": "ID-003",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "予約HeaderとCookieの単体結果、ローカルの転送先での除去、異なる2利用者のPrincipalを確認。各組合せは未判定。"
+    },
+    {
+      "id": "ID-004",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "予約HeaderとCookieの単体結果、ローカルの転送先での除去、異なる2利用者のPrincipalを確認。各組合せは未判定。"
+    },
+    {
+      "id": "ID-005",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "ID-006",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "ID-007",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "ID-008",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "予約HeaderとCookieの単体結果、ローカルの転送先での除去、異なる2利用者のPrincipalを確認。各組合せは未判定。"
+    },
+    {
+      "id": "ID-009",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "ID-010",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "ID-011",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "ID-012",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "予約HeaderとCookieの単体結果、ローカルの転送先での除去、異なる2利用者のPrincipalを確認。各組合せは未判定。"
+    },
+    {
+      "id": "ID-013",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "予約HeaderとCookieの単体結果、ローカルの転送先での除去、異なる2利用者のPrincipalを確認。各組合せは未判定。"
+    },
+    {
+      "id": "ID-014",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "予約HeaderとCookieの単体結果、ローカルの転送先での除去、異なる2利用者のPrincipalを確認。各組合せは未判定。"
+    },
+    {
+      "id": "ID-015",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "KEY-001",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "RustのFileIdとPath単体で一部の境界を確認。実経路での副作用の確認が残る。"
+    },
+    {
+      "id": "KEY-002",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "RustのFileIdとPath単体で一部の境界を確認。実経路での副作用の確認が残る。"
+    },
+    {
+      "id": "KEY-003",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P0"
+      ],
+      "observation": "RustのFileIdとPath単体で一部の境界を確認。実経路での副作用の確認が残る。"
+    },
+    {
+      "id": "KEY-004",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0",
+        "P1"
+      ],
+      "observation": "RustとPythonの固定ベクトル。"
+    },
+    {
+      "id": "KEY-005",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P0",
+        "P1"
+      ],
+      "observation": "RustとPythonの固定ベクトル。"
+    },
+    {
+      "id": "KEY-006",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "KEY-007",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "KEY-008",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HOOK-001",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HOOK-002",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HOOK-003",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HOOK-004",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P1",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "拒否・一時停止・タイムアウトの応答と復旧後のPUT成功。拒否時に上流へ送られた要求の個数を独立に計測していない。"
+    },
+    {
+      "id": "HOOK-005",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P1",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "拒否・一時停止・タイムアウトの応答と復旧後のPUT成功。拒否時に上流へ送られた要求の個数を独立に計測していない。"
+    },
+    {
+      "id": "HOOK-006",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HOOK-007",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P1",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "拒否・一時停止・タイムアウトの応答と復旧後のPUT成功。拒否時に上流へ送られた要求の個数を独立に計測していない。"
+    },
+    {
+      "id": "HOOK-008",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HOOK-009",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HOOK-010",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HOOK-011",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "HOOK-012",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P1",
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "拒否・一時停止・タイムアウトの応答と復旧後のPUT成功。拒否時に上流へ送られた要求の個数を独立に計測していない。"
+    },
+    {
+      "id": "UPL-001",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "開始から保存・完了通知とデータ一致、再書き込みの拒否、0 byte・1 MiB・50 MiBを確認。送信前順序の観測、Provider全構成、測定基準が残る。"
+    },
+    {
+      "id": "UPL-002",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "開始から保存・完了通知とデータ一致、再書き込みの拒否、0 byte・1 MiB・50 MiBを確認。送信前順序の観測、Provider全構成、測定基準が残る。"
+    },
+    {
+      "id": "UPL-003",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "UPL-004",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "UPL-005",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "UPL-006",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "UPL-007",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "UPL-008",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "UPL-009",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "UPL-010",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "UPL-011",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "Provider保存成功は201、論理Location、空本文。同一File IDへの同時PUTで成功1件、取得した内容は勝者のバイトと一致。"
+    },
+    {
+      "id": "UPL-012",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "UPL-013",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "開始から保存・完了通知とデータ一致、再書き込みの拒否、0 byte・1 MiB・50 MiBを確認。送信前順序の観測、Provider全構成、測定基準が残る。"
+    },
+    {
+      "id": "UPL-014",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "UPL-015",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "開始から保存・完了通知とデータ一致、再書き込みの拒否、0 byte・1 MiB・50 MiBを確認。送信前順序の観測、Provider全構成、測定基準が残る。"
+    },
+    {
+      "id": "UPL-016",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "UPL-017",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "Provider保存成功は201、論理Location、空本文。同一File IDへの同時PUTで成功1件、取得した内容は勝者のバイトと一致。"
+    },
+    {
+      "id": "UPL-018",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "UPL-019",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "開始から保存・完了通知とデータ一致、再書き込みの拒否、0 byte・1 MiB・50 MiBを確認。送信前順序の観測、Provider全構成、測定基準が残る。"
+    },
+    {
+      "id": "UPL-020",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "開始から保存・完了通知とデータ一致、再書き込みの拒否、0 byte・1 MiB・50 MiBを確認。送信前順序の観測、Provider全構成、測定基準が残る。"
+    },
+    {
+      "id": "UPL-021",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "開始から保存・完了通知とデータ一致、再書き込みの拒否、0 byte・1 MiB・50 MiBを確認。送信前順序の観測、Provider全構成、測定基準が残る。"
+    },
+    {
+      "id": "UPL-022",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "UPL-023",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "UPL-024",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "UPL-025",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "DWL-001",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "DWL-002",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "所有者分離、通常Downloadの型・添付・キャッシュ、GETの上限とHEAD免除を確認。ケース全条件は残る。"
+    },
+    {
+      "id": "DWL-003",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "所有者のHEADに本文なし。範囲外は416とContent-Range。0 byteと大容量の取得を確認。"
+    },
+    {
+      "id": "DWL-004",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "DWL-005",
+      "source": "02-functional-cases.md",
+      "result": "FAIL",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "末尾だけの単一RangeはAzuriteで502、MinIOで206と正しい5バイト。閉区間と開始位置だけのRangeは両方206。"
+    },
+    {
+      "id": "DWL-006",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "DWL-007",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "所有者のHEADに本文なし。範囲外は416とContent-Range。0 byteと大容量の取得を確認。"
+    },
+    {
+      "id": "DWL-008",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "DWL-009",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "所有者分離、通常Downloadの型・添付・キャッシュ、GETの上限とHEAD免除を確認。ケース全条件は残る。"
+    },
+    {
+      "id": "DWL-010",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "DWL-011",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "所有者のHEADに本文なし。範囲外は416とContent-Range。0 byteと大容量の取得を確認。"
+    },
+    {
+      "id": "DWL-012",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "所有者分離、通常Downloadの型・添付・キャッシュ、GETの上限とHEAD免除を確認。ケース全条件は残る。"
+    },
+    {
+      "id": "DWL-013",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "所有者分離、通常Downloadの型・添付・キャッシュ、GETの上限とHEAD免除を確認。ケース全条件は残る。"
+    },
+    {
+      "id": "DWL-014",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "DWL-015",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "CMP-001",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "CMP-002",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "CMP-003",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "通常通知でready、通知503でも保存201かつpending維持。エラー種類・遅延・ログの組合せは残る。"
+    },
+    {
+      "id": "CMP-004",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "通常通知でready、通知503でも保存201かつpending維持。エラー種類・遅延・ログの組合せは残る。"
+    },
+    {
+      "id": "CMP-005",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "CMP-006",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "CMP-007",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "CMP-008",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "RATE-001",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "短時間429、HEAD日次免除、Range GET計上、Redis停止時の保護API拒否と復旧を確認。詳細なキー・TTL・各障害段階が残る。"
+    },
+    {
+      "id": "RATE-002",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "RATE-003",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "RATE-004",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "RATE-005",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "RATE-006",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "RATE-007",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "RATE-008",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "短時間429、HEAD日次免除、Range GET計上、Redis停止時の保護API拒否と復旧を確認。詳細なキー・TTL・各障害段階が残る。"
+    },
+    {
+      "id": "RATE-009",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "GET 99件とRange GET 1件を受理。超過は429 daily_limit、Retry-Afterは次のUTC日境界と整合。"
+    },
+    {
+      "id": "RATE-010",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "短時間429、HEAD日次免除、Range GET計上、Redis停止時の保護API拒否と復旧を確認。詳細なキー・TTL・各障害段階が残る。"
+    },
+    {
+      "id": "RATE-011",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "短時間429、HEAD日次免除、Range GET計上、Redis停止時の保護API拒否と復旧を確認。詳細なキー・TTL・各障害段階が残る。"
+    },
+    {
+      "id": "RATE-012",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "QUE-001",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "同時実行2、待機上限4。満杯と期限切れの応答を識別。接続を閉じた待機要求はBackendへ届かなかった。"
+    },
+    {
+      "id": "QUE-002",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "待機後の成功と通常終了後の再取得を観測。異常時解放とストリーム終了時までの保持を個別に測る。"
+    },
+    {
+      "id": "QUE-003",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "同時実行2、待機上限4。満杯と期限切れの応答を識別。接続を閉じた待機要求はBackendへ届かなかった。"
+    },
+    {
+      "id": "QUE-004",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "同時実行2、待機上限4。満杯と期限切れの応答を識別。接続を閉じた待機要求はBackendへ届かなかった。"
+    },
+    {
+      "id": "QUE-005",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "QUE-006",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "同時実行2、待機上限4。満杯と期限切れの応答を識別。接続を閉じた待機要求はBackendへ届かなかった。"
+    },
+    {
+      "id": "QUE-007",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "QUE-008",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "QUE-009",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "待機後の成功と通常終了後の再取得を観測。異常時解放とストリーム終了時までの保持を個別に測る。"
+    },
+    {
+      "id": "QUE-010",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "待機後の成功と通常終了後の再取得を観測。異常時解放とストリーム終了時までの保持を個別に測る。"
+    },
+    {
+      "id": "QUE-011",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "QUE-012",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "QUE-013",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "QUE-014",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "QUE-015",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "QUE-016",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "STA-001",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "SPAと静的ファイルの基本応答、Redisのreadiness低下、Proxyログの合成値の非露出を確認。各ヘッダーと停止・ログ経路の残条件あり。"
+    },
+    {
+      "id": "STA-002",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "SPA/未知の静的パスを確認。静的ファイルとHealthのGET/HEAD、POSTの405を確認。"
+    },
+    {
+      "id": "STA-003",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "SPA/未知の静的パスを確認。静的ファイルとHealthのGET/HEAD、POSTの405を確認。"
+    },
+    {
+      "id": "STA-004",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "STA-005",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "STA-006",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "SPAと静的ファイルの基本応答、Redisのreadiness低下、Proxyログの合成値の非露出を確認。各ヘッダーと停止・ログ経路の残条件あり。"
+    },
+    {
+      "id": "STA-007",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "STA-008",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "SPAと静的ファイルの基本応答、Redisのreadiness低下、Proxyログの合成値の非露出を確認。各ヘッダーと停止・ログ経路の残条件あり。"
+    },
+    {
+      "id": "STA-009",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "SPA/未知の静的パスを確認。静的ファイルとHealthのGET/HEAD、POSTの405を確認。"
+    },
+    {
+      "id": "STA-010",
+      "source": "02-functional-cases.md",
+      "result": "PASS",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "SPA/未知の静的パスを確認。静的ファイルとHealthのGET/HEAD、POSTの405を確認。"
+    },
+    {
+      "id": "STA-011",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "SPAと静的ファイルの基本応答、Redisのreadiness低下、Proxyログの合成値の非露出を確認。各ヘッダーと停止・ログ経路の残条件あり。"
+    },
+    {
+      "id": "STA-012",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "ERR-001",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "内部Hookの404、宣言上限超過の413、未認証401のエラー形式を確認。ケース全条件は未判定。"
+    },
+    {
+      "id": "ERR-002",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "ERR-003",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "ERR-004",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "ERR-005",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "安全な5メソッドの小容量転送、繰り返し要求のID照合、Backendの422透過を確認。残るメソッド/保持接続・並列条件がある。"
+    },
+    {
+      "id": "ERR-006",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "ERR-007",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "安全な5メソッドの小容量転送、繰り返し要求のID照合、Backendの422透過を確認。残るメソッド/保持接続・並列条件がある。"
+    },
+    {
+      "id": "ERR-008",
+      "source": "02-functional-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "SPAと静的ファイルの基本応答、Redisのreadiness低下、Proxyログの合成値の非露出を確認。各ヘッダーと停止・ログ経路の残条件あり。"
+    },
+    {
+      "id": "SEC-001",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-002",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-003",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-004",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-005",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-006",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-007",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-008",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-009",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-010",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-011",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-012",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-013",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-014",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-015",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-016",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-017",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-018",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-019",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-020",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-021",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-022",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-023",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-024",
+      "source": "03-security-cases.md",
+      "result": "BLOCKED",
+      "profiles": [
+        "P6"
+      ],
+      "observation": "実配置プロファイルと専用試験環境が必要。ローカルのポート束縛やTLS経路の観察は別記。"
+    },
+    {
+      "id": "SEC-025",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-026",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-027",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-028",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-029",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-030",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-031",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-032",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-033",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-034",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-035",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-036",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-037",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-038",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-039",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-040",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-041",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-042",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-043",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-044",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-045",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-046",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "SPAと静的ファイルの基本応答、Redisのreadiness低下、Proxyログの合成値の非露出を確認。各ヘッダーと停止・ログ経路の残条件あり。"
+    },
+    {
+      "id": "SEC-047",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-048",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-049",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-050",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-051",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-052",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-053",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-054",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-055",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-056",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-057",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-058",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-059",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-060",
+      "source": "03-security-cases.md",
+      "result": "BLOCKED",
+      "profiles": [
+        "P6"
+      ],
+      "observation": "実配置プロファイルと専用試験環境が必要。ローカルのポート束縛やTLS経路の観察は別記。"
+    },
+    {
+      "id": "SEC-061",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-062",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-063",
+      "source": "03-security-cases.md",
+      "result": "BLOCKED",
+      "profiles": [
+        "P8/ローカル"
+      ],
+      "observation": "Rust、npm、Debianイメージの監査とSBOM作成を完了。報告された依存関係の適用性とライセンスを確認する必要がある。"
+    },
+    {
+      "id": "SEC-064",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P8/ローカル"
+      ],
+      "observation": "実イメージの統合ファイルシステム点検を実施。公開用ソースアーカイブと全レイヤーの確認が残る。"
+    },
+    {
+      "id": "SEC-065",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "SEC-066",
+      "source": "03-security-cases.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-001",
+      "source": "04-performance-reliability-operations.md",
+      "result": "BLOCKED",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "RSSの観測値は取得済み。正式な測定環境・予算・反復条件はDEC-02とDEC-03。"
+    },
+    {
+      "id": "PERF-002",
+      "source": "04-performance-reliability-operations.md",
+      "result": "BLOCKED",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "RSSの観測値は取得済み。正式な測定環境・予算・反復条件はDEC-02とDEC-03。"
+    },
+    {
+      "id": "PERF-003",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "小規模負荷、競合、Redis再起動、待機中の切断のログあり。資源計測や継続負荷・全障害条件を追加する。"
+    },
+    {
+      "id": "PERF-004",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "小規模負荷、競合、Redis再起動、待機中の切断のログあり。資源計測や継続負荷・全障害条件を追加する。"
+    },
+    {
+      "id": "PERF-005",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-006",
+      "source": "04-performance-reliability-operations.md",
+      "result": "BLOCKED",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "RSSの観測値は取得済み。正式な測定環境・予算・反復条件はDEC-02とDEC-03。"
+    },
+    {
+      "id": "PERF-007",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-008",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "小規模負荷、競合、Redis再起動、待機中の切断のログあり。資源計測や継続負荷・全障害条件を追加する。"
+    },
+    {
+      "id": "PERF-009",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-010",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-011",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-012",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-013",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-014",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-015",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-016",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-017",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-018",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-019",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-020",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-021",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-022",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-023",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-024",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "PERF-025",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "REL-001",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "小規模負荷、競合、Redis再起動、待機中の切断のログあり。資源計測や継続負荷・全障害条件を追加する。"
+    },
+    {
+      "id": "REL-002",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "REL-003",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "REL-004",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "小規模負荷、競合、Redis再起動、待機中の切断のログあり。資源計測や継続負荷・全障害条件を追加する。"
+    },
+    {
+      "id": "REL-005",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "REL-006",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "小規模負荷、競合、Redis再起動、待機中の切断のログあり。資源計測や継続負荷・全障害条件を追加する。"
+    },
+    {
+      "id": "REL-007",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "REL-008",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "REL-009",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "REL-010",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "REL-011",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "REL-012",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "REL-013",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "REL-014",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "小規模負荷、競合、Redis再起動、待機中の切断のログあり。資源計測や継続負荷・全障害条件を追加する。"
+    },
+    {
+      "id": "REL-015",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "REL-016",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "REL-017",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "REL-018",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "REL-019",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "REL-020",
+      "source": "04-performance-reliability-operations.md",
+      "result": "FAIL",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "SIGTERM後にプロセスは終了したが、短い処理中の要求も両環境で中断した。"
+    },
+    {
+      "id": "REL-021",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "REL-022",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "REL-023",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P2/Azurite",
+        "P3/MinIO"
+      ],
+      "observation": "小規模負荷、競合、Redis再起動、待機中の切断のログあり。資源計測や継続負荷・全障害条件を追加する。"
+    },
+    {
+      "id": "REL-024",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OPS-001",
+      "source": "04-performance-reliability-operations.md",
+      "result": "PASS",
+      "profiles": [
+        "P8/ローカル"
+      ],
+      "observation": "proxyターゲットのバージョン確認はUID 10001/読み取り専用/ネットワークなしで成功。試験用ランタイムがないことを確認。"
+    },
+    {
+      "id": "OPS-002",
+      "source": "04-performance-reliability-operations.md",
+      "result": "PASS",
+      "profiles": [
+        "P8/ローカル"
+      ],
+      "observation": "proxyターゲットのバージョン確認はUID 10001/読み取り専用/ネットワークなしで成功。試験用ランタイムがないことを確認。"
+    },
+    {
+      "id": "OPS-003",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OPS-004",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OPS-005",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OPS-006",
+      "source": "04-performance-reliability-operations.md",
+      "result": "BLOCKED",
+      "profiles": [
+        "P6"
+      ],
+      "observation": "実配置プロファイルと専用試験環境が必要。ローカルのポート束縛やTLS経路の観察は別記。"
+    },
+    {
+      "id": "OPS-007",
+      "source": "04-performance-reliability-operations.md",
+      "result": "BLOCKED",
+      "profiles": [
+        "P6"
+      ],
+      "observation": "実配置プロファイルと専用試験環境が必要。ローカルのポート束縛やTLS経路の観察は別記。"
+    },
+    {
+      "id": "OPS-008",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OPS-009",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OPS-010",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OPS-011",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    },
+    {
+      "id": "OPS-012",
+      "source": "04-performance-reliability-operations.md",
+      "result": "FAIL",
+      "profiles": [
+        "P8/ローカル"
+      ],
+      "observation": "隔離コピーではビルド成功。追跡ファイルだけのチェックアウトでは必要なlockfileが揃わない。fmt --checkにも既存差分。"
+    },
+    {
+      "id": "OPS-013",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN",
+      "profiles": [
+        "P8/ローカル"
+      ],
+      "observation": "実イメージの統合ファイルシステム点検を実施。公開用ソースアーカイブと全レイヤーの確認が残る。"
+    },
+    {
+      "id": "OPS-014",
+      "source": "04-performance-reliability-operations.md",
+      "result": "BLOCKED",
+      "profiles": [
+        "P8/ローカル"
+      ],
+      "observation": "Rust、npm、Debianイメージの監査とSBOM作成を完了。報告された依存関係の適用性とライセンスを確認する必要がある。"
+    },
+    {
+      "id": "OPS-015",
+      "source": "04-performance-reliability-operations.md",
+      "result": "NOT RUN"
+    }
+  ]
+}

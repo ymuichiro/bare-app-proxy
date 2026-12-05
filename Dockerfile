@@ -1,0 +1,65 @@
+# No secrets or cloud accounts are required by this build.
+FROM node:22.16.0-bookworm-slim AS frontend
+WORKDIR /frontend
+COPY examples/frontend/package.json examples/frontend/package-lock.json ./
+RUN npm ci
+COPY examples/frontend/ ./
+RUN npm run build
+
+FROM rust:1.94.1-bookworm AS builder
+RUN apt-get update && apt-get install -y --no-install-recommends cmake pkg-config libssl-dev clang && rm -rf /var/lib/apt/lists/*
+WORKDIR /source
+COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
+COPY .cargo/ .cargo/
+COPY vendor/h2/ vendor/h2/
+COPY vendor/openidconnect/ vendor/openidconnect/
+COPY vendor/pingora-core/ vendor/pingora-core/
+COPY vendor/pingora-proxy/ vendor/pingora-proxy/
+COPY src/ src/
+COPY config/demo.azure.toml config/
+# Keep test and compiler intermediates out of the builder layer. The registry
+# remains available for the offline license inventory below.
+RUN set -eu; \
+    export CARGO_TARGET_DIR=/tmp/bap-cargo-target; \
+    CARGO_PROFILE_TEST_DEBUG=0 CARGO_INCREMENTAL=0 cargo test --locked; \
+    rm -rf "$CARGO_TARGET_DIR"; \
+    cargo build --release --locked; \
+    install -D "$CARGO_TARGET_DIR/release/bare-app-proxy" /source/target/release/bare-app-proxy; \
+    rm -rf "$CARGO_TARGET_DIR"
+RUN cargo metadata --locked --offline --format-version 1 \
+    --filter-platform "$(rustc -vV | sed -n 's/^host: //p')" > /source/cargo-metadata.json
+
+FROM --platform=$BUILDPLATFORM python:3.13-slim-bookworm AS rust-notices
+COPY scripts/collect-rust-notices.py /collect-rust-notices.py
+COPY scripts/rust-notices/ /license-overrides/
+RUN --mount=from=builder,source=/source,target=/source \
+    --mount=from=builder,source=/usr/local/cargo/registry/src,target=/usr/local/cargo/registry/src \
+    python3 /collect-rust-notices.py /source/cargo-metadata.json /license-overrides /notices
+
+FROM debian:trixie-slim AS proxy
+# Include Debian security updates for the packages inherited from the base image.
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && apt-get install -y --no-install-recommends ca-certificates libssl3t64 \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --uid 10001 --no-create-home --user-group bareapp
+WORKDIR /app
+COPY --from=builder /source/target/release/bare-app-proxy /usr/local/bin/bare-app-proxy
+COPY --from=builder /source/Cargo.lock /app/build/Cargo.lock
+COPY LICENSE /app/build/licenses/bare-app-proxy.txt
+COPY vendor/h2/LICENSE /app/build/licenses/h2.txt
+COPY vendor/pingora-core/LICENSE /app/build/licenses/pingora-core.txt
+COPY vendor/pingora-proxy/LICENSE /app/build/licenses/pingora-proxy.txt
+COPY --from=rust-notices /notices/ /app/build/licenses/rust/
+COPY public/ /app/public/
+USER 10001:10001
+EXPOSE 8080 9443
+STOPSIGNAL SIGTERM
+ENTRYPOINT ["bare-app-proxy"]
+CMD ["--config", "/app/config.toml"]
+
+FROM proxy AS demo
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+COPY --from=frontend /frontend/dist/ /app/public/
+USER 10001:10001

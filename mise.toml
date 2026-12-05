@@ -1,0 +1,13 @@
+[tools]
+rust = "1.94.1"
+node = "22.16.0"
+python = "3.13"
+
+[tasks.lock]
+run = "bash scripts/lock.sh"
+[tasks.dev]
+run = "bash scripts/demo.sh azure"
+[tasks.build]
+run = "cargo build --locked --release"
+[tasks.test]
+run = "bash scripts/check.sh"

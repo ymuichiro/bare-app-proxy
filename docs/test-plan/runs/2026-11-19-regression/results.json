@@ -1,0 +1,1327 @@
+{
+  "snapshot_sha256": "eaee0de1baf2f6a6eeb39f579aad4a8d2411117c11bdfab72db678b07690d28b",
+  "scope": "isolated source snapshot via a temporary Git index; macOS and Docker Linux ARM64",
+  "toolchain": {
+    "rust": "1.94.1",
+    "node": "22.16.0",
+    "python": "3.13.13"
+  },
+  "host_checks": {
+    "format": true,
+    "rust": 16,
+    "clippy": true,
+    "release_build": true,
+    "frontend_locked_build": true,
+    "python": 17,
+    "offline_check": true
+  },
+  "files_unchanged": true,
+  "missing_lock_checks": {
+    "Cargo.lock": {
+      "exit_code": 101,
+      "missing_lock_was_not_generated": true
+    },
+    "package-lock.json": {
+      "exit_code": 1,
+      "missing_lock_was_not_generated": true
+    }
+  },
+  "providers": {
+    "azure": {
+      "suite": "running-rust-proxy-smoke",
+      "passed": true,
+      "checks": [
+        {
+          "name": "liveness",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "readiness",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "anonymous API denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "internal hook not exposed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "alice: fixture login form",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "alice: OIDC callback",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "alice: session",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "alice: no token exposure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture control",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "normal proxy",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "identity regenerated",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "session and reserved headers removed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "CSRF missing denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "foreign origin denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "CSRF valid",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "application allocates file ID",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "pending download denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "upload committed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "completion received by application",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "download bytes",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "download is attachment",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "partial download bytes=1-5",
+          "passed": true,
+          "detail": "206"
+        },
+        {
+          "name": "partial download bytes=1-",
+          "passed": true,
+          "detail": "206"
+        },
+        {
+          "name": "partial download bytes=-5",
+          "passed": true,
+          "detail": "206"
+        },
+        {
+          "name": "partial download bytes=-2801",
+          "passed": true,
+          "detail": "206"
+        },
+        {
+          "name": "out of bounds range returns 416",
+          "passed": true,
+          "detail": "416"
+        },
+        {
+          "name": "HEAD",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "bob: fixture login form",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "bob: OIDC callback",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "bob: session",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "bob: no token exposure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "different principal",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "other user's file denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "other session CSRF denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture control",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "hook redirect fails closed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture control",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "application allocates file ID",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "notification failure doesn't undo storage success",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "lost notification leaves application pending",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "conditional PUT prohibits overwrite after lost notification",
+          "passed": true,
+          "detail": "409"
+        },
+        {
+          "name": "fixture control",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "application allocates file ID",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "zero byte upload",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "zero byte completed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "zero byte download",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "suffix range on zero byte blob returns 416",
+          "passed": true,
+          "detail": "416"
+        },
+        {
+          "name": "bounded queue accepts and sheds",
+          "passed": true,
+          "detail": "[200, 200, 200, 200, 503, 503, 200, 503, 503, 503, 503, 200]"
+        },
+        {
+          "name": "concurrency maximum",
+          "passed": true,
+          "detail": "2"
+        },
+        {
+          "name": "rate limit",
+          "passed": true,
+          "detail": "[429, 200, 429, 429, 200, 429, 429, 429, 200, 429, 429, 429]"
+        },
+        {
+          "name": "SSE headers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "SSE isn't fully buffered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refresh",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refresh preserves principal",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "logout",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "copied JWT revoked",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "shutdown fixture proxy is running",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "shutdown test has a request at the backend",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "readiness becomes 503 during drain",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "draining gateway rejects new work",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "in-flight request completes across SIGTERM",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "docker stop succeeds",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "gateway exits normally after drain",
+          "passed": true,
+          "detail": "0"
+        }
+      ],
+      "shutdown_events": [
+        "shutdown_started",
+        "shutdown_drained"
+      ]
+    },
+    "s3": {
+      "suite": "running-rust-proxy-smoke",
+      "passed": true,
+      "checks": [
+        {
+          "name": "liveness",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "readiness",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "anonymous API denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "internal hook not exposed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "alice: fixture login form",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "alice: OIDC callback",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "alice: session",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "alice: no token exposure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture control",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "normal proxy",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "identity regenerated",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "session and reserved headers removed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "CSRF missing denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "foreign origin denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "CSRF valid",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "application allocates file ID",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "pending download denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "upload committed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "completion received by application",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "download bytes",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "download is attachment",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "partial download bytes=1-5",
+          "passed": true,
+          "detail": "206"
+        },
+        {
+          "name": "partial download bytes=1-",
+          "passed": true,
+          "detail": "206"
+        },
+        {
+          "name": "partial download bytes=-5",
+          "passed": true,
+          "detail": "206"
+        },
+        {
+          "name": "partial download bytes=-2801",
+          "passed": true,
+          "detail": "206"
+        },
+        {
+          "name": "out of bounds range returns 416",
+          "passed": true,
+          "detail": "416"
+        },
+        {
+          "name": "HEAD",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "bob: fixture login form",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "bob: OIDC callback",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "bob: session",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "bob: no token exposure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "different principal",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "other user's file denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "other session CSRF denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture control",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "hook redirect fails closed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture control",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "application allocates file ID",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "notification failure doesn't undo storage success",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "lost notification leaves application pending",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "conditional PUT prohibits overwrite after lost notification",
+          "passed": true,
+          "detail": "412"
+        },
+        {
+          "name": "fixture control",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "application allocates file ID",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "zero byte upload",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "zero byte completed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "zero byte download",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "suffix range on zero byte blob returns 416",
+          "passed": true,
+          "detail": "416"
+        },
+        {
+          "name": "bounded queue accepts and sheds",
+          "passed": true,
+          "detail": "[200, 503, 200, 200, 200, 503, 200, 503, 503, 200, 503, 503]"
+        },
+        {
+          "name": "concurrency maximum",
+          "passed": true,
+          "detail": "2"
+        },
+        {
+          "name": "rate limit",
+          "passed": true,
+          "detail": "[200, 200, 429, 429, 429, 200, 429, 429, 429, 429, 429, 429]"
+        },
+        {
+          "name": "SSE headers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "SSE isn't fully buffered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refresh",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refresh preserves principal",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "logout",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "copied JWT revoked",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "shutdown fixture proxy is running",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "shutdown test has a request at the backend",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "readiness becomes 503 during drain",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "draining gateway rejects new work",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "in-flight request completes across SIGTERM",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "docker stop succeeds",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "gateway exits normally after drain",
+          "passed": true,
+          "detail": "0"
+        }
+      ],
+      "shutdown_events": [
+        "shutdown_started",
+        "shutdown_drained"
+      ]
+    }
+  },
+  "repeat": {
+    "azure": {
+      "suite": "running-rust-proxy-smoke",
+      "passed": true,
+      "checks": [
+        {
+          "name": "liveness",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "readiness",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "anonymous API denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "internal hook not exposed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "alice: fixture login form",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "alice: OIDC callback",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "alice: session",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "alice: no token exposure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture control",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "normal proxy",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "identity regenerated",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "session and reserved headers removed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "CSRF missing denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "foreign origin denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "CSRF valid",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "application allocates file ID",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "pending download denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "upload committed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "completion received by application",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "download bytes",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "download is attachment",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "partial download bytes=1-5",
+          "passed": true,
+          "detail": "206"
+        },
+        {
+          "name": "partial download bytes=1-",
+          "passed": true,
+          "detail": "206"
+        },
+        {
+          "name": "partial download bytes=-5",
+          "passed": true,
+          "detail": "206"
+        },
+        {
+          "name": "partial download bytes=-2801",
+          "passed": true,
+          "detail": "206"
+        },
+        {
+          "name": "out of bounds range returns 416",
+          "passed": true,
+          "detail": "416"
+        },
+        {
+          "name": "HEAD",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "bob: fixture login form",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "bob: OIDC callback",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "bob: session",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "bob: no token exposure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "different principal",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "other user's file denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "other session CSRF denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture control",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "hook redirect fails closed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture control",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "application allocates file ID",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "notification failure doesn't undo storage success",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "lost notification leaves application pending",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "conditional PUT prohibits overwrite after lost notification",
+          "passed": true,
+          "detail": "409"
+        },
+        {
+          "name": "fixture control",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "application allocates file ID",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "zero byte upload",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "zero byte completed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "zero byte download",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "suffix range on zero byte blob returns 416",
+          "passed": true,
+          "detail": "416"
+        },
+        {
+          "name": "bounded queue accepts and sheds",
+          "passed": true,
+          "detail": "[200, 200, 503, 200, 200, 200, 200, 503, 503, 503, 503, 503]"
+        },
+        {
+          "name": "concurrency maximum",
+          "passed": true,
+          "detail": "2"
+        },
+        {
+          "name": "rate limit",
+          "passed": true,
+          "detail": "[429, 429, 200, 200, 200, 429, 429, 429, 429, 429, 429, 429]"
+        },
+        {
+          "name": "SSE headers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "SSE isn't fully buffered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refresh",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refresh preserves principal",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "logout",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "copied JWT revoked",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "shutdown fixture proxy is running",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "shutdown test has a request at the backend",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "readiness becomes 503 during drain",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "draining gateway rejects new work",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "in-flight request completes across SIGTERM",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "docker stop succeeds",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "gateway exits normally after drain",
+          "passed": true,
+          "detail": "0"
+        }
+      ],
+      "shutdown_drained": true
+    },
+    "s3": {
+      "suite": "running-rust-proxy-smoke",
+      "passed": true,
+      "checks": [
+        {
+          "name": "liveness",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "readiness",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "anonymous API denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "internal hook not exposed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "alice: fixture login form",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "alice: OIDC callback",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "alice: session",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "alice: no token exposure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture control",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "normal proxy",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "identity regenerated",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "session and reserved headers removed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "CSRF missing denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "foreign origin denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "CSRF valid",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "application allocates file ID",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "pending download denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "upload committed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "completion received by application",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "download bytes",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "download is attachment",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "partial download bytes=1-5",
+          "passed": true,
+          "detail": "206"
+        },
+        {
+          "name": "partial download bytes=1-",
+          "passed": true,
+          "detail": "206"
+        },
+        {
+          "name": "partial download bytes=-5",
+          "passed": true,
+          "detail": "206"
+        },
+        {
+          "name": "partial download bytes=-2801",
+          "passed": true,
+          "detail": "206"
+        },
+        {
+          "name": "out of bounds range returns 416",
+          "passed": true,
+          "detail": "416"
+        },
+        {
+          "name": "HEAD",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "bob: fixture login form",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "bob: OIDC callback",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "bob: session",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "bob: no token exposure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "different principal",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "other user's file denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "other session CSRF denied",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture control",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "hook redirect fails closed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture control",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "application allocates file ID",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "notification failure doesn't undo storage success",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "lost notification leaves application pending",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "conditional PUT prohibits overwrite after lost notification",
+          "passed": true,
+          "detail": "412"
+        },
+        {
+          "name": "fixture control",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "application allocates file ID",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "zero byte upload",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "zero byte completed",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "zero byte download",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "suffix range on zero byte blob returns 416",
+          "passed": true,
+          "detail": "416"
+        },
+        {
+          "name": "bounded queue accepts and sheds",
+          "passed": true,
+          "detail": "[200, 200, 503, 503, 200, 503, 200, 200, 200, 503, 503, 503]"
+        },
+        {
+          "name": "concurrency maximum",
+          "passed": true,
+          "detail": "2"
+        },
+        {
+          "name": "rate limit",
+          "passed": true,
+          "detail": "[200, 429, 200, 200, 429, 429, 429, 429, 429, 429, 429, 429]"
+        },
+        {
+          "name": "SSE headers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "SSE isn't fully buffered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refresh",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refresh preserves principal",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "logout",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "copied JWT revoked",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "shutdown fixture proxy is running",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "shutdown test has a request at the backend",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "readiness becomes 503 during drain",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "draining gateway rejects new work",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "in-flight request completes across SIGTERM",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "docker stop succeeds",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "gateway exits normally after drain",
+          "passed": true,
+          "detail": "0"
+        }
+      ],
+      "shutdown_drained": true
+    }
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "kind": "object",
+    "fields": [
+      "demo-files-v1",
+      "file_abc"
+    ],
+    "expected": "221ba4945a8e608f228241b595491e070146790b78b7cd9681f993fe8e12a226"
+  },
+  {
+    "kind": "object",
+    "fields": [
+      "ab",
+      "c"
+    ],
+    "expected": "0de9422ec5f7a1616c006f7fc8534ae983109f7ee2c1110d82e9bb7825df8be1"
+  },
+  {
+    "kind": "object",
+    "fields": [
+      "a",
+      "bc"
+    ],
+    "expected": "b3e156d38d167213db29134365e0496a2c952cb7615276f0599a63334cf7069e"
+  },
+  {
+    "kind": "principal",
+    "fields": [
+      "https://accounts.google.com",
+      "123456"
+    ],
+    "expected": "p1_84c18171f8cd93a2da90ef3ca4a2ee5fcc51bf38f95f61120e406e24b2c5129f"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "syntax_checks": {
+    "toml": 7,
+    "python": 8,
+    "json": 3,
+    "shell": 3,
+    "yaml": 2
+  },
+  "config_cross_references": 3
+}

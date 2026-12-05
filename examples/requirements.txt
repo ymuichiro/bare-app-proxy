@@ -1,0 +1,10 @@
+-c constraints.txt
+
+fastapi==0.141.1
+# FastAPI already installs Starlette. Keep the fixture on a patched release.
+starlette==1.3.1
+uvicorn[standard]==0.38.0
+cryptography==50.0.2
+PyJWT==2.15.1
+httpx==0.28.1
+requests==2.34.2
