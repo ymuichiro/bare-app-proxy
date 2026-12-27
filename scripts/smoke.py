@@ -11,7 +11,6 @@ from contextlib import closing, contextmanager
 import hashlib
 from http.client import HTTPSConnection, parse_headers
 import json
-import os
 from pathlib import Path
 import re
 import ssl
@@ -24,6 +23,8 @@ from urllib.parse import parse_qs, urljoin, urlsplit, urlunsplit
 import requests
 from websockets.exceptions import InvalidStatus
 from websockets.sync.client import connect
+
+from setup import fixture_environment
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
@@ -71,18 +72,6 @@ def client():
     s.verify = a.ca
     s.trust_env = False
     return s
-
-
-def fixture_environment(provider):
-    # Shell variables take precedence over --env-file in Compose.
-    fixture_names = {
-        line.split("=", 1)[0] for line in (ROOT / ".local/demo.env").read_text().splitlines()
-        if "=" in line and not line.startswith("#")
-    }
-    env = {key: value for key, value in os.environ.items()
-           if key not in fixture_names and not key.startswith("COMPOSE_")}
-    env["STORAGE_PROVIDER"] = provider
-    return env
 
 
 def fixture_certificate(directory, name, *, subject_alt_name="IP:127.0.0.1"):
@@ -493,8 +482,9 @@ def check_shutdown(session):
     project = a.project_name or f"bap-{a.shutdown}"
     compose = ["docker", "compose", "--project-name", project, "--env-file",
                ".local/demo.env", "--profile", a.shutdown]
+    environment = fixture_environment(a.shutdown)
     container = subprocess.check_output(
-        [*compose, "ps", "-q", "proxy"], cwd=ROOT, text=True, timeout=10,
+        [*compose, "ps", "-q", "proxy"], cwd=ROOT, env=environment, text=True, timeout=10,
     ).strip()
     check("shutdown fixture proxy is running", bool(re.fullmatch(r"[0-9a-f]{64}", container)))
 
@@ -515,7 +505,7 @@ def check_shutdown(session):
             check("shutdown test has a request at the backend", False)
         check("shutdown test has a request at the backend", not active.done())
         stop = executor.submit(subprocess.run, [*compose, "stop", "proxy"],
-                               cwd=ROOT, capture_output=True, timeout=35)
+                               cwd=ROOT, env=environment, capture_output=True, timeout=35)
         with client() as observer:
             deadline = time.monotonic() + 3
             ready = None

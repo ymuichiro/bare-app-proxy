@@ -2,6 +2,7 @@
 """Generate a CycloneDX inventory for a local distribution image or the locked demo frontend."""
 
 import argparse
+from collections.abc import Iterator
 import hashlib
 import json
 from pathlib import Path
@@ -16,7 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REVISION_LABEL = "org.opencontainers.image.revision"
 CARGO_LOCK = "/app/build/Cargo.lock"
 NOTICE_INDEX = "/app/build/licenses/rust/index.json"
-IMAGE_INVENTORY = f"""grep -qx 'ID=debian' /etc/os-release
+IMAGE_INVENTORY = f"""grep -Ex 'ID=(debian|ubuntu)' /etc/os-release
+printf '\\000'
 sha256sum {CARGO_LOCK}
 printf '\\000'
 cat {NOTICE_INDEX}
@@ -56,7 +58,7 @@ def cargo_components(lock, notice_index):
         raise ValueError("Rust notice index is empty")
 
 
-def debian_components(inventory):
+def deb_components(inventory: str, distribution: str) -> Iterator[dict[str, str]]:
     seen = set()
     for line in inventory.splitlines():
         status, name, version, arch = line.split("\t")
@@ -64,14 +66,14 @@ def debian_components(inventory):
             continue
         key = (name, arch)
         if key in seen or not name or not version or not arch:
-            raise ValueError("invalid installed Debian package inventory")
+            raise ValueError("invalid installed deb package inventory")
         seen.add(key)
         yield {
             "type": "library", "name": name, "version": version,
-            "purl": f"pkg:deb/debian/{quote(name, safe='')}@{quote(version, safe='')}?arch={quote(arch, safe='')}",
+            "purl": f"pkg:deb/{distribution}/{quote(name, safe='')}@{quote(version, safe='')}?arch={quote(arch, safe='')}",
         }
     if not seen:
-        raise ValueError("Debian package inventory is empty")
+        raise ValueError("deb package inventory is empty")
 
 
 def distribution_sbom(image, inventory, commit, manifest, cargo_lock):
@@ -81,22 +83,25 @@ def distribution_sbom(image, inventory, commit, manifest, cargo_lock):
         raise ValueError("expected a locally built single-platform Linux image")
     if (image["Config"].get("Labels") or {}).get(REVISION_LABEL) != commit:
         raise ValueError("image revision label does not match the requested commit")
-    checksum, notice_data, packages = inventory(image_id, platform).split(b"\0")
+    os_release, checksum, notice_data, packages = inventory(image_id, platform).split(b"\0")
+    distribution: str = os_release.decode().strip().removeprefix("ID=")
+    if distribution not in {"debian", "ubuntu"}:
+        raise ValueError("unsupported distribution for deb package inventory")
     lock_hash = sha256(cargo_lock)
     if checksum.decode().split() != [lock_hash, CARGO_LOCK]:
         raise ValueError("image Cargo.lock does not match the requested commit")
     rust = list(cargo_components(tomllib.loads(cargo_lock.decode()), json.loads(notice_data)))
-    debian = list(debian_components(packages.decode()))
+    packages_sbom = list(deb_components(packages.decode(), distribution))
     return {
         "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
         "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
         "metadata": {
             "component": {"type": "container", "name": manifest["package"]["name"],
                           "version": manifest["package"]["version"]},
-            "properties": properties(revision=commit, image_id=image_id, platform=platform,
+            "properties": properties(revision=commit, image_id=image_id, platform=platform, distribution=distribution,
                                      cargo_lock_sha256=lock_hash, notice_index_sha256=sha256(notice_data)),
         },
-        "components": sorted(rust + debian, key=lambda component: component["purl"]),
+        "components": sorted(rust + packages_sbom, key=lambda component: component["purl"]),
     }
 
 

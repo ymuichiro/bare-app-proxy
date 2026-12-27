@@ -69,6 +69,7 @@ pub struct Hooks {
 impl Hooks {
     pub fn new(cfg: &config::Hooks) -> anyhow::Result<Self> {
         let client = reqwest::Client::builder()
+            .no_proxy()
             .redirect(reqwest::redirect::Policy::none())
             .timeout(Duration::from_millis(cfg.timeout_ms))
             .connect_timeout(Duration::from_millis(cfg.timeout_ms))
@@ -195,6 +196,20 @@ mod tests {
         time,
     };
 
+    fn config_for_hook(listener: &TcpListener, secret_env: &str) -> config::Hooks {
+        let address: std::net::SocketAddr = listener.local_addr().unwrap();
+        config::Hooks {
+            authorize_url: format!("http://{address}/internal/storage/authorize"),
+            authorize_url_env: None,
+            complete_url: format!("http://{address}/internal/storage/completed"),
+            complete_url_env: None,
+            service_secret_env: secret_env.to_owned(),
+            timeout_ms: 10_000,
+            max_in_flight: 1,
+            completion_queue: 1,
+        }
+    }
+
     async fn receive_completion(listener: &TcpListener, request_id: &str) -> TcpStream {
         let (socket, _) = listener.accept().await.unwrap();
         let mut reader = BufReader::new(socket);
@@ -220,19 +235,63 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn completion_connects_directly_with_an_ambient_http_proxy() {
+        const CHILD: &str = "BAP_TEST_HOOK_DIRECT_CONNECTION";
+        const SECRET: &str = "BAP_TEST_HOOK_DIRECT_SECRET";
+        if std::env::var_os(CHILD).is_none() {
+            // Isolate the environment from the other tests. The unused listener
+            // keeps the placeholder proxy address from being reused.
+            let placeholder: TcpListener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+            let proxy: String = format!("http://{}", placeholder.local_addr().unwrap());
+            let result: std::process::Output =
+                std::process::Command::new(std::env::current_exe().unwrap())
+                    .args([
+                        "--exact",
+                        "hooks::tests::completion_connects_directly_with_an_ambient_http_proxy",
+                    ])
+                    .env(CHILD, "1")
+                    .env(SECRET, "fixture-secret")
+                    .env("HTTP_PROXY", &proxy)
+                    .env("http_proxy", &proxy)
+                    .env("NO_PROXY", "")
+                    .env("no_proxy", "")
+                    .env_remove("ALL_PROXY")
+                    .env_remove("all_proxy")
+                    .env_remove("HTTPS_PROXY")
+                    .env_remove("https_proxy")
+                    .env_remove("REQUEST_METHOD")
+                    .output()
+                    .unwrap();
+            assert!(
+                result.status.success(),
+                "{}",
+                String::from_utf8_lossy(&result.stdout)
+            );
+            return;
+        }
+
+        let listener: TcpListener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let cfg: config::Hooks = config_for_hook(&listener, SECRET);
+        let hooks: Hooks = Hooks::new(&cfg).unwrap();
+        let file: FileId = FileId::parse("test_file").unwrap();
+        hooks.completed(Completion::new(&file, 10, "direct"));
+        let mut socket: TcpStream = time::timeout(
+            Duration::from_secs(2),
+            receive_completion(&listener, "direct"),
+        )
+        .await
+        .expect("completion should reach the configured hook URL");
+        socket
+            .write_all(b"HTTP/1.1 204 No Content\r\nConnection: close\r\n\r\n")
+            .await
+            .unwrap();
+        hooks.completion_drain().drain().await;
+    }
+
+    #[tokio::test]
     async fn drain_finishes_running_and_queued_completions_after_http_is_idle() {
         let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
-        let url = format!("http://{}", listener.local_addr().unwrap());
-        let cfg = config::Hooks {
-            authorize_url: url.clone(),
-            authorize_url_env: None,
-            complete_url: url,
-            complete_url_env: None,
-            service_secret_env: String::new(),
-            timeout_ms: 10_000,
-            max_in_flight: 1,
-            completion_queue: 1,
-        };
+        let cfg = config_for_hook(&listener, "");
         let client = reqwest::Client::builder()
             .no_proxy()
             .timeout(Duration::from_millis(cfg.timeout_ms))

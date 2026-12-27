@@ -1,6 +1,9 @@
 use crate::{
     admission::Pool,
-    auth::{transaction_cookie, Auth, VerifiedSession, LOGIN_COOKIE_PREFIX, SESSION_COOKIE},
+    auth::{
+        transaction_cookie, Auth, LoginCallback, VerifiedSession, LOGIN_COOKIE_PREFIX,
+        SESSION_COOKIE,
+    },
     config::{self, Config},
     crypto,
     error::{ApiError, ApiResult},
@@ -15,7 +18,7 @@ use crate::{
 use async_trait::async_trait;
 use bytes::Bytes;
 use chrono::Utc;
-use http::Method;
+use http::{header::ACCEPT, HeaderMap, Method};
 use pingora::{
     http::{RequestHeader, ResponseHeader},
     prelude::*,
@@ -62,6 +65,7 @@ pub struct Context {
     identity: Option<VerifiedSession>,
     route_index: Option<usize>,
     backend_page: bool,
+    completed_login_cookie: Option<String>,
     transfer: Option<Transfer>,
     permit: Option<OwnedSemaphorePermit>,
     global_permit: Option<OwnedSemaphorePermit>,
@@ -75,8 +79,31 @@ pub struct Context {
     status: u16,
     error: Option<ApiError>,
 }
+
+const JSON_CONTENT_TYPE: &str = "application/json; charset=utf-8";
+const CANCELLED_DOCUMENT_CSP: &str = concat!(
+    "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; ",
+    "style-src 'sha256-wc4jqFLtm40p96h//4srgfwm2xwD68/n7jLAGNQAcr0='",
+);
+
+fn accepts_document(headers: &HeaderMap) -> bool {
+    headers
+        .get("sec-fetch-mode")
+        .is_some_and(|value| value == "navigate")
+        && headers
+            .get("sec-fetch-dest")
+            .is_some_and(|value| value == "document")
+        && headers
+            .get_all(ACCEPT)
+            .iter()
+            .filter_map(|value| value.to_str().ok())
+            .flat_map(|value| value.split(','))
+            .any(|value| value.trim().eq_ignore_ascii_case("text/html"))
+}
+
 struct Response {
     status: u16,
+    content_type: &'static str,
     body: Vec<u8>,
     headers: Vec<(&'static str, String)>,
 }
@@ -84,6 +111,7 @@ impl Response {
     fn json(value: serde_json::Value) -> Self {
         Self {
             status: 200,
+            content_type: JSON_CONTENT_TYPE,
             body: serde_json::to_vec(&value).expect("JSON value"),
             headers: vec![],
         }
@@ -95,6 +123,7 @@ impl Response {
         }
         Self {
             status: 302,
+            content_type: JSON_CONTENT_TYPE,
             body: vec![],
             headers,
         }
@@ -102,6 +131,7 @@ impl Response {
     fn empty(status: u16) -> Self {
         Self {
             status,
+            content_type: JSON_CONTENT_TYPE,
             body: vec![],
             headers: vec![],
         }
@@ -407,30 +437,34 @@ impl Gateway {
                     {
                         return Err(ApiError::new(400, "invalid_callback"));
                     }
-                    if q.error.is_some() {
-                        return Err(ApiError::new(401, "login_cancelled"));
-                    }
-                    let code = q
-                        .code
-                        .filter(|v| !v.is_empty() && v.len() <= 4096)
-                        .ok_or_else(|| ApiError::new(400, "invalid_callback"))?;
+                    let code: Option<&str> = if q.error.is_some() {
+                        None
+                    } else {
+                        Some(
+                            q.code
+                                .as_deref()
+                                .filter(|v| !v.is_empty() && v.len() <= 4096)
+                                .ok_or_else(|| ApiError::new(400, "invalid_callback"))?,
+                        )
+                    };
                     let binding = input
                         .cookies
                         .get(&transaction_cookie(&q.state))
                         .ok_or_else(|| ApiError::new(401, "login_browser_mismatch"))?;
-                    let result = self
+                    let callback: LoginCallback = self
                         .auth
-                        .callback(
-                            callback_provider,
-                            &q.state,
-                            &code,
-                            binding,
-                            q.iss.as_deref(),
-                        )
+                        .callback(callback_provider, &q.state, code, binding, q.iss.as_deref())
                         .await?;
+                    let result = match callback.completion {
+                        Ok(result) => result,
+                        Err(error) => {
+                            ctx.completed_login_cookie = Some(callback.expired_cookie);
+                            return Err(error);
+                        }
+                    };
                     return Ok(Action::Respond(Response::redirect(
                         result.location,
-                        result.cookies,
+                        vec![result.session_cookie, callback.expired_cookie],
                     )));
                 }
                 ("GET", "/auth/me", _)
@@ -718,7 +752,7 @@ impl Gateway {
         ctx.status = response.status;
         let mut header = ResponseHeader::build(response.status, None)?;
         header.insert_header("content-length", response.body.len().to_string())?;
-        header.insert_header("content-type", "application/json; charset=utf-8")?;
+        header.insert_header("content-type", response.content_type)?;
         header.insert_header("cache-control", "no-store")?;
         header.insert_header("x-content-type-options", "nosniff")?;
         header.insert_header("referrer-policy", "no-referrer")?;
@@ -755,12 +789,25 @@ impl Gateway {
         if let Some(seconds) = error.retry_after {
             headers.push(("retry-after", seconds.to_string()));
         }
-        let body = error.json(&ctx.id);
+        if let Some(cookie) = ctx.completed_login_cookie.take() {
+            headers.push(("set-cookie", cookie));
+        }
+        let (content_type, body) =
+            if error.code == "login_cancelled" && accepts_document(&session.req_header().headers) {
+                headers.push(("content-security-policy", CANCELLED_DOCUMENT_CSP.to_owned()));
+                (
+                    "text/html; charset=utf-8",
+                    include_bytes!("login-cancelled.html").to_vec(),
+                )
+            } else {
+                (JSON_CONTENT_TYPE, error.json(&ctx.id))
+            };
         self.send(
             session,
             ctx,
             Response {
                 status: error.status,
+                content_type,
                 body,
                 headers,
             },
@@ -856,6 +903,7 @@ impl ProxyHttp for Gateway {
             identity: None,
             route_index: None,
             backend_page: false,
+            completed_login_cookie: None,
             transfer: None,
             permit: None,
             global_permit: None,
@@ -1241,5 +1289,43 @@ impl ProxyHttp for Gateway {
             bytes_received=ctx.bytes_in,bytes_sent=ctx.bytes_out,hook_status=ctx.hook_status,hook_duration_ms=ctx.hook_ms,
             error_code,result=if error_code.is_empty(){"completed"}else{"failed"});
         ctx.global_permit.take();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use base64::{engine::general_purpose::STANDARD, Engine as _};
+    use http::HeaderValue;
+    use sha2::{Digest, Sha256};
+
+    #[test]
+    fn cancellation_document_requires_interactive_navigation_that_accepts_html() {
+        let mut headers = HeaderMap::new();
+        headers.insert(
+            ACCEPT,
+            HeaderValue::from_static("text/html,application/xhtml+xml,*/*;q=0.8"),
+        );
+        assert!(!accepts_document(&headers));
+
+        headers.insert("sec-fetch-mode", HeaderValue::from_static("navigate"));
+        headers.insert("sec-fetch-dest", HeaderValue::from_static("iframe"));
+        assert!(!accepts_document(&headers));
+        headers.insert("sec-fetch-dest", HeaderValue::from_static("document"));
+        assert!(accepts_document(&headers));
+
+        headers.insert(ACCEPT, HeaderValue::from_static("application/json,*/*"));
+        assert!(!accepts_document(&headers));
+        headers.insert(ACCEPT, HeaderValue::from_static("text/html;q=0,*/*"));
+        assert!(!accepts_document(&headers));
+    }
+
+    #[test]
+    fn cancellation_document_csp_hash_matches_served_stylesheet() {
+        let page = include_str!("login-cancelled.html");
+        let (_, tail) = page.split_once("<style>").expect("inline stylesheet");
+        let (stylesheet, _) = tail.split_once("</style>").expect("stylesheet end");
+        let hash = STANDARD.encode(Sha256::digest(stylesheet.as_bytes()));
+        assert!(CANCELLED_DOCUMENT_CSP.ends_with(&format!("; style-src 'sha256-{hash}'")));
     }
 }

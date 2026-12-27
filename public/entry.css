@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light dark;
+  --surface: #fafafa;
+  --text: #1c1c1c;
+  --secondary: #555;
+  --hover: #e8e8e8;
+  font-family: system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #161616;
+    --text: #f5f5f5;
+    --secondary: #b8b8b8;
+    --hover: #303030;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--text); }
+main {
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 8vw, 6rem) clamp(1rem, 5vw, 2rem);
+}
+h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.2; overflow-wrap: anywhere; }
+p { margin: 0.9rem 0 1.6rem; color: var(--secondary); }
+nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.35rem;
+  color: var(--text);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+a:hover, a:active { background: var(--hover); }
+a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.primary { background: var(--text); color: var(--surface); text-decoration: none; }
+.primary:hover { background: var(--secondary); }
+.primary:active { background: var(--secondary); text-decoration: underline; }
+
+@media (forced-colors: active) {
+  .primary { border: 1px solid ButtonText; }
+}

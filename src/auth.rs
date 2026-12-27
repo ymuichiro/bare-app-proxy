@@ -8,13 +8,16 @@ use chrono::Utc;
 use jsonwebtoken::{Algorithm, DecodingKey, EncodingKey, Header, Validation};
 use openidconnect::{
     core::{
-        CoreAuthenticationFlow, CoreClient, CoreIdToken, CoreIdTokenClaims,
-        CoreJwsSigningAlgorithm, CoreProviderMetadata,
+        CoreAuthDisplay, CoreAuthPrompt, CoreAuthenticationFlow, CoreErrorResponseType,
+        CoreGenderClaim, CoreJsonWebKey, CoreJweContentEncryptionAlgorithm,
+        CoreJwsSigningAlgorithm, CoreProviderMetadata, CoreRevocableToken,
+        CoreRevocationErrorResponse, CoreTokenIntrospectionResponse, CoreTokenType,
     },
-    AccessToken, AccessTokenHash, AuthorizationCode, ClientId, ClientSecret, CsrfToken,
-    EndpointMaybeSet, EndpointNotSet, EndpointSet, IssuerUrl, Nonce, OAuth2TokenResponse,
-    PkceCodeChallenge, PkceCodeVerifier, RedirectUrl, RefreshToken, RequestTokenError, Scope,
-    TokenResponse,
+    AccessToken, AccessTokenHash, AdditionalClaims, AuthorizationCode, ClientId, ClientSecret,
+    CsrfToken, EmptyExtraTokenFields, EndpointMaybeSet, EndpointNotSet, EndpointSet, IdToken,
+    IdTokenClaims, IdTokenFields, IssuerUrl, Nonce, OAuth2TokenResponse, PkceCodeChallenge,
+    PkceCodeVerifier, RedirectUrl, RefreshToken, RequestTokenError, Scope, StandardErrorResponse,
+    StandardTokenResponse, TokenResponse,
 };
 use serde::{Deserialize, Serialize};
 use std::{
@@ -29,7 +32,40 @@ pub const SESSION_COOKIE: &str = "__Host-session";
 pub const LOGIN_COOKIE_PREFIX: &str = "__Host-bap-login-";
 const CALLBACK_PATH: &str = "/auth/callback";
 const JWT_TYPE: &str = "bap-session+jwt";
-type Client = CoreClient<
+
+// The library's OIDC core aliases discard additional JWT claims.
+#[derive(Clone, Debug, Deserialize, Serialize)]
+struct IdTokenTiming {
+    nbf: Option<f64>,
+}
+impl AdditionalClaims for IdTokenTiming {}
+
+type ProviderIdToken = IdToken<
+    IdTokenTiming,
+    CoreGenderClaim,
+    CoreJweContentEncryptionAlgorithm,
+    CoreJwsSigningAlgorithm,
+>;
+type ProviderIdTokenClaims = IdTokenClaims<IdTokenTiming, CoreGenderClaim>;
+type ProviderTokenFields = IdTokenFields<
+    IdTokenTiming,
+    EmptyExtraTokenFields,
+    CoreGenderClaim,
+    CoreJweContentEncryptionAlgorithm,
+    CoreJwsSigningAlgorithm,
+>;
+type Client = openidconnect::Client<
+    IdTokenTiming,
+    CoreAuthDisplay,
+    CoreGenderClaim,
+    CoreJweContentEncryptionAlgorithm,
+    CoreJsonWebKey,
+    CoreAuthPrompt,
+    StandardErrorResponse<CoreErrorResponseType>,
+    StandardTokenResponse<ProviderTokenFields, CoreTokenType>,
+    CoreTokenIntrospectionResponse,
+    CoreRevocableToken,
+    CoreRevocationErrorResponse,
     EndpointSet,
     EndpointNotSet,
     EndpointNotSet,
@@ -151,7 +187,7 @@ impl Provider {
                 return Err(failed());
             }
         }
-        let client = CoreClient::from_provider_metadata(
+        let client = openidconnect::Client::from_provider_metadata(
             metadata,
             ClientId::new(self.client_id.clone()),
             Some(ClientSecret::new(self.secret.clone())),
@@ -185,9 +221,13 @@ pub struct LoginStart {
     pub location: String,
     pub cookie: String,
 }
+pub struct LoginCallback {
+    pub completion: ApiResult<LoginComplete>,
+    pub expired_cookie: String,
+}
 pub struct LoginComplete {
     pub location: String,
-    pub cookies: Vec<String>,
+    pub session_cookie: String,
 }
 
 impl Auth {
@@ -201,12 +241,12 @@ impl Auth {
         let mut verifying = BTreeMap::new();
         verifying.insert(
             s.signing_key_id.clone(),
-            DecodingKey::from_secret(&signing_bytes),
+            DecodingKey::from_secret(&signing_bytes)?,
         );
         for (id, env) in &s.previous_signing_keys {
             verifying.insert(
                 id.clone(),
-                DecodingKey::from_secret(&crypto::secret_from_env(env)?),
+                DecodingKey::from_secret(&crypto::secret_from_env(env)?)?,
             );
         }
         let mut providers = BTreeMap::new();
@@ -249,7 +289,7 @@ impl Auth {
             idle_ttl: s.idle_ttl_seconds,
             absolute_ttl: s.absolute_ttl_seconds,
             signing_id: s.signing_key_id.clone(),
-            signing: EncodingKey::from_secret(&signing_bytes),
+            signing: EncodingKey::from_secret(&signing_bytes)?,
             verifying,
             slots: Arc::new(Semaphore::new(cfg.max_in_flight)),
             callback_slots: Semaphore::new(cfg.max_in_flight),
@@ -340,10 +380,10 @@ impl Auth {
         &self,
         callback_provider: &str,
         state: &str,
-        code: &str,
+        code: Option<&str>,
         browser_binding: &str,
         callback_issuer: Option<&str>,
-    ) -> ApiResult<LoginComplete> {
+    ) -> ApiResult<LoginCallback> {
         let invalid = || ApiError::new(401, "login_transaction_invalid");
         let key = self.store.key("oidc", state);
         let stored = self.store.get(&key).await?.ok_or_else(invalid)?;
@@ -358,20 +398,39 @@ impl Auth {
         if callback_issuer.is_some_and(|iss| iss != p.issuer) {
             return Err(invalid());
         }
-        // Keep token-exchange capacity for browser-bound, valid transactions.
-        let _slot = self
-            .callback_slots
-            .try_acquire()
-            .map_err(|_| ApiError::retry(503, "auth_busy", 1))?;
+        // Cancellation does not contact the provider or need a token-exchange slot.
+        let _slot = code
+            .map(|_| {
+                self.callback_slots
+                    .try_acquire()
+                    .map_err(|_| ApiError::retry(503, "auth_busy", 1))
+            })
+            .transpose()?;
         if !self.store.take_if_equal(&key, &stored).await? {
             return Err(invalid());
         }
+        let completion: ApiResult<LoginComplete> = match code {
+            Some(code) => self.complete_login(p, txn, code).await,
+            None => Err(ApiError::new(401, "login_cancelled")),
+        };
+        Ok(LoginCallback {
+            completion,
+            expired_cookie: make_cookie(&transaction_cookie(state), "", 0),
+        })
+    }
+
+    async fn complete_login(
+        &self,
+        p: &Provider,
+        txn: Transaction,
+        code: &str,
+    ) -> ApiResult<LoginComplete> {
         let client = p.client().await?;
         let http = p.http.clone();
         let development = p.development;
         let response = client
             .exchange_code(AuthorizationCode::new(code.to_owned()))
-            .map_err(|_| invalid())?
+            .map_err(|_| ApiError::new(401, "login_transaction_invalid"))?
             .set_pkce_verifier(PkceCodeVerifier::new(txn.verifier))
             .request_async(&move |request| {
                 let http = http.clone();
@@ -424,10 +483,7 @@ impl Auth {
         let jwt = self.issue(&sid, &record, now)?;
         Ok(LoginComplete {
             location: txn.return_to,
-            cookies: vec![
-                make_cookie(SESSION_COOKIE, &jwt, self.jwt_ttl),
-                make_cookie(&transaction_cookie(state), "", 0),
-            ],
+            session_cookie: make_cookie(SESSION_COOKIE, &jwt, self.jwt_ttl),
         })
     }
     fn issue(&self, sid: &str, record: &SessionRecord, now: i64) -> ApiResult<String> {
@@ -633,11 +689,15 @@ impl Auth {
 }
 fn verify_id_token_binding(
     client: &Client,
-    id_token: &CoreIdToken,
-    claims: &CoreIdTokenClaims,
+    id_token: &ProviderIdToken,
+    claims: &ProviderIdTokenClaims,
     access_token: &AccessToken,
 ) -> ApiResult<()> {
     let invalid = || ApiError::new(401, "id_token_invalid");
+    let now: f64 = Utc::now().timestamp_millis() as f64 / 1_000.0;
+    if claims.additional_claims().nbf.is_some_and(|nbf| nbf > now) {
+        return Err(invalid());
+    }
     // The library verifies aud but leaves the optional azp claim to the client.
     if claims
         .authorized_party()
@@ -746,11 +806,17 @@ mod tests {
         signing_key: &[u8],
         now: i64,
     ) -> ApiResult<SessionClaims> {
-        let token =
-            jsonwebtoken::encode(&header, claims, &EncodingKey::from_secret(signing_key)).unwrap();
+        let encoding_key: EncodingKey = EncodingKey::from_secret(signing_key).unwrap();
+        let token: String = jsonwebtoken::encode(&header, claims, &encoding_key).unwrap();
         let keys = BTreeMap::from([
-            ("current".into(), DecodingKey::from_secret(&CURRENT_KEY)),
-            ("prior".into(), DecodingKey::from_secret(&PRIOR_KEY)),
+            (
+                "current".into(),
+                DecodingKey::from_secret(&CURRENT_KEY).unwrap(),
+            ),
+            (
+                "prior".into(),
+                DecodingKey::from_secret(&PRIOR_KEY).unwrap(),
+            ),
         ]);
         SessionClaims::decode(&token, &keys, ISSUER, AUDIENCE, now)
     }
@@ -763,6 +829,26 @@ mod tests {
             assert_eq!(claims.sid, "fixture-session");
             assert_eq!(claims.sub, "fixture-user");
         }
+    }
+
+    #[test]
+    fn accepts_a_session_token_from_before_the_jwt_library_update() {
+        // Produced with jsonwebtoken 9.3.1 and the synthetic PRIOR_KEY above.
+        const TOKEN: &str = concat!(
+            "eyJ0eXAiOiJiYXAtc2Vzc2lvbitqd3QiLCJhbGciOiJIUzI1NiIsImtpZCI6InByaW9yIn0.",
+            "eyJhYnNvbHV0ZV9leHAiOjE3MzUwMDAxMjAsImF1ZCI6InByb3h5LXNlc3Npb24iLCJleHAiOjE3",
+            "MzUwMDAwNjAsImlhdCI6MTczNTAwMDAwMCwiaXNzIjoiaHR0cHM6Ly9zZXNzaW9uLmV4YW1wbGUu",
+            "dGVzdCIsInNpZCI6ImZpeHR1cmUtc2Vzc2lvbiIsInN1YiI6ImZpeHR1cmUtdXNlciJ9.",
+            "xJ-a1jOJUzB0Nh1T1sgnMz2QfSOQnGr8wgzZTZyu7ws",
+        );
+        let keys: BTreeMap<String, DecodingKey> = BTreeMap::from([(
+            "prior".to_owned(),
+            DecodingKey::from_secret(&PRIOR_KEY).unwrap(),
+        )]);
+        let claims: SessionClaims =
+            SessionClaims::decode(TOKEN, &keys, ISSUER, AUDIENCE, ISSUED_AT).unwrap();
+        assert_eq!(claims.sid, "fixture-session");
+        assert_eq!(claims.sub, "fixture-user");
     }
 
     #[test]
@@ -924,7 +1010,7 @@ mod tests {
             idle_ttl: 120,
             absolute_ttl: 120,
             signing_id: "current".into(),
-            signing: EncodingKey::from_secret(&CURRENT_KEY),
+            signing: EncodingKey::from_secret(&CURRENT_KEY).unwrap(),
             verifying: BTreeMap::new(),
             slots: Arc::new(Semaphore::new(1)),
             callback_slots: Semaphore::new(1),

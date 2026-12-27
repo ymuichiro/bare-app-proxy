@@ -23,6 +23,7 @@ from urllib.parse import parse_qs, urlsplit
 from fastapi.testclient import TestClient
 from httpx import Response
 import jwt
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 backend: ModuleType
@@ -54,6 +55,28 @@ def setUpModule() -> None:
     with patch.dict(os.environ, env, clear=True):
         backend = load("test_backend", ROOT / "examples/backend/app.py")
         idp = load("test_idp", ROOT / "examples/idp/app.py")
+
+
+class DeploymentConfigurationTests(unittest.TestCase):
+    def test_proxy_image_sets_the_allocator_default(self) -> None:
+        stages: list[str] = (ROOT / "Dockerfile").read_text().split("\nFROM ")
+        proxy_stage: str = next(stage for stage in stages if stage.splitlines()[0].endswith(" AS proxy"))
+        arena_defaults: list[str] = [line for line in proxy_stage.splitlines()
+                                     if line.startswith("ENV MALLOC_ARENA_MAX=")]
+        self.assertEqual(arena_defaults, ["ENV MALLOC_ARENA_MAX=2"])
+
+    def test_tcp_limits_belong_to_the_shared_namespace_owner(self) -> None:
+        services: dict = yaml.safe_load((ROOT / "compose.yaml").read_text())["services"]
+        self.assertEqual(services["network"]["sysctls"], {
+            "net.ipv4.tcp_rmem": "4096 131072 4194304",
+            "net.ipv4.tcp_wmem": "4096 16384 4194304",
+        })
+        self.assertNotIn("network_mode", services["network"])
+        for name, service in services.items():
+            if name != "network":
+                with self.subTest(service=name):
+                    self.assertEqual(service["network_mode"], "service:network")
+                    self.assertNotIn("sysctls", service)
 
 
 class BackendTests(unittest.TestCase):

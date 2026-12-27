@@ -18,10 +18,8 @@ The storage key hash is neither authorization nor encryption. Every access must 
 - Test with actual OIDC providers, Azure Blob and AWS S3 in dedicated nonpublic test resources.
 - Verify header injection, session revocation, OIDC/CSRF failures, queue cancellation and memory budgets.
 - Review HTTP/2/WebSocket behavior, slow clients, ingress buffering, TLS/Secret isolation and shutdown.
-- Enable and verify GitHub private vulnerability reporting for the public repository.
+- Verify that GitHub private vulnerability reporting is available.
 
 ## Reporting a vulnerability
 
-The planned reporting channel is GitHub private vulnerability reporting. Once enabled, use **Report a vulnerability** on the repository's [Security Advisories page](https://github.com/ymuichiro/bare-app-proxy/security/advisories). Keep secrets and sensitive vulnerability details out of public issues.
-
-The repository owner is responsible for enabling and verifying this channel for the public repository. [GitHub's setup instructions](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)
+Use **Report a vulnerability** on the repository's [Security Advisories page](https://github.com/ymuichiro/bare-app-proxy/security/advisories) to report a vulnerability privately. Keep secrets and sensitive vulnerability details out of public issues.

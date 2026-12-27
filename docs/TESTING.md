@@ -361,4 +361,16 @@ python scripts/release-sbom.py --revision "$revision" image bare-app-proxy:relea
 python scripts/release-sbom.py --revision "$revision" frontend > bare-app-proxy-demo-npm.cdx.json
 ```
 
-配布用イメージのCycloneDX JSONには、ビルド時のRustライセンス索引に載るクレートと、インストール済みのDebianパッケージを収録する。コミット、DockerイメージID、プラットフォーム、`Cargo.lock` とライセンス索引のSHA-256を記録する。コミットラベルや同梱ロックファイルが異なる場合、生成は失敗する。デモ用JSONは指定コミットのManifestとnpmロックファイルから取得する開発・オプション依存を含む一覧で、同じコミットとロックファイルのSHA-256を記録する。CIの `--check` は件数を標準出力に記録する。脆弱性監査とライセンス判断は [依存関係と配布イメージの監査](test-plan/dependency-review.md) を参照する。 [CycloneDXの仕様](https://github.com/CycloneDX/specification) · [npm sbom](https://docs.npmjs.com/cli/v10/commands/npm-sbom)
+配布用イメージのCycloneDX JSONには、ビルド時のRustライセンス索引に載るクレートと、インストール済みのdebパッケージを収録する。コミット、DockerイメージID、プラットフォーム、`Cargo.lock` とライセンス索引のSHA-256を記録する。コミットラベルや同梱ロックファイルが異なる場合、生成は失敗する。デモ用JSONは指定コミットのManifestとnpmロックファイルから取得する開発・オプション依存を含む一覧で、同じコミットとロックファイルのSHA-256を記録する。CIの `--check` は件数を標準出力に記録する。脆弱性監査とライセンス判断は [依存関係と配布イメージの監査](test-plan/dependency-review.md) を参照する。 [CycloneDXの仕様](https://github.com/CycloneDX/specification) · [npm sbom](https://docs.npmjs.com/cli/v10/commands/npm-sbom)
+
+## 実行アーカイブの包装
+
+両プラットフォームのOCI、対応するSBOM、ソースZIP、`release.json`、内部6点の `SHA256SUMS` を専用のディレクトリへ揃える。以下はステージングディレクトリの外に新規アーカイブを作る例。
+
+```sh
+python scripts/release-archive.py /tmp/bap-staging \
+  --version 0.1.3 --revision "$(git rev-parse HEAD)" \
+  --output /tmp/bare-app-proxy-0.1.3-release.tar.gz
+```
+
+内包ファイルはバイト単位で照合し、すべて同じ内容で収録する。tarの所有者と時刻は固定値とし、包装元の拡張属性は収録しない。新規出力のSHA-256を取得してから、既存の共通リリースCLIで候補を照合する。

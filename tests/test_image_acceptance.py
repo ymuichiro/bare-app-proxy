@@ -56,6 +56,11 @@ class ImageAcceptanceTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "local state or build output in layer 1"):
             inspect_saved_image(self.image)
 
+    def test_rejects_pebble_even_if_later_layer_removes_it(self):
+        self.write_image([{"usr/bin/pebble": b"synthetic"}, {"usr/bin/.wh.pebble": b""}])
+        with self.assertRaisesRegex(ValueError, "unused Pebble supervisor in layer 1"):
+            inspect_saved_image(self.image)
+
     def test_rejects_local_tls_path_and_credential_directory(self):
         for name in ("run/bap/tls/cert.pem", "root/.aws/credentials", "workspace/.env.production",
                      "app/node_modules/generated.js", "app/test.sqlite"):

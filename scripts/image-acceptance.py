@@ -122,6 +122,8 @@ def inspect_saved_image(path):
                     if path.is_absolute() or ".." in path.parts:
                         raise ValueError(f"invalid filesystem path in layer {number}")
                     # A whiteout hides an entry at runtime. Its contents still ship in earlier layers.
+                    if path.parts in {("usr", "bin", "pebble"), ("bin", "pebble")}:
+                        raise ValueError(f"unused Pebble supervisor in layer {number}")
                     if not path.name.startswith(".wh.") and forbidden_path(path):
                         raise ValueError(f"local state or build output in layer {number}")
                     if entry.isfile():

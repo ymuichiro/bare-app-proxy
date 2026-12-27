@@ -21,12 +21,13 @@ class ReleaseSbomTest(unittest.TestCase):
         self.lock = b'[[package]]\nname = "fixture-crate"\nversion = "0.2.0"\n'
         self.notices = [{"name": "fixture-crate", "version": "0.2.0", "license": "MIT OR Apache-2.0",
                          "files": {"LICENSE": "fixture"}}]
+        self.os_release: bytes = b"ID=debian\n"
         self.packages = b"ii \tlibfixture\t1:2.0-1\tarm64\nrc \toldfixture\t1.0-1\tall\n"
         self.checksum = hashlib.sha256(self.lock).hexdigest()
 
     def inventory(self, image_id, platform):
         self.assertEqual((image_id, platform), (self.image_id, "linux/arm64"))
-        return b"\0".join((f"{self.checksum}  {script['CARGO_LOCK']}\n".encode(),
+        return b"\0".join((self.os_release, f"{self.checksum}  {script['CARGO_LOCK']}\n".encode(),
                           json.dumps(self.notices).encode(), self.packages))
 
     def make_sbom(self):
@@ -44,6 +45,18 @@ class ReleaseSbomTest(unittest.TestCase):
         self.assertEqual([item["purl"] for item in sbom["components"]],
                          ["pkg:cargo/fixture-crate@0.2.0", "pkg:deb/debian/libfixture@1%3A2.0-1?arch=arm64"])
         self.assertEqual(sbom["components"][0]["licenses"], [{"expression": "MIT OR Apache-2.0"}])
+
+    def test_ubuntu_packages_use_the_ubuntu_namespace(self) -> None:
+        self.os_release = b"ID=ubuntu\n"
+        sbom = self.make_sbom()
+        self.assertEqual(sbom["components"][1]["purl"], "pkg:deb/ubuntu/libfixture@1%3A2.0-1?arch=arm64")
+        properties = {item["name"]: item["value"] for item in sbom["metadata"]["properties"]}
+        self.assertEqual(properties["bare-app-proxy:distribution"], "ubuntu")
+
+    def test_unknown_distribution_is_rejected(self) -> None:
+        self.os_release = b"ID=unknown\n"
+        with self.assertRaisesRegex(ValueError, "unsupported distribution"):
+            self.make_sbom()
 
     def test_legacy_cargo_license_uses_an_spdx_or_expression(self):
         self.notices[0]["license"] = "MIT / Apache-2.0"
@@ -71,7 +84,7 @@ class ReleaseSbomTest(unittest.TestCase):
         for packages in (b"rc \tlibfixture\t1.0-1\tall\n", self.packages * 2):
             with self.subTest(packages=packages):
                 self.packages = packages
-                with self.assertRaisesRegex(ValueError, "Debian package inventory"):
+                with self.assertRaisesRegex(ValueError, "deb package inventory"):
                     self.make_sbom()
 
     def test_frontend_sbom_reads_only_the_requested_revision(self):

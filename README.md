@@ -1,4 +1,4 @@
-# BareAppProxy — v0.1.0 source preview
+# BareAppProxy — v0.1.3
 
 Rust / Pingoraで作る、用途を限定したApplication Proxyです。認証・HTTP転送・ファイル転送・入口制御を担当し、業務アプリケーション、ユーザーDB、永続ジョブキューは内蔵しません。
 
@@ -54,6 +54,8 @@ Browser → https://localhost:9443 → BareAppProxy（Rust）
 
 ブラウザで `https://localhost:9443/app/` を開きます。`.local/tls/cert.pem` は生成されたローカル試験用証明書です。OS／ブラウザの手順でこの証明書を信頼させてください。本番証明書の検証を無効化する設定はありません。
 
+`.local/tls/cert.pem` の期限が切れた場合は、デモを停止し、`.local/tls` ディレクトリだけを別の場所に退避してから再起動します。新しい証明書を信頼し直してください。`.local/demo.env` とデータ Volume は保持します。
+
 画面から以下を操作できます。
 
 - 未ログインでアプリの画面を開くとIdPへ自動で移動し、ログイン後に元のパスとクエリに戻ります。認証が必要なAPIは未ログイン時にHTTP 401を返します。
@@ -104,7 +106,7 @@ sudo apt-get update
 sudo apt-get install build-essential cmake clang pkg-config libssl-dev
 ```
 
-配布用コンテナには Debian 13（Trixie）の `libssl3t64` が入ります。
+配布用コンテナには Ubuntu 26.04 LTS の `libssl3t64` が入ります。
 
 ```bash
 cargo fmt --all -- --check
@@ -122,7 +124,7 @@ cargo build --release --locked
 
 ```bash
 # Proxyだけ。Python fixture、React確認画面、テストIdPは入らない
- docker build --target proxy -t bare-app-proxy:0.1.0 .
+ docker build --target proxy -t bare-app-proxy:0.1.3 .
 
 # React確認画面を含む試用Image
  docker build --target demo -t bare-app-proxy:demo .

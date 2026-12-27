@@ -252,7 +252,7 @@ AT-22の認証イベントと機密値の検査は、Linux ARM64とエミュレ�
 
 ## 公開判定
 
-配布するコミットを固定し、ビルド、両ストレージの統合試験、配布物と依存関係の監査を確認する。専用の実Azure Blob、AWS S3、IdP、クラウド入口の受入は未実施。複数プロキシの運用、クラウド入口経由のHTTP/2、同時転送時の性能も確認する。配布物に BareAppProxy 本体の MIT ライセンスと第三者ライセンスが含まれることを確認する。公開リポジトリでは、非公開で脆弱性を報告できるように GitHub の設定を有効化して検証する。 [最終テストのチェックリスト](../TODO_LIVE_TEST.md) · [ライセンス収録](../LICENSE-NOTICE.md) · [SECURITY.md](../SECURITY.md)
+配布するコミットを固定し、ビルド、両ストレージの統合試験、配布物と依存関係の監査を確認する。旧候補 `f5c387d`（Linux ARM64）では、実 Microsoft Entra ID のサインイン・更新・失効と、専用 Azure Blob の基本操作・中断・競合書込が限定受入に合格した。独立した通常 MFA は未確認。現候補での実 Azure Blob、AWS S3、IdP、クラウド入口の受入は未実施。複数プロキシの運用、クラウド入口経由のHTTP/2、同時転送時の性能も確認する。配布物に BareAppProxy 本体の MIT ライセンスと第三者ライセンスが含まれることを確認する。公開リポジトリの GitHub 非公開脆弱性報告は有効。 [限定受入の記録](https://github.com/ymuichiro/bare-app-proxy/issues/3#issuecomment-7458567826) · [最終テストのチェックリスト](../TODO_LIVE_TEST.md) · [ライセンス収録](../LICENSE-NOTICE.md) · [SECURITY.md](../SECURITY.md)
 
 ## 配布候補での検証
 

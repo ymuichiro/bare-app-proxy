@@ -36,13 +36,21 @@ RUN --mount=from=builder,source=/source,target=/source \
     --mount=from=builder,source=/usr/local/cargo/registry/src,target=/usr/local/cargo/registry/src \
     python3 /collect-rust-notices.py /source/cargo-metadata.json /license-overrides /notices
 
-FROM debian:trixie-slim AS proxy
-# Include Debian security updates for the packages inherited from the base image.
+FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd AS runtime-base
+# Include Ubuntu security updates for the packages inherited from the base image.
 RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends ca-certificates libssl3t64 \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --uid 10001 --no-create-home --user-group bareapp
+# Copy the prepared root filesystem so the unused base-image supervisor is absent from every shipped layer.
+RUN rm -f /usr/bin/pebble
+
+FROM scratch AS proxy
+COPY --from=runtime-base / /
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Bound glibc arena growth for concurrent streaming in small containers.
+ENV MALLOC_ARENA_MAX=2
 WORKDIR /app
 COPY --from=builder /source/target/release/bare-app-proxy /usr/local/bin/bare-app-proxy
 COPY --from=builder /source/Cargo.lock /app/build/Cargo.lock

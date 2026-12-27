@@ -1,8 +1,16 @@
 # Local fixtures share a network namespace so OIDC's issuer is exactly the same
 # URL for the browser and proxy. Only TLS proxy and test IdP ports are published.
+x-loopback-bypass: &loopback-bypass
+  NO_PROXY: "localhost,127.0.0.1,::1"
+  no_proxy: "localhost,127.0.0.1,::1"
 services:
   network:
     image: alpine:3.22
+    # Shared, private fixture network namespace. Limit TCP autotuning without
+    # changing the host or reducing the number of concurrent transfers.
+    sysctls:
+      net.ipv4.tcp_rmem: "4096 131072 4194304"
+      net.ipv4.tcp_wmem: "4096 16384 4194304"
     command: ["sleep", "infinity"]
     ports:
       - "127.0.0.1:9443:9443"
@@ -25,6 +33,7 @@ services:
     build: {context: ., dockerfile: examples/Dockerfile}
     network_mode: "service:network"
     environment:
+      <<: *loopback-bypass
       OIDC_ISSUER: http://localhost:9000
       OIDC_CLIENT_ID: bare-app-proxy-demo
       OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?run scripts/setup.py}
@@ -40,6 +49,7 @@ services:
     build: {context: ., dockerfile: examples/Dockerfile}
     network_mode: "service:network"
     environment:
+      <<: *loopback-bypass
       BACKEND_SERVICE_SECRET: ${BACKEND_SERVICE_SECRET:?run scripts/setup.py}
       HOOK_SERVICE_SECRET: ${HOOK_SERVICE_SECRET:?run scripts/setup.py}
     volumes: ["application-data:/data"]
@@ -89,6 +99,7 @@ services:
       backend: {condition: service_healthy}
       storage-init: {condition: service_completed_successfully}
     environment:
+      <<: *loopback-bypass
       PUBLIC_ORIGIN: https://localhost:9443
       REDIS_URL: "redis://:${REDIS_PASSWORD}@127.0.0.1:6379/0"
       OIDC_ISSUER: http://localhost:9000

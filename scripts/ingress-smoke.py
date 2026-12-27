@@ -799,6 +799,20 @@ def arm_token_mode(observer, idp_cert, mode):
 
 
 def check_oidc_cancellation_and_redirect(idp_cert, compose, env):
+    def login_cookie(browser: requests.Session) -> dict[str, str]:
+        return {name: value for name, value in browser.cookies.items()
+                if name.startswith("__Host-bap-login-")}
+
+    def expires_attempt(reply: requests.Response, browser: requests.Session, attempt: dict[str, str]) -> bool:
+        expiration = reply.headers.get("Set-Cookie", "")
+        return (len(attempt) == 1 and not set(attempt).intersection(browser.cookies.keys())
+                and expiration.startswith(next(iter(attempt)) + "=; ") and "Max-Age=0" in expiration)
+
+    def repeat_callback(callback: str, attempt: dict[str, str]) -> requests.Response:
+        with client() as stale_browser:
+            cookie_header = "; ".join(f"{name}={value}" for name, value in attempt.items())
+            return stale_browser.get(callback, headers={"Cookie": cookie_header}, allow_redirects=False, timeout=5)
+
     failures = {}
     private_values = []
     with client() as observer, client() as browser:
@@ -807,6 +821,7 @@ def check_oidc_cancellation_and_redirect(idp_cert, compose, env):
         query = parse_qs(urlsplit(callback).query)
         check("the IdP cancellation returns an error without an authorization code",
               query.get("error") == ["access_denied"] and "code" not in query)
+        attempt = login_cookie(browser)
         reply = browser.get(callback, allow_redirects=False, timeout=5)
         request_id = reply.headers.get("X-Request-Id")
         check("cancelling at the IdP leaves the browser unauthenticated without exchanging a code",
@@ -816,9 +831,17 @@ def check_oidc_cancellation_and_redirect(idp_cert, compose, env):
               and idp_stats(observer, idp_cert)["codeRequests"] == before["codeRequests"]
               and browser.get(BASE + "/auth/me", timeout=5).status_code == 401)
         failures[request_id] = ("oidc_failed", "auth-callback", 401, "login_cancelled")
-        private_values.extend((query["state"][0], query["error_description"][0], *browser.cookies.values()))
+        private_values.extend((query["state"][0], query["error_description"][0], *attempt.values()))
+        check("cancellation expires only the completed browser attempt",
+              expires_attempt(reply, browser, attempt))
+        repeated = repeat_callback(callback, attempt)
+        check("the cancelled attempt was consumed even if the browser retains its old cookie",
+              repeated.status_code == 401 and repeated.json()["error"]["code"] == "login_transaction_invalid"
+              and "Set-Cookie" not in repeated.headers
+              and idp_stats(observer, idp_cert)["codeRequests"] == before["codeRequests"])
 
         callback = begin_login(browser, "alice", issuer=TLS_FIXTURE_ISSUER, issuer_ca=idp_cert)
+        attempt = login_cookie(browser)
         arm_token_mode(observer, idp_cert, "code_redirect")
         reply = browser.get(callback, allow_redirects=False, timeout=8)
         request_id = reply.headers.get("X-Request-Id")
@@ -829,11 +852,14 @@ def check_oidc_cancellation_and_redirect(idp_cert, compose, env):
               and browser.get(BASE + "/auth/me", timeout=5).status_code == 401)
         failures[request_id] = ("oidc_failed", "auth-callback", 401, "oidc_exchange_failed")
         query = parse_qs(urlsplit(callback).query)
-        private_values.extend((query["state"][0], query["code"][0], *browser.cookies.values()))
-        repeated = browser.get(callback, allow_redirects=False, timeout=5)
+        private_values.extend((query["state"][0], query["code"][0], *attempt.values()))
+        check("the failed exchange expires only the completed browser attempt",
+              expires_attempt(reply, browser, attempt))
+        repeated = repeat_callback(callback, attempt)
         observed = idp_stats(observer, idp_cert)
         check("the failed login consumes the transaction and does not retry the exchange",
-              repeated.status_code == 401 and observed["codeRequests"] == before["codeRequests"] + 1)
+              repeated.status_code == 401 and repeated.json()["error"]["code"] == "login_transaction_invalid"
+              and observed["codeRequests"] == before["codeRequests"] + 1)
         check("the proxy does not contact the token redirect destination",
               observed["tokenRedirectRequests"] == before["tokenRedirectRequests"])
         check("cancellation and redirect rejection have separate request IDs", len(failures) == 2)
@@ -856,6 +882,7 @@ def check_identity_faults(idp_cert, compose, env):
             "code_wrong_audience": (401, "id_token_invalid"),
             "code_wrong_nonce": (401, "id_token_invalid"),
             "code_expired_token": (401, "id_token_invalid"),
+            "code_future_not_before": (401, "id_token_invalid"),
             "code_wrong_access_hash": (401, "id_token_invalid"),
             "code_wrong_authorized_party": (401, "id_token_invalid"),
         }
@@ -863,6 +890,7 @@ def check_identity_faults(idp_cert, compose, env):
             with client() as browser:
                 before = idp_stats(observer, idp_cert)["codeRequests"]
                 callback = begin_login(browser, "alice", issuer=TLS_FIXTURE_ISSUER, issuer_ca=idp_cert)
+                original_cookie_values = list(browser.cookies.values())
                 arm_token_mode(observer, idp_cert, mode)
                 failed = browser.get(callback, allow_redirects=False, timeout=8)
                 check(f"the {mode} callback returns a safe {status} without issuing a session",
@@ -875,14 +903,17 @@ def check_identity_faults(idp_cert, compose, env):
                     "oidc_failed", "auth-callback", status, error_code,
                 )
                 query = parse_qs(urlsplit(callback).query)
-                private_values.extend((query["code"][0], query["state"][0], *browser.cookies.values()))
-                repeated = browser.get(callback, allow_redirects=False, timeout=5)
+                private_values.extend((query["code"][0], query["state"][0], *original_cookie_values))
+                repeated = browser.get(callback, headers={"Cookie": failed.request.headers["Cookie"]},
+                                       allow_redirects=False, timeout=5)
                 check("the failed login consumes the transaction and does not retry the exchange",
-                      repeated.status_code == 401 and idp_stats(observer, idp_cert)["codeRequests"] == before + 1)
+                      repeated.status_code == 401 and repeated.json()["error"]["code"] == "login_transaction_invalid"
+                      and idp_stats(observer, idp_cert)["codeRequests"] == before + 1)
                 check("the failed callback leaves the browser unauthenticated",
                       browser.get(BASE + "/auth/me", timeout=5).status_code == 401)
 
-        refresh_faults = ("rotated_refresh_timeout", "refresh_wrong_authorized_party")
+        refresh_faults = ("rotated_refresh_timeout", "refresh_wrong_authorized_party",
+                          "refresh_future_not_before")
         for mode in refresh_faults:
             with client() as browser:
                 _, me = login("alice", session=browser, issuer=TLS_FIXTURE_ISSUER, issuer_ca=idp_cert)

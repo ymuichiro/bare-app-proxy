@@ -11,6 +11,7 @@ import hashlib
 import hmac
 import html
 import os
+from pathlib import Path
 import secrets
 import time
 from urllib.parse import parse_qs, urlencode
@@ -30,6 +31,7 @@ SEND_RESPONSE_ISSUER = os.getenv("OIDC_FIXTURE_OMIT_RESPONSE_ISSUER") != "1"
 ISSUE_REFRESH_TOKEN = os.getenv("OIDC_FIXTURE_OMIT_REFRESH_TOKEN") != "1"
 DELAY_REFRESH = os.getenv("OIDC_FIXTURE_DELAY_REFRESH") == "1"
 TOKEN_FAULTS = os.getenv("OIDC_FIXTURE_TOKEN_FAULTS") == "1"
+SIGN_IN_STYLES = Path(__file__).with_name("signin.css").read_text(encoding="utf-8")
 PRIVATE = rsa.generate_private_key(public_exponent=65537, key_size=2048)
 INITIAL_KID = "demo-rs256"
 signing_key = (INITIAL_KID, PRIVATE)
@@ -78,6 +80,8 @@ async def arm_token_fault(mode: Literal[
     "code_wrong_nonce", "code_expired_token", "code_wrong_access_hash",
     "code_wrong_authorized_party", "code_matching_authorized_party", "rotated_refresh_timeout",
     "refresh_wrong_authorized_party", "refresh_matching_authorized_party",
+    "code_future_not_before", "refresh_future_not_before",
+    "code_active_not_before", "refresh_active_not_before",
 ]) -> dict:
     global next_token_mode
     if not TOKEN_FAULTS:
@@ -172,13 +176,29 @@ def authorize(request: Request) -> HTMLResponse:
         raise HTTPException(400, "invalid authorization request")
     tx, browser = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
     pending[tx] = {**q, "browser": browser, "expires": time.time() + 300}
-    result = HTMLResponse(f"""<!doctype html><html lang="ja"><meta charset="utf-8"><title>Demo OIDC</title>
-    <body><h1>BareAppProxy · ローカル検証用IdP</h1>
+    result = HTMLResponse(f"""<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Demo OIDC</title>
+  <style>{SIGN_IN_STYLES}</style>
+</head>
+<body>
+  <main>
+    <h1>BareAppProxy · ローカル検証用IdP</h1>
     <p>このIdPは試験専用です。パスワードを持たないデモユーザーを選択します。本番には配置しないでください。</p>
-    <form method="post" action="/login"><input type="hidden" name="tx" value="{html.escape(tx)}">
-    <button name="user" value="alice">Alice でログイン</button>
-    <button name="user" value="bob">Bob でログイン</button>
-    <button name="user" value="cancel">キャンセル</button></form></body></html>""")
+    <form method="post" action="/login">
+      <input type="hidden" name="tx" value="{html.escape(tx)}">
+      <div class="accounts">
+        <button type="submit" name="user" value="alice">Alice でログイン</button>
+        <button type="submit" name="user" value="bob">Bob でログイン</button>
+      </div>
+      <button class="cancel" type="submit" name="user" value="cancel">キャンセル</button>
+    </form>
+  </main>
+</body>
+</html>""")
     result.set_cookie("demo_idp_binding", browser, max_age=300, httponly=True, samesite="lax")
     result.headers["Cache-Control"] = "no-store"
     return result
@@ -229,6 +249,10 @@ def token_response(user: str, nonce: str, *, fixture_mode: str | None = None) ->
             claims["aud"] = "other-fixture-client"
         case "code_wrong_nonce":
             claims["nonce"] = "other-fixture-transaction"
+        case "code_future_not_before" | "refresh_future_not_before":
+            claims["nbf"] = now + 60
+        case "code_active_not_before" | "refresh_active_not_before":
+            claims["nbf"] = now - 60
         case "code_expired_token":
             claims.update(iat=now - 900, exp=now - 600)
         case "code_wrong_access_hash":
@@ -284,7 +308,8 @@ async def token(request: Request) -> Response:
             finally:
                 refresh_in_flight -= 1
             return response
-        if next_token_mode in ("refresh_wrong_authorized_party", "refresh_matching_authorized_party"):
+        if next_token_mode in ("refresh_wrong_authorized_party", "refresh_matching_authorized_party",
+                               "refresh_future_not_before", "refresh_active_not_before"):
             mode, next_token_mode = next_token_mode, None
             return token_response(grant["user"], grant["nonce"], fixture_mode=mode)
         if DELAY_REFRESH:
