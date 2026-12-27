@@ -26,7 +26,11 @@ main {
 }
 h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.2; overflow-wrap: anywhere; }
 p { margin: 0.9rem 0 1.6rem; color: var(--secondary); }
-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1.25rem; }
+details { color: var(--secondary); }
+summary { cursor: pointer; width: fit-content; min-height: 44px; display: list-item; padding-block: 0.6rem; }
+summary:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+details p { margin-block: 0 1rem; }
 a {
   display: inline-flex;
   align-items: center;

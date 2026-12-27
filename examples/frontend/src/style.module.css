@@ -59,9 +59,6 @@ a { color: var(--text); text-underline-offset: 0.2em; }
   letter-spacing: -0.025em;
   overflow-wrap: anywhere;
 }
-.header p { margin: 0; color: var(--secondary); }
-.eyebrow, .badge { color: var(--secondary); font-size: 0.8rem; }
-.eyebrow { letter-spacing: 0.075em; }
 
 .caution, .notice {
   max-width: 72ch;
@@ -81,6 +78,10 @@ a { color: var(--text); text-underline-offset: 0.2em; }
   column-gap: clamp(1.5rem, 4vw, 3.5rem);
   row-gap: 1.75rem;
 }
+.signInGrid {
+  max-width: 28rem;
+  margin-inline: auto;
+}
 .section {
   min-width: 0;
   border-block-start: 1px solid var(--divider);
@@ -97,6 +98,16 @@ a { color: var(--text); text-underline-offset: 0.2em; }
   margin-block: 0.85rem;
 }
 .actions span, .hint { font-size: 0.875rem; color: var(--secondary); }
+.technicalDetails { color: var(--secondary); font-size: 0.875rem; }
+.technicalDetails summary {
+  width: fit-content;
+  min-height: 44px;
+  padding-block: 0.65rem;
+  cursor: pointer;
+  color: var(--text);
+}
+.technicalDetails p { margin: 0 0 0.6rem; }
+
 .button, .secondary, .linkButton {
   display: inline-flex;
   align-items: center;
@@ -112,7 +123,11 @@ a { color: var(--text); text-underline-offset: 0.2em; }
   text-align: center;
   cursor: pointer;
 }
-.button:hover:not(:disabled, [aria-disabled="true"]), .linkButton:hover { background: var(--secondary); }
+.button { background: transparent; color: var(--text); }
+.button:hover:not(:disabled, [aria-disabled="true"]) { background: var(--hover); }
+.linkButton:hover { background: var(--secondary); }
+.dialogActions .button { background: var(--text); color: var(--surface); }
+.dialogActions .button:hover { background: var(--secondary); }
 .button:active:not(:disabled, [aria-disabled="true"]), .linkButton:active { text-decoration: underline; }
 .button:disabled, .button[aria-disabled="true"], .secondary:disabled { opacity: 0.5; cursor: not-allowed; }
 .secondary { background: transparent; color: var(--text); }
@@ -121,9 +136,9 @@ a { color: var(--text); text-underline-offset: 0.2em; }
 
 .user { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.8rem; font-size: 1.45rem; font-weight: 600; }
 .ok { color: var(--success); font-size: 0.875rem; }
-.page dl { margin: 0.8rem 0; }
-.page dt { color: var(--secondary); font-size: 0.85rem; margin-block-start: 0.5rem; }
-.page dd { margin: 0; overflow-wrap: anywhere; }
+.page dl { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 0.65rem 1rem; align-items: baseline; margin: 1rem 0; }
+.page dt { font-weight: 600; font-size: 0.875rem; }
+.page dd { margin: 0; color: var(--secondary); overflow-wrap: anywhere; }
 .mono, .page code, .console { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.8rem; }
 
 .console {
@@ -200,10 +215,13 @@ a { color: var(--text); text-underline-offset: 0.2em; }
 .errorDialog p { margin-block: 0.65rem 1rem; }
 .dialogActions { display: flex; justify-content: end; }
 
-.page footer { margin-block-start: 2rem; font-size: 0.8rem; color: var(--secondary); }
-
 @media (max-width: 48rem) {
   .grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 25rem) {
+  .page dl { grid-template-columns: 1fr; gap: 0.25rem; }
+  .page dd + dt { margin-block-start: 0.4rem; }
 }
 
 @media (forced-colors: active) {

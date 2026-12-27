@@ -10,6 +10,12 @@ function Button({ children, onClick, disabled = false, secondary = false }: {
 function DemoSection({ title, children }: { title: string; children: ReactNode }) {
   return <section className={styles.section}><h2>{title}</h2>{children}</section>;
 }
+function TechnicalDetails({ title, children }: { title: string; children: ReactNode }) {
+  return <details className={styles.technicalDetails}>
+    <summary>{title}</summary>
+    {children}
+  </details>;
+}
 function ErrorDialog({ error, dismiss }: { error: string; dismiss: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -38,7 +44,7 @@ function App() {
   const [error, setError] = useState("");
   const [files, setFiles] = useState<FileItem[]>([]);
   const [uploading, setUploading] = useState(false);
-  const [output, setOutput] = useState("操作結果がここに表示されます。");
+  const [output, setOutput] = useState("");
   const [results, setResults] = useState<number[]>([]);
   const [busy, setBusy] = useState(false);
   const [stream, setStream] = useState<string[]>([]);
@@ -138,19 +144,19 @@ function App() {
     ws.onerror = () => showError("WebSocket connection failed");
   }
   return <div className={styles.page}>
-    <header className={styles.header}><div><span className={styles.eyebrow}>RUST · PINGORA · LOCAL FIXTURES</span><h1>BareAppProxy</h1><p>認証、ファイル転送、入口制御を試す最小コンソール</p></div><span className={styles.badge}>v0.1.0 / developer preview</span></header>
+    <header className={styles.header}><h1>BareAppProxy</h1></header>
     <main>
-    <aside className={styles.caution}>この画面・Backend・IdPは接続試験用です。製品本体はRustのProxyのみです。本番公開前にビルド・統合試験・クラウド実証が必要です。</aside>
+    <aside className={styles.caution}>ローカル接続試験用のコンソールです。この画面・Backend・IdPを本番公開しないでください。</aside>
     <div className={styles.notice} data-tone={notice?.tone} role="status">{notice?.text}</div>
-    <div className={styles.grid}>
-      <DemoSection title="01 / Session & identity">
+    <div className={user ? styles.grid : styles.signInGrid}>
+      <DemoSection title="セッションと認証">
         {loading && <p role="status">Sessionを確認しています。</p>}
         {user ? <>
           <div className={styles.user} ref={sessionIdentity} tabIndex={-1}>{user.displayName ?? "Authenticated"}<span className={styles.ok}>認証済み</span></div>
           <dl><dt>Principal ID</dt><dd className={styles.mono}>{user.principalId}</dd><dt>Session JWT期限</dt><dd>{new Date(user.sessionExpiresAt).toLocaleString()}</dd><dt>Refresh</dt><dd>{user.refreshAvailable ? "サーバー側で管理 / 期限前更新" : "再ログイン方式"}</dd></dl>
-          <div className={styles.actions}><Button onClick={() => void run(async () => { setUser(await api.refresh()); })}>Sessionを更新</Button><Button secondary onClick={() => void run(async () => { await api.logout(); setUser(null); setFiles([]); events.current?.close(); socket.current?.close(); })}>ログアウト</Button></div>
+          <div className={styles.actions}><Button onClick={() => void run(async () => { setUser(await api.refresh()); })}>Sessionを更新</Button><Button secondary onClick={() => void run(async () => { await api.logout(); setUser(null); setFiles([]); setOutput(""); setResults([]); setStream([]); events.current?.close(); socket.current?.close(); })}>ログアウト</Button></div>
         </> : (!loading || sessionUnavailable) && <>
-          <p>外部IdPに相当するローカル試験用IdPでログインします。Alice / Bobで所有者の分離を確認できます。</p>
+          <p>Alice / Bobのデモアカウントを選択できます。</p>
           <div className={styles.actions}>
             {sessionUnavailable && <button type="button" ref={retryButton} className={styles.button}
               aria-disabled={loading} onClick={retrySession}>Sessionを再確認</button>}
@@ -158,42 +164,44 @@ function App() {
               href="/auth/login?provider=demo&return_to=%2Fapp%2F">デモIdPでログイン</a>
           </div>
         </>}
-        <p className={styles.hint}>JWTはHttpOnly Cookie。画面は /auth/me の許可された情報だけを使用します。</p>
+        {user && <TechnicalDetails title="認証情報の扱い"><p>JWTはHttpOnly Cookie。画面は /auth/me の許可された情報だけを使用します。</p></TechnicalDetails>}
       </DemoSection>
-      <DemoSection title="02 / Reverse proxy">
-        <p>Backendには署名済みJWTではなく、Proxyが生成したIdentity Headerが届きます。</p>
+      {user && <>
+      <DemoSection title="HTTP転送">
         <div className={styles.actions}><Button disabled={!user} onClick={() => void run(async () => (await api.request("/api/echo?demo=1")).json())}>GETで確認</Button><Button secondary disabled={!user} onClick={() => void run(async () => (await api.request("/api/echo", { method: "POST", body: "hello" })).json())}>POST + CSRF</Button></div>
-        <pre className={styles.console} tabIndex={0} aria-label="操作結果">{output}</pre>
+        {output && <pre className={styles.console} tabIndex={0} aria-label="操作結果" role="status">{output}</pre>}
+        <TechnicalDetails title="転送の仕組み"><p>Backendには署名済みJWTではなく、Proxyが生成したIdentity Headerが届きます。</p></TechnicalDetails>
       </DemoSection>
-      <DemoSection title="03 / Private file transfer">
-        <p>ApplicationがIDを登録 → Proxyが認可を照会 → Storageへ転送 → Completion Hook。</p>
+      <DemoSection title="ファイル転送">
         <input ref={picker} type="file" disabled={!user || uploading} onChange={(e) => { const file = e.target.files?.[0]; if (file) void uploadFile(file); }} aria-label="アップロードするファイル" />
         <div className={styles.actions}><Button secondary disabled={!user} onClick={() => void loadFiles()}>一覧を更新</Button><span>{uploading ? "ストリーミング転送・通知確認中" : "上限 50 MiB / 上書き禁止"}</span></div>
         <div className={styles.fileList}>{files.length === 0 ? <p className={styles.hint}>このユーザーの登録ファイルはありません。</p> : files.map((file) => <article className={styles.file} key={file.id}>
           <div><strong>{file.filename}</strong><small>{size(file.size)} · {file.status}</small><code>{file.id}</code></div>
           {file.status === "ready" ? <a href={`/storage/files/${file.id}`} download>Download</a> : <span className={styles.hint}>未完了</span>}
         </article>)}</div>
+        <TechnicalDetails title="転送手順"><p>ApplicationがIDを登録 → Proxyが認可を照会 → Storageへ転送 → Completion Hook。</p></TechnicalDetails>
       </DemoSection>
-      <DemoSection title="04 / Admission control">
+      <DemoSection title="同時実行・頻度制限">
         <p>デモでは待機対象Poolを同時実行2・待機4・2秒に設定しています。頻度制限ルートは2 req/s、burst 3です。</p>
         <div className={styles.actions}><Button disabled={!user || busy} onClick={() => void burst("/api/limited/work?ms=700", 12)}>12要求 / Queue</Button><Button secondary disabled={!user || busy} onClick={() => void burst("/api/rate/ping", 12)}>12要求 / Rate</Button></div>
         <div className={styles.results}>{results.map((status, i) => <span key={i} className={status === 200 ? styles.resultOk : styles.resultDenied}>{status || "ERR"}</span>)}</div>
         <p className={styles.hint}>429 = 頻度制限、503 = 同時数・待機枠の不足。待機キューはBodyなしのHTTP要求だけが対象です。</p>
       </DemoSection>
-      <DemoSection title="05 / Streaming passthrough">
+      <DemoSection title="SSE / WebSocket">
         <div className={styles.actions}><Button disabled={!user} onClick={startSse}>SSE開始</Button><Button secondary disabled={!user} onClick={startWs}>WebSocket Echo</Button><Button secondary onClick={() => { events.current?.close(); socket.current?.close(); }}>接続を閉じる</Button></div>
-        <pre className={styles.console} tabIndex={0} aria-label="ストリームの内容">{stream.join("\n") || "SSE / WebSocketの内容をProxyは解釈しません。"}</pre>
+        {stream.length > 0 && <pre className={styles.console} tabIndex={0} aria-label="ストリームの内容">{stream.join("\n")}</pre>}
       </DemoSection>
-      <DemoSection title="06 / Hook failure laboratory">
-        <p>接続例Backendだけの試験スイッチです。認可障害はFail Closed、完了通知の欠落はApplication側で扱います。</p>
+      <DemoSection title="Hook障害の試験">
+        <p>試験用Backendにのみ適用します。</p>
         <label>Authorization Hook<select value={mode} onChange={(e) => setMode(e.target.value)}><option value="normal">通常</option><option value="deny">403 拒否</option><option value="timeout">Timeout</option><option value="unavailable">503 障害</option><option value="redirect">302（追跡しない）</option></select></label>
         <label className={styles.check}><input type="checkbox" checked={completionFail} onChange={(e) => setCompletionFail(e.target.checked)} />Completion Hookを503にする</label>
         <Button disabled={!user} onClick={() => void run(async () => (await api.request("/api/demo/control", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({authorization:mode,completion_fail:completionFail})})).json())}>試験設定を適用</Button>
         <p className={styles.hint}>完了通知失敗時、ファイルは保存済みでも一覧はpendingのままです。Proxyは自動復旧しません。</p>
+        <TechnicalDetails title="障害時の挙動"><p>認可障害はFail Closed、完了通知の欠落はApplication側で扱います。</p></TechnicalDetails>
       </DemoSection>
+      </>}
     </div>
     </main>
-    <footer>Azure Blob / S3 · OIDC Code + PKCE · bounded streaming · no application business logic</footer>
     <ErrorDialog error={error} dismiss={dismissError} />
   </div>;
 }
