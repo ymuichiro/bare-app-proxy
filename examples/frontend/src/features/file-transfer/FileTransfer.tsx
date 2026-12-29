@@ -59,7 +59,7 @@ export function FileTransfer({ identity, onNotice, onError }: {
   }
 
   return <DemoSection title="ファイル転送">
-    <input ref={picker} className="nui-input" type="file" disabled={uploading} onChange={(event) => { const file = event.target.files?.[0]; if (file) void uploadFile(file); }} aria-label="アップロードするファイル" />
+    <input ref={picker} className="nui-focus" type="file" disabled={uploading} onChange={(event) => { const file = event.target.files?.[0]; if (file) void uploadFile(file); }} aria-label="アップロードするファイル" />
     <div className={styles.actions}><Button secondary onClick={() => void loadFiles()}>一覧を更新</Button><span>{uploading ? "ストリーミング転送・通知確認中" : "上限 50 MiB / 上書き禁止"}</span></div>
     <div className={styles.fileList}>{files.length === 0 ? <p className={styles.hint}>このユーザーの登録ファイルはありません。</p> : files.map((file) => <article className={styles.file} key={file.id}>
       <div><strong>{file.filename}</strong><small>{size(file.size)} · {file.status}</small><code>{file.id}</code></div>

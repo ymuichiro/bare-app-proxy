@@ -21,6 +21,7 @@ REQUIRED_FILES = {
     "rust-toolchain.toml", "src/main.rs",
     "public/vendor/notelligent-ui/notelligent-ui.css",
     "vendor/notelligent-ui/README.md", "vendor/notelligent-ui/SHA256SUMS",
+    "vendor/notelligent-ui/notelligent-ui.mjs", "vendor/notelligent-ui/notelligent-ui.d.mts",
     "vendor/h2/LICENSE", "vendor/openidconnect/LICENSE",
     "vendor/pingora-core/LICENSE", "vendor/pingora-proxy/LICENSE",
 }

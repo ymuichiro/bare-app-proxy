@@ -9,6 +9,10 @@
   --hover: var(--nui-surface);
   --pressed: var(--nui-selection);
   --nui-input-border: var(--control-border);
+  --nui-surface-border: var(--control-border);
+  --nui-success-text: var(--success);
+  --nui-warning-text: var(--warning);
+  --nui-danger-text: var(--error);
   --success: #12643d;
   --warning: #804000;
   --error: #aa2533;
@@ -63,9 +67,8 @@ a { color: var(--text); text-underline-offset: 0.2em; }
   overflow-wrap: anywhere;
 }
 .caution { color: var(--secondary); }
-.notice:empty { display: none; }
-.notice[data-tone="success"] { color: var(--success); }
-.notice[data-tone="warning"] { color: var(--warning); }
+.notice { padding-block: 0; padding-inline-end: 0; background: transparent; border-radius: 0; line-height: inherit; }
+.notice:empty { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; border: 0; margin: 0; overflow: hidden; clip-path: inset(50%); }
 
 .grid {
   display: grid;
@@ -166,6 +169,13 @@ a { color: var(--text); text-underline-offset: 0.2em; }
 .section select { display: block; margin-block-start: 0.4rem; }
 .section .check { display: flex; align-items: center; gap: 0.55rem; min-height: 44px; }
 .check input { accent-color: var(--text); width: 1.1rem; height: 1.1rem; }
+.section input[type="file"] {
+  border: 1px solid var(--control-border);
+  background: var(--surface);
+  color: var(--text);
+  line-height: 1.4;
+}
+.section input[type="file"]:disabled { opacity: 0.55; cursor: default; }
 .section input[type="file"]::file-selector-button {
   margin-inline-end: 0.55rem;
   border: 0;
@@ -176,18 +186,17 @@ a { color: var(--text); text-underline-offset: 0.2em; }
 }
 
 .errorDialog {
-  max-width: min(100% - 2rem, 28rem);
+  --nui-backdrop: rgb(0 0 0 / 0.52);
+  inline-size: auto;
+  max-inline-size: min(100% - 2rem, 28rem);
   padding: clamp(1rem, 5vw, 1.5rem);
   border: 1px solid var(--control-border);
   border-radius: 0.6rem;
-  background: var(--surface);
-  color: var(--text);
-  overflow-wrap: anywhere;
+  box-shadow: none;
 }
-.errorDialog::backdrop { background: rgb(0 0 0 / 0.52); }
 .errorDialog h2 { margin: 0; color: var(--error); font-size: 1.2rem; }
 .errorDialog p { margin-block: 0.65rem 1rem; }
-.dialogActions { display: flex; justify-content: end; }
+.dialogActions { margin-block-start: 0; }
 
 @media (max-width: 48rem) {
   .grid { grid-template-columns: 1fr; }

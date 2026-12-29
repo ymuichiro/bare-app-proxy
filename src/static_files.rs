@@ -130,6 +130,7 @@ mod tests {
         index.file.read_to_string(&mut html).await.unwrap();
         let path = "vendor/notelligent-ui/notelligent-ui.css";
         assert!(html.contains(&format!("href=\"/static/{path}\"")));
+        assert!(!html.contains("<script"));
         let mut asset = files.open(path, false).await.unwrap();
         assert_eq!(asset.mime, "text/css");
         assert_eq!(asset.cache, "no-cache");
@@ -146,6 +147,14 @@ mod tests {
             .is_err());
         assert!(files
             .open("vendor/notelligent-ui/SHA256SUMS", false)
+            .await
+            .is_err());
+        assert!(files
+            .open("vendor/notelligent-ui/notelligent-ui.mjs", false)
+            .await
+            .is_err());
+        assert!(files
+            .open("vendor/notelligent-ui/notelligent-ui.d.mts", false)
             .await
             .is_err());
     }

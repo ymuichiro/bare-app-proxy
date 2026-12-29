@@ -1,10 +1,11 @@
+import "../../../public/vendor/notelligent-ui/notelligent-ui.css";
 import { StrictMode, useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import * as api from "./api";
 import type { Identity } from "./api";
-import { Button, DemoSection, TechnicalDetails, ErrorDialog, type Notice } from "./demo-ui";
+import { Button, DemoSection, TechnicalDetails, ErrorDialog, Notice } from "./demo-ui";
 import { FileTransfer } from "./features/file-transfer/FileTransfer";
-import "../../../public/vendor/notelligent-ui/notelligent-ui.css";
+import { buttonProps, inputProps } from "../../../vendor/notelligent-ui/notelligent-ui.mjs";
 import styles from "./style.module.css";
 
 function message(e: unknown): string { return e instanceof Error ? e.message : String(e); }
@@ -99,7 +100,7 @@ function App() {
     <header className={styles.header}><h1>BareAppProxy</h1></header>
     <main>
     <aside className={styles.caution}>ローカル接続試験用のコンソールです。この画面・Backend・IdPを本番公開しないでください。</aside>
-    <div className={styles.notice} data-tone={notice?.tone} role="status">{notice?.text}</div>
+    <Notice notice={notice} />
     <div className={user ? styles.grid : styles.signInGrid}>
       <DemoSection title="セッションと認証">
         {loading && <p role="status">Sessionを確認しています。</p>}
@@ -110,9 +111,9 @@ function App() {
         </> : (!loading || sessionUnavailable) && <>
           <p>Alice / Bobのデモアカウントを選択できます。</p>
           <div className={styles.actions}>
-            {sessionUnavailable && <button type="button" ref={retryButton} className={`nui-button ${styles.button}`}
+            {sessionUnavailable && <button {...buttonProps({ className: styles.button })} ref={retryButton}
               aria-disabled={loading} onClick={retrySession}>Sessionを再確認</button>}
-            <a ref={signInLink} className={sessionUnavailable ? `nui-button ${styles.secondary}` : `nui-button nui-button--primary ${styles.linkButton}`}
+            <a ref={signInLink} className={sessionUnavailable ? `nui-button nui-button--quiet ${styles.secondary}` : `nui-button nui-button--primary ${styles.linkButton}`}
               href="/auth/login?provider=demo&return_to=%2Fapp%2F">デモIdPでログイン</a>
           </div>
         </>}
@@ -137,7 +138,7 @@ function App() {
       </DemoSection>
       <DemoSection title="Hook障害の試験">
         <p>試験用Backendにのみ適用します。</p>
-        <label>Authorization Hook<select className="nui-input" value={mode} onChange={(e) => setMode(e.target.value)}><option value="normal">通常</option><option value="deny">403 拒否</option><option value="timeout">Timeout</option><option value="unavailable">503 障害</option><option value="redirect">302（追跡しない）</option></select></label>
+        <label htmlFor="authorization-mode">Authorization Hook<select {...inputProps({ id: "authorization-mode" })} value={mode} onChange={(e) => setMode(e.target.value)}><option value="normal">通常</option><option value="deny">403 拒否</option><option value="timeout">Timeout</option><option value="unavailable">503 障害</option><option value="redirect">302（追跡しない）</option></select></label>
         <label className={styles.check}><input type="checkbox" checked={completionFail} onChange={(e) => setCompletionFail(e.target.checked)} />Completion Hookを503にする</label>
         <Button disabled={!user} onClick={() => void run(async () => (await api.request("/api/demo/control", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({authorization:mode,completion_fail:completionFail})})).json())}>試験設定を適用</Button>
         <p className={styles.hint}>完了通知失敗時、ファイルは保存済みでも一覧はpendingのままです。Proxyは自動復旧しません。</p>

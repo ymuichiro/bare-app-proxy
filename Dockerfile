@@ -5,6 +5,7 @@ COPY examples/frontend/package.json examples/frontend/package-lock.json ./
 RUN npm ci
 COPY examples/frontend/ ./
 COPY public/vendor/notelligent-ui/notelligent-ui.css /source/public/vendor/notelligent-ui/notelligent-ui.css
+COPY vendor/notelligent-ui/notelligent-ui.mjs vendor/notelligent-ui/notelligent-ui.d.mts vendor/notelligent-ui/SHA256SUMS /source/vendor/notelligent-ui/
 RUN npm test && npm run build
 
 FROM rust:1.94.1-bookworm AS builder
