@@ -97,7 +97,7 @@ STORAGE_PROVIDER=azure docker compose --project-name bap-azure \
 
 ## 2. Proxy単体のビルド
 
-Proxy本体にPythonやNode.jsランタイムは不要です。
+Proxy本体にPythonやNode.jsランタイムは不要です。入口とデモで使う [Notelligent UI の固定版CSS](vendor/notelligent-ui/README.md) はソースに同梱します。
 
 Rust は `rust-toolchain.toml` に固定しています。Rustup で Rust を管理している環境では、リポジトリ内で `cargo` を実行すると指定のバージョンが選ばれます。Debian / Ubuntu では、更新済みの環境でビルド用パッケージをインストールします。
 

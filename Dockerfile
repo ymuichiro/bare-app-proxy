@@ -1,10 +1,11 @@
 # No secrets or cloud accounts are required by this build.
 FROM node:22.16.0-bookworm-slim AS frontend
-WORKDIR /frontend
+WORKDIR /source/examples/frontend
 COPY examples/frontend/package.json examples/frontend/package-lock.json ./
 RUN npm ci
 COPY examples/frontend/ ./
-RUN npm run build
+COPY public/vendor/notelligent-ui/notelligent-ui.css /source/public/vendor/notelligent-ui/notelligent-ui.css
+RUN npm test && npm run build
 
 FROM rust:1.94.1-bookworm AS builder
 RUN apt-get update && apt-get install -y --no-install-recommends cmake pkg-config libssl-dev clang && rm -rf /var/lib/apt/lists/*
@@ -16,6 +17,8 @@ COPY vendor/openidconnect/ vendor/openidconnect/
 COPY vendor/pingora-core/ vendor/pingora-core/
 COPY vendor/pingora-proxy/ vendor/pingora-proxy/
 COPY src/ src/
+COPY public/index.html public/entry.css /source/public/
+COPY public/vendor/notelligent-ui/notelligent-ui.css /source/public/vendor/notelligent-ui/notelligent-ui.css
 COPY config/demo.azure.toml config/
 # Keep test and compiler intermediates out of the builder layer. The registry
 # remains available for the offline license inventory below.
@@ -59,7 +62,9 @@ COPY vendor/h2/LICENSE /app/build/licenses/h2.txt
 COPY vendor/pingora-core/LICENSE /app/build/licenses/pingora-core.txt
 COPY vendor/pingora-proxy/LICENSE /app/build/licenses/pingora-proxy.txt
 COPY --from=rust-notices /notices/ /app/build/licenses/rust/
-COPY public/ /app/public/
+COPY vendor/notelligent-ui/README.md vendor/notelligent-ui/SHA256SUMS /app/build/licenses/notelligent-ui/
+COPY public/index.html public/entry.css /app/public/
+COPY public/vendor/notelligent-ui/notelligent-ui.css /app/public/vendor/notelligent-ui/notelligent-ui.css
 USER 10001:10001
 EXPOSE 8080 9443
 STOPSIGNAL SIGTERM
@@ -69,5 +74,5 @@ CMD ["--config", "/app/config.toml"]
 FROM proxy AS demo
 USER root
 RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
-COPY --from=frontend /frontend/dist/ /app/public/
+COPY --from=frontend /source/examples/frontend/dist/ /app/public/
 USER 10001:10001

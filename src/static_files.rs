@@ -116,6 +116,41 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn entry_serves_the_versioned_stylesheet_without_public_notices() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("public");
+        let files = StaticFiles::new(&config::Assets {
+            directory: root,
+            index_file: "index.html".into(),
+            url_prefix: "/static/".into(),
+            spa_prefixes: Vec::new(),
+            max_in_flight: 2,
+        });
+        let mut index = files.open("index.html", true).await.unwrap();
+        let mut html = String::new();
+        index.file.read_to_string(&mut html).await.unwrap();
+        let path = "vendor/notelligent-ui/notelligent-ui.css";
+        assert!(html.contains(&format!("href=\"/static/{path}\"")));
+        let mut asset = files.open(path, false).await.unwrap();
+        assert_eq!(asset.mime, "text/css");
+        assert_eq!(asset.cache, "no-cache");
+        let mut contents = Vec::new();
+        asset.file.read_to_end(&mut contents).await.unwrap();
+        assert_eq!(
+            contents,
+            include_bytes!("../public/vendor/notelligent-ui/notelligent-ui.css")
+        );
+        drop(asset);
+        assert!(files
+            .open("vendor/notelligent-ui/README.md", false)
+            .await
+            .is_err());
+        assert!(files
+            .open("vendor/notelligent-ui/SHA256SUMS", false)
+            .await
+            .is_err());
+    }
+
+    #[tokio::test]
     async fn opens_only_regular_assets_in_real_directories() {
         let path = std::env::temp_dir().join(format!("bap-assets-{}", crate::crypto::random_id()));
         fs::create_dir(&path).unwrap();

@@ -1,20 +1,11 @@
 :root {
   color-scheme: light dark;
-  --surface: #fafafa;
-  --text: #1c1c1c;
-  --secondary: #555;
-  --hover: #e8e8e8;
+  --surface: var(--nui-background);
+  --text: var(--nui-primary-text);
+  --secondary: var(--nui-secondary-text);
+  --hover: var(--nui-selection);
   font-family: system-ui, sans-serif;
   line-height: 1.65;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --surface: #161616;
-    --text: #f5f5f5;
-    --secondary: #b8b8b8;
-    --hover: #303030;
-  }
 }
 
 * { box-sizing: border-box; }
@@ -29,7 +20,6 @@ p { margin: 0.9rem 0 1.6rem; color: var(--secondary); }
 nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1.25rem; }
 details { color: var(--secondary); }
 summary { cursor: pointer; width: fit-content; min-height: 44px; display: list-item; padding-block: 0.6rem; }
-summary:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 details p { margin-block: 0 1rem; }
 a {
   display: inline-flex;
@@ -42,11 +32,4 @@ a {
   text-underline-offset: 0.2em;
 }
 a:hover, a:active { background: var(--hover); }
-a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-.primary { background: var(--text); color: var(--surface); text-decoration: none; }
-.primary:hover { background: var(--secondary); }
-.primary:active { background: var(--secondary); text-decoration: underline; }
-
-@media (forced-colors: active) {
-  .primary { border: 1px solid ButtonText; }
-}
+.primary:active { text-decoration: underline; }

@@ -19,6 +19,8 @@ REQUIRED_FILES = {
     "Cargo.lock", "Cargo.toml", "Dockerfile", "LICENSE", "LICENSE-NOTICE.md", "README.md", "SECURITY.md",
     "compose.yaml", "config/production.example.toml", "examples/frontend/package-lock.json",
     "rust-toolchain.toml", "src/main.rs",
+    "public/vendor/notelligent-ui/notelligent-ui.css",
+    "vendor/notelligent-ui/README.md", "vendor/notelligent-ui/SHA256SUMS",
     "vendor/h2/LICENSE", "vendor/openidconnect/LICENSE",
     "vendor/pingora-core/LICENSE", "vendor/pingora-proxy/LICENSE",
 }

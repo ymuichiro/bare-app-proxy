@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>BareAppProxy</title>
+  <link rel="stylesheet" href="/static/vendor/notelligent-ui/notelligent-ui.css">
   <link rel="stylesheet" href="/static/entry.css">
 </head>
 <body>
   <main>
     <h1>BareAppProxy</h1>
     <nav aria-label="アプリケーション">
-      <a class="primary" href="/auth/login">ログイン</a>
-      <a href="/health/live">稼働確認</a>
+      <a class="primary nui-button nui-button--primary" href="/auth/login">ログイン</a>
+      <a class="nui-focus" href="/health/live">稼働確認</a>
     </nav>
     <details>
-      <summary>フロントエンドの配置</summary>
+      <summary class="nui-focus">フロントエンドの配置</summary>
       <p><code>/app/public</code> にフロントエンドを配置してください。</p>
     </details>
   </main>
