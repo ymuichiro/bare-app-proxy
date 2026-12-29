@@ -4,6 +4,7 @@ COPY examples/requirements.txt examples/constraints.txt /example/
 RUN pip install --no-cache-dir -r requirements.txt && pip check
 COPY examples/backend /example/backend
 COPY examples/idp /example/idp
+COPY public/vendor/notelligent-ui/notelligent-ui.css /public/vendor/notelligent-ui/notelligent-ui.css
 COPY scripts /example/scripts
 RUN useradd --uid 10001 --create-home fixture && mkdir -p /data && chown fixture /data
 USER fixture

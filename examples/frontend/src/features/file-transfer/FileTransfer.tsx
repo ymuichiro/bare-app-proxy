@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import * as api from "../../api";
+import { badgeProps } from "../../../../../vendor/notelligent-ui/notelligent-ui.mjs";
 import type { FileItem, Identity } from "../../api";
 import { Button, DemoSection, TechnicalDetails, type Notice } from "../../demo-ui";
 import styles from "../../style.module.css";
@@ -63,7 +64,7 @@ export function FileTransfer({ identity, onNotice, onError }: {
     <div className={styles.actions}><Button secondary onClick={() => void loadFiles()}>一覧を更新</Button><span>{uploading ? "ストリーミング転送・通知確認中" : "上限 50 MiB / 上書き禁止"}</span></div>
     <div className={styles.fileList}>{files.length === 0 ? <p className={styles.hint}>このユーザーの登録ファイルはありません。</p> : files.map((file) => <article className={styles.file} key={file.id}>
       <div><strong>{file.filename}</strong><small>{size(file.size)} · {file.status}</small><code>{file.id}</code></div>
-      {file.status === "ready" ? <a className="nui-focus" href={`/storage/files/${file.id}`} download>Download</a> : <span className={styles.hint}>未完了</span>}
+      {file.status === "ready" ? <a className="nui-focus" href={`/storage/files/${file.id}`} download>Download</a> : <span {...badgeProps({ tone: "neutral", className: styles.hint })}>未完了</span>}
     </article>)}</div>
     <TechnicalDetails title="転送手順"><p>ApplicationがIDを登録 → Proxyが認可を照会 → Storageへ転送 → Completion Hook。</p></TechnicalDetails>
   </DemoSection>;

@@ -83,8 +83,15 @@ pub struct Context {
 const JSON_CONTENT_TYPE: &str = "application/json; charset=utf-8";
 const CANCELLED_DOCUMENT_CSP: &str = concat!(
     "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; ",
-    "style-src 'sha256-wc4jqFLtm40p96h//4srgfwm2xwD68/n7jLAGNQAcr0='",
+    "style-src 'sha256-+5642bEfZGl43mCZKYU/7aY7ZiolxAcXK8tUHZXYF3M='",
 );
+
+fn cancellation_document() -> String {
+    include_str!("login-cancelled.html").replace(
+        "/* __NOTELLIGENT_UI__ */",
+        include_str!("../public/vendor/notelligent-ui/notelligent-ui.css"),
+    )
+}
 
 fn accepts_document(headers: &HeaderMap) -> bool {
     headers
@@ -797,7 +804,7 @@ impl Gateway {
                 headers.push(("content-security-policy", CANCELLED_DOCUMENT_CSP.to_owned()));
                 (
                     "text/html; charset=utf-8",
-                    include_bytes!("login-cancelled.html").to_vec(),
+                    cancellation_document().into_bytes(),
                 )
             } else {
                 (JSON_CONTENT_TYPE, error.json(&ctx.id))
@@ -1322,9 +1329,15 @@ mod tests {
 
     #[test]
     fn cancellation_document_csp_hash_matches_served_stylesheet() {
-        let page = include_str!("login-cancelled.html");
+        let page = cancellation_document();
+        assert!(page.contains("class=\"nui-button nui-button--secondary\" href=\"/auth/login\""));
+        assert!(!page.contains("__NOTELLIGENT_UI__"));
         let (_, tail) = page.split_once("<style>").expect("inline stylesheet");
         let (stylesheet, _) = tail.split_once("</style>").expect("stylesheet end");
+        assert!(stylesheet.contains(include_str!(
+            "../public/vendor/notelligent-ui/notelligent-ui.css"
+        )));
+        assert!(!page.contains("<link"));
         let hash = STANDARD.encode(Sha256::digest(stylesheet.as_bytes()));
         assert!(CANCELLED_DOCUMENT_CSP.ends_with(&format!("; style-src 'sha256-{hash}'")));
     }

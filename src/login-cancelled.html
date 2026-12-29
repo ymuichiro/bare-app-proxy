@@ -6,6 +6,13 @@
   <meta name="color-scheme" content="light dark">
   <title>サインインを中止 · BareAppProxy</title>
   <style>
+/* __NOTELLIGENT_UI__ */
+    :root {
+      color-scheme: light dark;
+      --nui-background: Canvas;
+      --nui-primary-text: LinkText;
+      --nui-focus-color: LinkText;
+    }
     body {
       margin: 0;
       color: CanvasText;
@@ -22,30 +29,20 @@
       font-size: clamp(1.5rem, 5vw, 2rem);
       line-height: 1.3;
     }
-    a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-sizing: border-box;
+    a.nui-button {
       min-block-size: 44px;
       min-inline-size: 44px;
-      padding-inline: .75rem;
       color: LinkText;
-      border: 1px solid currentColor;
-      border-radius: .5rem;
-      font-weight: 600;
+      border-color: currentColor;
+      text-decoration: underline;
       text-underline-offset: .15em;
-    }
-    a:focus-visible {
-      outline: 2px solid currentColor;
-      outline-offset: 3px;
     }
   </style>
 </head>
 <body>
   <main>
     <h1>サインインを中止</h1>
-    <p><a href="/auth/login">もう一度サインイン</a></p>
+    <p><a class="nui-button nui-button--secondary" href="/auth/login">もう一度サインイン</a></p>
   </main>
 </body>
 </html>

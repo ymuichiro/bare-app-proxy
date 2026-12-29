@@ -5,7 +5,7 @@ import * as api from "./api";
 import type { Identity } from "./api";
 import { Button, DemoSection, TechnicalDetails, ErrorDialog, Notice } from "./demo-ui";
 import { FileTransfer } from "./features/file-transfer/FileTransfer";
-import { buttonProps, inputProps } from "../../../vendor/notelligent-ui/notelligent-ui.mjs";
+import { badgeProps, buttonProps, inputProps } from "../../../vendor/notelligent-ui/notelligent-ui.mjs";
 import styles from "./style.module.css";
 
 function message(e: unknown): string { return e instanceof Error ? e.message : String(e); }
@@ -105,7 +105,7 @@ function App() {
       <DemoSection title="セッションと認証">
         {loading && <p role="status">Sessionを確認しています。</p>}
         {user ? <>
-          <div className={styles.user} ref={sessionIdentity} tabIndex={-1}>{user.displayName ?? "Authenticated"}<span className={styles.ok}>認証済み</span></div>
+          <div className={styles.user} ref={sessionIdentity} tabIndex={-1}>{user.displayName ?? "Authenticated"}<span {...badgeProps({ tone: "success", className: styles.ok })}>認証済み</span></div>
           <dl><dt>Principal ID</dt><dd className={styles.mono}>{user.principalId}</dd><dt>Session JWT期限</dt><dd>{new Date(user.sessionExpiresAt).toLocaleString()}</dd><dt>Refresh</dt><dd>{user.refreshAvailable ? "サーバー側で管理 / 期限前更新" : "再ログイン方式"}</dd></dl>
           <div className={styles.actions}><Button onClick={() => void run(async () => { setUser(await api.refresh()); })}>Sessionを更新</Button><Button secondary onClick={() => void run(async () => { await api.logout(); setUser(null); setOutput(""); setResults([]); setStream([]); events.current?.close(); socket.current?.close(); })}>ログアウト</Button></div>
         </> : (!loading || sessionUnavailable) && <>
@@ -129,7 +129,7 @@ function App() {
       <DemoSection title="同時実行・頻度制限">
         <p>デモでは待機対象Poolを同時実行2・待機4・2秒に設定しています。頻度制限ルートは2 req/s、burst 3です。</p>
         <div className={styles.actions}><Button disabled={!user || busy} onClick={() => void burst("/api/limited/work?ms=700", 12)}>12要求 / Queue</Button><Button secondary disabled={!user || busy} onClick={() => void burst("/api/rate/ping", 12)}>12要求 / Rate</Button></div>
-        <div className={styles.results}>{results.map((status, i) => <span key={i} className={status === 200 ? styles.resultOk : styles.resultDenied}>{status || "ERR"}</span>)}</div>
+        <div className={styles.results}>{results.map((status, i) => <span key={i} {...badgeProps({ tone: status === 200 ? "success" : "warning", className: styles.resultStatus })}>{status || "ERR"}</span>)}</div>
         <p className={styles.hint}>429 = 頻度制限、503 = 同時数・待機枠の不足。待機キューはBodyなしのHTTP要求だけが対象です。</p>
       </DemoSection>
       <DemoSection title="SSE / WebSocket">

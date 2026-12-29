@@ -251,6 +251,33 @@ class IdpTests(unittest.TestCase):
         return self.client.post("/token",headers=self.auth,data={"grant_type":"authorization_code","code":code,
             "code_verifier":verifier or self.verifier,"redirect_uri":idp.REDIRECT})
 
+    def test_signin_uses_shared_styles_and_preserves_each_submit_value(self):
+        original = (ROOT / "public/vendor/notelligent-ui/notelligent-ui.css").read_text(encoding="utf-8")
+        for user in ("alice", "bob", "cancel"):
+            with self.subTest(user=user):
+                page = self.client.get("/authorize", params={"client_id": idp.CLIENT_ID, "redirect_uri": idp.REDIRECT,
+                    "response_type": "code", "scope": "openid", "state": "fixture-state", "nonce": "fixture-nonce",
+                    "code_challenge_method": "S256", "code_challenge": self.challenge})
+                self.assertEqual(page.status_code, 200)
+                self.assertIn(original, page.text)
+                self.assertIn('<form method="post" action="/login">', page.text)
+                for account in ("alice", "bob", "cancel"):
+                    self.assertRegex(page.text, f'<button class="nui-button nui-button--quiet[^"]*" type="submit" name="user" value="{account}">')
+                tx = re.search('name="tx" value="([^"]+)"', page.text).group(1)
+                result = self.client.post("/login", data={"tx": tx, "user": user}, follow_redirects=False)
+                self.assertEqual(result.status_code, 302)
+                query = parse_qs(urlsplit(result.headers["location"]).query)
+                self.assertEqual(query["state"], ["fixture-state"])
+                if user == "cancel":
+                    self.assertEqual(query["error"], ["access_denied"])
+                    self.assertNotIn("code", query)
+                else:
+                    token = self.exchange(query["code"][0])
+                    self.assertEqual(token.status_code, 200)
+                    claims = jwt.decode(token.json()["id_token"], idp.PRIVATE.public_key(), algorithms=["RS256"],
+                        issuer=idp.ISSUER, audience=idp.CLIENT_ID)
+                    self.assertEqual(claims["sub"], user)
+
     def test_discovery_and_jwks(self):
         d=self.client.get("/.well-known/openid-configuration").json()
         self.assertEqual(d["issuer"],idp.ISSUER)

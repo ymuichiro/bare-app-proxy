@@ -31,7 +31,8 @@ SEND_RESPONSE_ISSUER = os.getenv("OIDC_FIXTURE_OMIT_RESPONSE_ISSUER") != "1"
 ISSUE_REFRESH_TOKEN = os.getenv("OIDC_FIXTURE_OMIT_REFRESH_TOKEN") != "1"
 DELAY_REFRESH = os.getenv("OIDC_FIXTURE_DELAY_REFRESH") == "1"
 TOKEN_FAULTS = os.getenv("OIDC_FIXTURE_TOKEN_FAULTS") == "1"
-SIGN_IN_STYLES = Path(__file__).with_name("signin.css").read_text(encoding="utf-8")
+SHARED_STYLES = (Path(__file__).resolve().parents[2] / "public/vendor/notelligent-ui/notelligent-ui.css").read_text(encoding="utf-8")
+SIGN_IN_STYLES = SHARED_STYLES + "\n" + Path(__file__).with_name("signin.css").read_text(encoding="utf-8")
 PRIVATE = rsa.generate_private_key(public_exponent=65537, key_size=2048)
 INITIAL_KID = "demo-rs256"
 signing_key = (INITIAL_KID, PRIVATE)
@@ -191,10 +192,10 @@ def authorize(request: Request) -> HTMLResponse:
     <form method="post" action="/login">
       <input type="hidden" name="tx" value="{html.escape(tx)}">
       <div class="accounts">
-        <button type="submit" name="user" value="alice">Alice でログイン</button>
-        <button type="submit" name="user" value="bob">Bob でログイン</button>
+        <button class="nui-button nui-button--quiet" type="submit" name="user" value="alice">Alice でログイン</button>
+        <button class="nui-button nui-button--quiet" type="submit" name="user" value="bob">Bob でログイン</button>
       </div>
-      <button class="cancel" type="submit" name="user" value="cancel">キャンセル</button>
+      <button class="nui-button nui-button--quiet cancel" type="submit" name="user" value="cancel">キャンセル</button>
     </form>
   </main>
 </body>

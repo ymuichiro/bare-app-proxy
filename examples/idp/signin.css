@@ -6,6 +6,12 @@
   --divider: #d8d8d8;
   --hover: #e8e8e8;
   --pressed: #ddd;
+  --nui-background: var(--surface);
+  --nui-primary-text: var(--text);
+  --nui-secondary-text: var(--secondary);
+  --nui-surface: var(--hover);
+  --nui-selection: var(--pressed);
+  --nui-focus-color: var(--text);
   font-family: system-ui, sans-serif;
   line-height: 1.65;
 }
@@ -31,21 +37,19 @@ main {
 h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.2; overflow-wrap: anywhere; }
 p { margin: 0.85rem 0 1.6rem; color: var(--secondary); }
 .accounts { border-block: 1px solid var(--divider); }
-.accounts button + button { border-block-start: 1px solid var(--divider); }
-button {
-  display: block;
+.accounts .nui-button + .nui-button { border-block-start: 1px solid var(--divider); }
+.nui-button {
+  display: flex;
+  justify-content: flex-start;
   min-height: 48px;
   width: 100%;
   padding: 0.55rem 0.75rem;
   border: 0;
-  background: transparent;
-  color: var(--text);
+  border-radius: 0;
   font: inherit;
   font-weight: 600;
   text-align: start;
   cursor: pointer;
 }
-button:hover { background: var(--hover); }
-button:active { background: var(--pressed); }
-button:focus-visible { outline: 2px solid var(--text); outline-offset: -3px; }
-.cancel { width: auto; margin-block-start: 0.65rem; border-radius: 0.35rem; }
+.nui-button:focus-visible { outline-offset: -3px; }
+.cancel.nui-button { width: auto; margin-block-start: 0.65rem; border-radius: 0.35rem; }
